@@ -4,7 +4,7 @@ import { Modal } from "../../../../shared";
 import { priorities, categories } from "../../constants";
 import { draft } from "../../mappers/draft";
 import type { Task } from "../../types";
-import { DuePicker } from "./DuePicker";
+import { DuePicker } from "../../../../shared/DuePicker";
 export function TaskForm({
   item,
   items,

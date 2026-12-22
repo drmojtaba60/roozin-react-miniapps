@@ -46,17 +46,21 @@ export function collection<T extends { id: string }>(name: string) {
           setItem: (key, v) => set(key, v).catch(fail),
           removeItem: (key) => del(key),
         })),
-        // این شمارنده فرض می‌کند هر دو مخزن هنگام شروع برنامه دقیقاً یک بار
-        // بازیابی می‌شوند. با افزودن فیچر یا بارگذاری تنبل، شرط آمادگی را بازبینی کنید.
-        onRehydrateStorage: () => (_, err) => {
-          if (err) fail();
-          else if (++loaded === 2) status.setState({ ready: true });
+        // هر مخزن در شروع بازیابی ثبت می‌شود تا آمادگی به تعداد فیچرها وابسته نباشد.
+        onRehydrateStorage: () => {
+          pending.add(name);
+          status.setState({ ready: false });
+          return (_, err) => {
+            if (err) return fail();
+            pending.delete(name);
+            if (!pending.size) status.setState({ ready: true });
+          };
         },
       },
     ),
   );
 }
-let loaded = 0;
+const pending = new Set<string>();
 export function Modal({
   title,
   close,

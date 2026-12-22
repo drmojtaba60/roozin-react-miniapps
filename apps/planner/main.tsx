@@ -10,11 +10,21 @@ function subscribe(fn: () => void) {
   window.addEventListener("hashchange", fn);
   return () => window.removeEventListener("hashchange", fn);
 }
+import { NotebookPen, Repeat2, Wallet } from "lucide-react";
+import { Notes } from "../../libs/features/notes";
+import { Habits } from "../../libs/features/habits";
+import { Expenses } from "../../libs/features/expenses";
+import "./mini.css";
+const pages = [
+  ["#/calendar", "تقویم ماهانه", CalendarDays, Calendar],
+  [tasksPath, "کارهای من", ListChecks, Tasks],
+  ["#/notes", "یادداشت‌ها", NotebookPen, Notes],
+  ["#/habits", "عادت‌ها", Repeat2, Habits],
+  ["#/expenses", "هزینه‌ها", Wallet, Expenses],
+] as const;
 function App() {
-  const tasks = useSyncExternalStore(
-    subscribe,
-    () => location.hash === tasksPath,
-  );
+  const hash = useSyncExternalStore(subscribe, () => location.hash);
+  const [current, , , View] = pages.find(([path]) => path === hash) ?? pages[0];
   // بازیابی IndexedDB ناهمگام است. تا پایان آن فرم‌ها را نمایش نمی‌دهیم
   // تا ثبت زودهنگام روی فهرست خالی، داده‌های ذخیره‌شده را بازنویسی نکند.
   const { ready, error } = status();
@@ -27,20 +37,17 @@ function App() {
           </i>
           روزین
         </strong>
-        <button
-          className={!tasks ? "active" : ""}
-          onClick={() => (location.hash = "#/calendar")}
-        >
-          <CalendarDays />
-          تقویم ماهانه
-        </button>
-        <button
-          className={tasks ? "active" : ""}
-          onClick={() => (location.hash = tasksPath)}
-        >
-          <ListChecks />
-          کارهای من
-        </button>
+        {pages.map(([path, label, Icon]) => (
+          <button
+            key={path}
+            aria-current={current === path ? "page" : undefined}
+            className={current === path ? "active" : ""}
+            onClick={() => (location.hash = path)}
+          >
+            <Icon />
+            {label}
+          </button>
+        ))}
         <small className="mr-auto">
           <HardDrive />
           ذخیره روی دستگاه
@@ -53,15 +60,7 @@ function App() {
             ذخیره‌سازی را بررسی کنید.
           </p>
         )}
-        {ready ? (
-          tasks ? (
-            <Tasks />
-          ) : (
-            <Calendar />
-          )
-        ) : (
-          !error && "در حال بارگذاری…"
-        )}
+        {ready ? <View /> : !error && "در حال بارگذاری…"}
       </main>
     </>
   );

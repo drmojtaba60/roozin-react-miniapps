@@ -1,0 +1,111 @@
+nav {
+  flex-wrap: wrap;
+}
+nav button[aria-current] {
+  background: #eee9ff;
+  color: #5833c3;
+}
+.mini {
+  max-width: 900px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.mini section,
+.summary {
+  padding: 20px;
+  margin-top: 14px;
+}
+.mini input[type="search"] {
+  background: white;
+  padding: 15px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+.cards section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cards section > div:last-child {
+  margin-top: auto;
+}
+.cards p {
+  color: #53526d;
+  line-height: 2;
+}
+.pinned {
+  background: #fffaea;
+  border-color: #f4deb1;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.summary {
+  background: linear-gradient(115deg, #e0dcff, #f1efff);
+  border-radius: 20px;
+  color: #3c2980;
+}
+.summary h2 {
+  margin-block: 12px;
+}
+.summary progress {
+  width: 100%;
+  accent-color: #6846d9;
+}
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 18px;
+}
+.week button {
+  flex-direction: column;
+  background: #f6f6fc;
+  padding: 10px 0;
+  color: #62637e;
+}
+.week button:last-child {
+  outline: 1px solid #8064de;
+}
+.week button[aria-pressed="true"] {
+  color: white;
+  background: #11816f;
+}
+.pinned button[aria-pressed="true"] {
+  color: #b86100;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+@media (max-width: 850px) {
+  nav small {
+    display: none;
+  }
+  nav {
+    justify-content: center;
+    gap: 3px;
+  }
+  nav strong {
+    width: 100%;
+    justify-content: center;
+    margin: 0;
+  }
+  nav button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .mini section {
+    padding: 13px;
+  }
+  .week button {
+    font-size: 12px;
+  }
+}

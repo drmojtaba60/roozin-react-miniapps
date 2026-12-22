@@ -23,7 +23,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node --test libs/features/tasks/tests/tasks.test.mjs
+      - run: npm test
       # آدرس فایل‌های خروجی باید با مسیر مخزن در دامنهٔ Pages شروع شود.
       - run: npm run build
         env:

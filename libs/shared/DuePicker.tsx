@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { num } from "../../../../shared";
+import { num } from ".";
 import {
   localDay,
   first,
@@ -9,11 +9,15 @@ import {
   ms,
   number,
   dueLabel,
-} from "../../../../shared/dates";
+} from "./dates";
 export function DuePicker({
+  label = "سررسید",
+  clearable = true,
   value,
   onChange,
 }: {
+  label?: string;
+  clearable?: boolean;
   value?: number;
   onChange: (d?: number) => void;
 }) {
@@ -29,7 +33,8 @@ export function DuePicker({
   return (
     <div className="picker">
       <div className="flex items-center justify-between">
-        سررسید
+        {" "}
+        {label}
         <button
           type="button"
           className="active"
@@ -40,7 +45,7 @@ export function DuePicker({
             ? "انتخاب تاریخ شمسی"
             : dueLabel.format(value * ms)}
         </button>
-        {value !== undefined && (
+        {clearable && value !== undefined && (
           <button type="button" onClick={() => pick()}>
             پاک کردن
           </button>

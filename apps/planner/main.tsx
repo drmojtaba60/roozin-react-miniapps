@@ -17,6 +17,8 @@ import { Notes } from "../../libs/features/notes";
 import { Habits } from "../../libs/features/habits";
 import { Expenses } from "../../libs/features/expenses";
 import "./mini.css";
+import { ThemeSwitch } from "./ThemeSwitch";
+import "./theme.css";
 const pages = [
   ["#/dashboard", "داشبورد", LayoutDashboard, Dashboard],
   ["#/calendar", "تقویم ماهانه", CalendarDays, Calendar],
@@ -50,7 +52,8 @@ function App() {
             {label}
           </button>
         ))}
-        <small className="mr-auto">
+        <ThemeSwitch />
+        <small className="storage">
           <HardDrive />
           ذخیره روی دستگاه
         </small>

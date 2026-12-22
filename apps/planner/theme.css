@@ -1,0 +1,221 @@
+:root {
+  --surface: #fff;
+  --soft: #f3f3fa;
+  --tint: #eee9ff;
+  --muted: #62647c;
+  --ink: #21233d;
+}
+:root[data-theme="dark"] {
+  --surface: #1a1e30;
+  --soft: #252b41;
+  --tint: #362e59;
+  --muted: #b6bed8;
+  --ink: #edf0ff;
+  --line: #323951;
+  --accent: #c1adff;
+}
+nav {
+  gap: 6px;
+  padding-inline: 3%;
+}
+nav strong {
+  margin-left: 1%;
+}
+.theme-switch {
+  display: flex;
+  gap: 3px;
+  margin-inline-start: auto;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 3px;
+}
+.theme-switch button {
+  padding: 7px;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.theme-switch button svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+.theme-switch button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 2px 6px #10112616;
+}
+.theme-switch button:focus-visible {
+  outline: 2px solid var(--accent);
+}
+@media (max-width: 1420px) {
+  nav .storage {
+    display: none;
+  }
+}
+@media (max-width: 1280px) {
+  .theme-switch button span {
+    display: none;
+  }
+}
+@media (max-width: 1160px) {
+  nav {
+    justify-content: center;
+  }
+  nav strong {
+    width: auto;
+    margin-inline-end: auto;
+  }
+  .theme-switch {
+    order: -2;
+    margin: 0;
+  }
+  nav strong {
+    order: -2;
+  }
+  nav::before {
+    content: "";
+    flex-basis: 100%;
+    order: -1;
+  }
+}
+
+/* الگویی مشترک برای سطوح، کنترل‌های بومی و فرم‌هایی که در لایهٔ بالایی مرورگر باز می‌شوند. */
+:root[data-theme="dark"] {
+  & nav,
+  & section,
+  & aside,
+  & dialog,
+  & .stats a,
+  & .ring > div,
+  & .period button[aria-pressed="true"] {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  & small,
+  & p,
+  & article,
+  & .days span,
+  & .bars > div,
+  & .key,
+  & .legend,
+  & .column small,
+  & .cards p,
+  & .panelTitle svg {
+    color: var(--muted);
+  }
+  & .task button,
+  & .row {
+    color: var(--ink);
+  }
+  & input,
+  & textarea,
+  & select,
+  & .mini input[type="search"],
+  & .row,
+  & b,
+  & .tags span,
+  & .period,
+  & .week button,
+  & .dots span {
+    color: var(--ink);
+    background: var(--soft);
+    border-color: #48506a;
+  }
+  & .bordered {
+    border-color: #48506a;
+  }
+  & button:hover,
+  & .active,
+  & nav button[aria-current],
+  & article button,
+  & aside header button,
+  & .welcome span,
+  & .cell[aria-pressed="true"] {
+    background: var(--tint);
+    color: var(--accent);
+  }
+  & .primary,
+  & .today {
+    background: #7350de;
+    color: white;
+  }
+  & .primary:hover {
+    background: #6342c9;
+  }
+  & .grid > :nth-child(7n),
+  & .text-red-600 {
+    color: #ff93ae;
+  }
+  & .cell.muted {
+    opacity: 0.58;
+  }
+  & .cell em {
+    background-color: color-mix(in srgb, currentColor 16%, var(--surface));
+    filter: brightness(1.6);
+  }
+  & .scene {
+    background-image: linear-gradient(#201a48c9, #201a4855), url("/hills.svg");
+    color: white;
+  }
+  & .scene small {
+    color: white;
+  }
+  & .summary {
+    background: linear-gradient(115deg, #393266, #25233e);
+    color: #ebe5ff;
+  }
+  & .pinned,
+  & .recent a {
+    background: #393024;
+    border-color: #67502b;
+  }
+  & .pinned button[aria-pressed="true"] {
+    color: #ffcd74;
+  }
+  & .recent a:nth-child(2) {
+    background: #183b39;
+  }
+  & .recent a:nth-child(3) {
+    background: #322c4c;
+  }
+  & .tags [data-level="2"] {
+    background: #512638;
+    color: #ffaac0;
+  }
+  & .tags [data-level="1"] {
+    background: #47351d;
+    color: #ffce81;
+  }
+  & .tags [data-level="0"] {
+    background: #163f39;
+    color: #81e5c4;
+  }
+  & .week button[aria-pressed="true"],
+  & .dots .hit {
+    background: #117b6b;
+    color: white;
+  }
+  & .bars {
+    background: repeating-linear-gradient(
+      var(--line) 0 1px,
+      transparent 1px 36px
+    );
+  }
+  & .stats i {
+    filter: brightness(1.6);
+  }
+  & .stats a:hover {
+    border-color: var(--accent);
+  }
+  & dialog::backdrop {
+    background: #050613ab;
+  }
+}
+@media (max-width: 640px) {
+  :root[data-theme="dark"] .cell em {
+    background: currentColor;
+  }
+}

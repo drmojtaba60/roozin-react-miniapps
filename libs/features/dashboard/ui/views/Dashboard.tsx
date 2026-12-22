@@ -182,7 +182,7 @@ export function Dashboard() {
                   "%,#795be4 0 " +
                   percent(done + remaining) +
                   "%,#eb6882 0)"
-                : "#eef0f7",
+                : "var(--soft)",
             }}
           >
             <div>

@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { useSyncExternalStore } from "react";
-import { CalendarDays, ListChecks, Layers, HardDrive } from "lucide-react";
+import { CalendarDays, ListChecks, HardDrive } from "lucide-react";
+import { RoozinLogo } from "../../libs/shared/ui/brand";
 import { Calendar } from "../../libs/features/calendar";
 import { Tasks, tasksPath } from "../../libs/features/tasks";
 import { status } from "../../libs/shared";
@@ -34,10 +35,9 @@ function App() {
     <>
       <nav>
         <strong>
-          <i>
-            <Layers />
-          </i>
-          روزین
+          <a href="#/dashboard" aria-label="روزین، صفحهٔ اصلی">
+            <RoozinLogo />
+          </a>
         </strong>
         {pages.map(([path, label, Icon]) => (
           <button

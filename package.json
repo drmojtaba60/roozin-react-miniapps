@@ -3,26 +3,28 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test \"libs/features/*/tests/*.test.mjs\"",
+    "test": "node --test \"libs/features/*/tests/*.test.mjs\" \"libs/shared/tests/*.test.mjs\"",
     "dev": "nx serve planner",
     "build": "nx build planner"
   },
   "dependencies": {
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "zustand": "^5",
+    "@fontsource-variable/vazirmatn": "latest",
+    "@tailwindcss/vite": "4.3.5",
     "idb-keyval": "^6",
     "lucide-react": "latest",
-    "@fontsource-variable/vazirmatn": "latest",
+    "radix-ui": "^1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sonner": "^2.0.8",
     "tailwindcss": "4.3.5",
-    "@tailwindcss/vite": "4.3.5"
+    "zustand": "^5"
   },
   "devDependencies": {
-    "nx": "latest",
-    "vite": "^7",
-    "typescript": "^5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "prettier": "^3"
+    "nx": "latest",
+    "prettier": "^3",
+    "typescript": "^5",
+    "vite": "^7"
   }
 }

@@ -1,3 +1,6 @@
+import { ErrorBoundary } from "../../libs/shared/ui";
+import { lazy, Suspense } from "react";
+import { UIProvider, Spinner, Alert } from "../../libs/shared/ui";
 import { createRoot } from "react-dom/client";
 import { useSyncExternalStore } from "react";
 import { CalendarDays, ListChecks, HardDrive } from "lucide-react";
@@ -27,6 +30,7 @@ const pages = [
   ["#/habits", "عادت‌ها", Repeat2, Habits],
   ["#/expenses", "هزینه‌ها", Wallet, Expenses],
 ] as const;
+const Gallery = lazy(() => import("../../libs/shared/gallery"));
 function App() {
   const hash = useSyncExternalStore(subscribe, () => location.hash);
   const [current, , , View] = pages.find(([path]) => path === hash) ?? pages[0];
@@ -44,8 +48,10 @@ function App() {
         {pages.map(([path, label, Icon]) => (
           <button
             key={path}
-            aria-current={current === path ? "page" : undefined}
-            className={current === path ? "active" : ""}
+            aria-current={
+              hash !== "#/ui" && current === path ? "page" : undefined
+            }
+            className={hash !== "#/ui" && current === path ? "active" : ""}
             onClick={() => (location.hash = path)}
           >
             <Icon />
@@ -59,15 +65,29 @@ function App() {
         </small>
       </nav>
       <main>
-        {error && (
-          <p role="alert">
-            ذخیره یا بازیابی اطلاعات ناموفق بود. دسترسی مرورگر به فضای
-            ذخیره‌سازی را بررسی کنید.
-          </p>
-        )}
-        {ready ? <View /> : !error && "در حال بارگذاری…"}
+        <ErrorBoundary key={hash}>
+          {error && (
+            <Alert tone="danger">
+              ذخیره یا بازیابی اطلاعات ناموفق بود. دسترسی مرورگر به فضای
+              ذخیره‌سازی را بررسی کنید.
+            </Alert>
+          )}
+          {hash === "#/ui" ? (
+            <Suspense fallback={<Spinner />}>
+              <Gallery />
+            </Suspense>
+          ) : ready ? (
+            <View />
+          ) : (
+            !error && <Spinner />
+          )}
+        </ErrorBoundary>
       </main>
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <UIProvider>
+    <App />
+  </UIProvider>,
+);

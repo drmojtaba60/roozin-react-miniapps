@@ -1,3 +1,4 @@
+import { ConfirmDialog, IconButton } from "../../../../shared/ui";
 import { useState } from "react";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { num } from "../../../../shared";
@@ -66,12 +67,19 @@ export function TaskList({ items, date }: Props) {
               <Pencil />
             </button>
           )}
-          <button
-            aria-label="حذف"
-            onClick={() => confirm("کار حذف شود؟") && store.remove(t.id)}
-          >
-            <Trash2 />
-          </button>
+          <ConfirmDialog
+            title="حذف کار"
+            description={"«" + t.title + "» حذف شود؟"}
+            trigger={
+              <IconButton
+                label="حذف"
+                icon={<Trash2 />}
+                tone="danger"
+                size="sm"
+              />
+            }
+            onConfirm={() => store.remove(t.id)}
+          />
         </div>
       ))}
       {edit && (

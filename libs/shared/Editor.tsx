@@ -1,4 +1,4 @@
-import { Modal } from "./index";
+import { Button, IconButton, ConfirmDialog, Modal, Input } from "./ui";
 import { Pencil, Trash2, Plus } from "lucide-react";
 export function Heading({
   title,
@@ -12,10 +12,10 @@ export function Heading({
   return (
     <header>
       <h1>{title}</h1>
-      <button className="primary" onClick={add}>
+      <Button onClick={add}>
         <Plus />
         {label}
-      </button>
+      </Button>
     </header>
   );
 }
@@ -30,17 +30,15 @@ export function Actions({
 }) {
   return (
     <div className="flex">
-      <button aria-label={"ویرایش " + title} onClick={edit}>
-        <Pencil />
-      </button>
-      <button
-        aria-label={"حذف " + title}
-        onClick={() => {
-          if (confirm("«" + title + "» حذف شود؟")) remove();
-        }}
-      >
-        <Trash2 />
-      </button>
+      <IconButton label={"ویرایش " + title} icon={<Pencil />} onClick={edit} />
+      <ConfirmDialog
+        trigger={
+          <IconButton tone="danger" label={"حذف " + title} icon={<Trash2 />} />
+        }
+        title="تأیید حذف"
+        description={"«" + title + "» حذف شود؟"}
+        onConfirm={remove}
+      />
     </div>
   );
 }
@@ -73,19 +71,18 @@ export function Editor({
           }
         }}
       >
-        <label>
-          عنوان
-          <input
-            required
-            autoFocus
-            value={value}
-            onChange={(e) => change(e.target.value)}
-          />
-        </label>
+        <Input
+          label="عنوان"
+          required
+          autoFocus
+          value={value}
+          onChange={(e) => change(e.target.value)}
+        />
+
         {children}
-        <button disabled={!valid || !value.trim()} className="primary">
+        <Button type="submit" disabled={!valid || !value.trim()}>
           ذخیره
-        </button>
+        </Button>
       </form>
     </Modal>
   );

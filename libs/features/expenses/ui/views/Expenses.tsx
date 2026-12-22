@@ -1,3 +1,4 @@
+import { MoneyInput, Input } from "../../../../shared/ui";
 import { useState } from "react";
 import { useItems } from "../../stores";
 import type { Item } from "../../types";
@@ -95,28 +96,20 @@ export function Expenses() {
             move(draft.day);
           }}
         >
-          <label>
-            مبلغ به تومان
-            <input
-              required
-              inputMode="numeric"
-              value={raw}
-              onChange={(e) => type(e.target.value)}
-            />
-          </label>
-          {raw && (
-            <small role="status">
-              {amount ? money(amount) : "مبلغ باید عدد صحیح مثبت باشد."}
-            </small>
-          )}
-          <label>
-            دسته‌بندی
-            <input
-              placeholder="مثلاً حمل‌ونقل"
-              value={draft.category}
-              onChange={(e) => set({ ...draft, category: e.target.value })}
-            />
-          </label>
+          <MoneyInput
+            label="مبلغ به تومان"
+            required
+            value={raw}
+            onChange={(e) => type(e.target.value)}
+            hint={amount ? money(amount) : undefined}
+            error={raw && !amount ? "مبلغ باید عدد صحیح مثبت باشد." : undefined}
+          />
+          <Input
+            label="دسته‌بندی"
+            placeholder="مثلاً حمل‌ونقل"
+            value={draft.category}
+            onChange={(e) => set({ ...draft, category: e.target.value })}
+          />
           <DuePicker
             label="تاریخ هزینه"
             clearable={false}

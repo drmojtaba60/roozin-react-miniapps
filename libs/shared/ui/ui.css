@@ -1,0 +1,302 @@
+/* متغیرهای عمومی از پوسته به درگاه‌های خارج از ریشهٔ React نیز ارث می‌رسند. */
+:root {
+  --rz-fill: #6846d9;
+  --rz-border: color-mix(in srgb, var(--ink) 24%, var(--surface));
+}
+[data-tone] {
+  --tone: var(--rz-fill);
+}
+[data-tone="neutral"] {
+  --tone: #525a72;
+}
+[data-tone="success"] {
+  --tone: #067357;
+}
+[data-tone="danger"] {
+  --tone: #b92b4b;
+}
+[data-tone="warning"] {
+  --tone: #995200;
+}
+[data-tone="info"] {
+  --tone: #215dbb;
+}
+[data-tone] {
+  --fg: light-dark(var(--tone), color-mix(in srgb, var(--tone) 42%, white));
+  --wash: color-mix(in srgb, var(--tone) 13%, var(--surface));
+}
+:root .rz-btn[data-tone] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--tone);
+  color: white;
+  line-height: 1.55;
+  font-size: 14px;
+  cursor: pointer;
+}
+:root .rz-btn[data-size="sm"] {
+  min-height: 32px;
+  padding: 5px 9px;
+  font-size: 13px;
+}
+:root .rz-btn[data-size="lg"] {
+  min-height: 48px;
+  padding: 11px 20px;
+  font-size: 16px;
+}
+:root .rz-btn[data-variant="outline"],
+:root .rz-btn[data-variant="ghost"] {
+  color: var(--fg);
+  background: transparent;
+}
+:root .rz-btn[data-variant="outline"] {
+  border-color: var(--rz-border);
+}
+:root .rz-btn[data-variant="soft"],
+:root .rz-btn:not([data-variant="solid"]):hover {
+  background: var(--wash);
+  color: var(--fg);
+}
+:root .rz-btn[data-variant="solid"]:hover {
+  filter: brightness(0.91);
+}
+:root .rz-btn:disabled,
+[data-disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+:root
+  :is(
+    .rz-btn,
+    .rz-switch,
+    .rz-field input,
+    .rz-field select,
+    .rz-field textarea,
+    .rz-slider span,
+    .rz-tabs button
+  ):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.rz-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+}
+.rz-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+:root .rz-field :is(input, textarea, select) {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--rz-border);
+  background: var(--surface);
+  color: var(--ink);
+}
+:root .rz-field [aria-invalid="true"] {
+  border-color: #e05a77;
+}
+:root .rz-field [role="alert"] {
+  color: light-dark(#a52548, #ffabc2);
+}
+:root input.rz-radio {
+  width: 18px;
+  height: 18px;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+:root button.rz-switch {
+  width: 44px;
+  height: 25px;
+  border-radius: 22px;
+  background: #787f96;
+  padding: 3px;
+  display: flex;
+  justify-content: start;
+}
+:root button.rz-switch[data-state="checked"] {
+  background: var(--rz-fill);
+  justify-content: end;
+}
+.rz-switch span,
+.rz-slider [role="slider"] {
+  display: block;
+  background: white;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #17182b55;
+}
+.rz-slider {
+  display: flex;
+  position: relative;
+  align-items: center;
+  height: 26px;
+  touch-action: none;
+}
+.rz-slider > span:first-child {
+  position: relative;
+  flex: 1;
+  background: var(--rz-border);
+  height: 6px;
+  border-radius: 9px;
+}
+.rz-slider > span:first-child span {
+  position: absolute;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 9px;
+}
+.rz-slider [role="slider"] {
+  border: 2px solid var(--accent);
+}
+.rz-card,
+.rz-modal,
+.rz-float,
+:root [data-sonner-toast].rz-toast {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.rz-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0c092377;
+  backdrop-filter: blur(4px);
+  z-index: 90;
+}
+.rz-modal {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(var(--width, 420px), 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  z-index: 91;
+  box-shadow: 0 18px 70px #08032038;
+}
+.rz-modal[data-size="sm"] {
+  --width: 340px;
+}
+.rz-modal[data-size="lg"] {
+  --width: 660px;
+}
+.rz-modal[data-size="xl"] {
+  --width: 920px;
+}
+.rz-modal[data-drawer="true"] {
+  inset: 0;
+  inset-inline-start: auto;
+  transform: none;
+  max-height: 100dvh;
+  border-radius: 0;
+}
+.rz-modal > header {
+  padding: 0 0 16px;
+}
+.rz-modal > p {
+  margin-bottom: 14px;
+}
+.rz-float {
+  z-index: 110;
+  max-width: min(360px, 92vw);
+  max-height: 75vh;
+  overflow: auto;
+  padding: 10px;
+  box-shadow: 0 12px 38px #13112725;
+  font-size: 14px;
+  border-radius: 12px;
+}
+.rz-float [role="menuitem"] {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+.rz-float [data-highlighted],
+:root .rz-tabs [data-state="active"] {
+  background: var(--tint);
+  color: var(--accent);
+  outline: none;
+  border-radius: 9px;
+}
+.rz-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.rz-summary {
+  width: 100%;
+  justify-content: space-between;
+}
+.rz-summary:after {
+  content: "+";
+}
+.rz-summary[data-state="open"]:after {
+  content: "−";
+}
+.rz-badge,
+.rz-alert {
+  display: inline-flex;
+  align-items: center;
+  background: var(--wash);
+  color: var(--fg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.rz-alert {
+  display: block;
+  padding: 14px;
+  border-radius: 12px;
+}
+.rz-avatar {
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--tint);
+}
+.rz-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rz-table {
+  width: 100%;
+  text-align: start;
+  font-size: 14px;
+}
+.rz-table :is(td, th) {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  white-space: nowrap;
+}
+.rz-table[data-compact="true"] :is(td, th) {
+  padding: 6px;
+}
+.rz-table tbody tr:hover {
+  background: var(--soft);
+}

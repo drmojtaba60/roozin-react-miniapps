@@ -1,3 +1,4 @@
+import { Autocomplete, Textarea, Button } from "../../../../shared/ui";
 import { validTask } from "../../schemas/task";
 import { useState } from "react";
 import { Modal } from "../../../../shared";
@@ -66,31 +67,22 @@ export function TaskForm({
             ))}
           </div>
         </fieldset>
-        <label>
-          دسته‌بندی
-          <input
-            list="categories"
-            placeholder="انتخاب یا نوشتن دستهٔ جدید"
-            value={t.category}
-            onChange={(e) => set({ ...t, category: e.target.value })}
-          />
-        </label>
-        <datalist id="categories">
-          {[...options].map((c) => (
-            <option key={c} value={c} />
-          ))}
-        </datalist>
+        <Autocomplete
+          label="دسته‌بندی"
+          options={[...options].filter((s): s is string => !!s)}
+          placeholder="انتخاب یا نوشتن دستهٔ جدید"
+          value={t.category}
+          onChange={(e) => set({ ...t, category: e.target.value })}
+        />
         <DuePicker value={t.due} onChange={(due) => set({ ...t, due })} />
-        <label>
-          توضیحات
-          <textarea
-            value={t.note}
-            onChange={(e) => set({ ...t, note: e.target.value })}
-          />
-        </label>
-        <button disabled={!validTask(t)} className="primary">
+        <Textarea
+          label="توضیحات"
+          value={t.note}
+          onChange={(e) => set({ ...t, note: e.target.value })}
+        />
+        <Button type="submit" disabled={!validTask(t)}>
           ذخیره کار
-        </button>
+        </Button>
       </form>
     </Modal>
   );

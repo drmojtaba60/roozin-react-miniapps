@@ -1,3 +1,4 @@
+import { Segmented, Select, EmptyState } from "../../../../shared/ui";
 import { useState } from "react";
 import { useTasks } from "../../stores";
 import { TaskList } from "../containers/TaskList";
@@ -20,16 +21,19 @@ export function Tasks() {
       </header>
       <section>
         <div className="flex flex-wrap gap-2 p-4">
-          {["همه", "در انتظار", "انجام‌شده"].map((f, i) => (
-            <button
-              key={f}
-              className={filter === i ? "active" : ""}
-              onClick={() => choose(i)}
-            >
-              {f}
-            </button>
-          ))}
-          <select
+          <Segmented
+            label="وضعیت کار"
+            options={["همه", "در انتظار", "انجام‌شده"].map((label, i) => ({
+              label,
+              value: String(i),
+            }))}
+            value={String(filter)}
+            onChange={(v) => choose(Number(v))}
+          />
+          <Select
+            hideLabel
+            label="فیلتر دسته‌بندی"
+            wrapperClass="mr-auto max-w-full"
             className="bordered rounded-lg px-2 mr-auto max-w-full"
             aria-label="فیلتر دسته‌بندی"
             value={active}
@@ -39,10 +43,10 @@ export function Tasks() {
             {options.map((c) => (
               <option key={c}>{c}</option>
             ))}
-          </select>
+          </Select>
         </div>
         <TaskList items={list} />
-        {!list.length && <article>کاری در این فهرست نیست</article>}
+        {!list.length && <EmptyState title="کاری در این فهرست نیست" />}
       </section>
     </div>
   );

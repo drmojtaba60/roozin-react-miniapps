@@ -1,8 +1,7 @@
 import { get, set, del } from "idb-keyval";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { useEffect, useRef } from "react";
-import { X } from "lucide-react";
+export { Modal } from "./ui/overlays";
 export const num = (n: number) =>
   n.toLocaleString("fa", { useGrouping: false });
 export const status = create<{ ready: boolean; error: boolean }>(() => ({
@@ -61,30 +60,3 @@ export function collection<T extends { id: string }>(name: string) {
   );
 }
 const pending = new Set<string>();
-export function Modal({
-  title,
-  close,
-  children,
-}: {
-  title: string;
-  close: () => void;
-  children: React.ReactNode;
-}) {
-  const ref = useRef<HTMLDialogElement>(null);
-  // پس از اتصال به DOM، مرورگر با showModal تعامل با پس‌زمینه را محدود می‌کند.
-  // رویداد cancel هنگام فشردن Escape وضعیت فرم در کامپوننت والد را هم پاک می‌کند.
-  useEffect(() => {
-    ref.current?.showModal();
-  }, []);
-  return (
-    <dialog ref={ref} onCancel={close} aria-label={title}>
-      <header>
-        <h2>{title}</h2>
-        <button aria-label="بستن" onClick={close}>
-          <X />
-        </button>
-      </header>
-      {children}
-    </dialog>
-  );
-}

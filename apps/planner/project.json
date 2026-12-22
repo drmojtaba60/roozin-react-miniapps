@@ -1,0 +1,8 @@
+{
+  "name": "planner",
+  "projectType": "application",
+  "targets": {
+    "serve": { "command": "vite" },
+    "build": { "command": "tsc && vite build" }
+  }
+}

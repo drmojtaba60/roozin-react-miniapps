@@ -1,0 +1,5 @@
+import tailwind from "@tailwindcss/vite";
+
+// تبدیل خودکار JSX در esbuild با گزینهٔ react-jsx در tsconfig هماهنگ است.
+// در نتیجه فایل‌های TSX برای استفاده از JSX به وارد کردن دستی React نیاز ندارند.
+export default { plugins: [tailwind()], esbuild: { jsx: "automatic" } };

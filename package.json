@@ -1,0 +1,27 @@
+{
+  "name": "rooz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nx serve planner",
+    "build": "nx build planner"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "^5",
+    "idb-keyval": "^6",
+    "lucide-react": "latest",
+    "@fontsource-variable/vazirmatn": "latest",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5"
+  },
+  "devDependencies": {
+    "nx": "latest",
+    "vite": "^7",
+    "typescript": "^5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "prettier": "^3"
+  }
+}

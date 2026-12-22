@@ -10,12 +10,14 @@ function subscribe(fn: () => void) {
   window.addEventListener("hashchange", fn);
   return () => window.removeEventListener("hashchange", fn);
 }
-import { NotebookPen, Repeat2, Wallet } from "lucide-react";
+import { NotebookPen, Repeat2, Wallet, LayoutDashboard } from "lucide-react";
+import { Dashboard } from "../../libs/features/dashboard";
 import { Notes } from "../../libs/features/notes";
 import { Habits } from "../../libs/features/habits";
 import { Expenses } from "../../libs/features/expenses";
 import "./mini.css";
 const pages = [
+  ["#/dashboard", "داشبورد", LayoutDashboard, Dashboard],
   ["#/calendar", "تقویم ماهانه", CalendarDays, Calendar],
   [tasksPath, "کارهای من", ListChecks, Tasks],
   ["#/notes", "یادداشت‌ها", NotebookPen, Notes],

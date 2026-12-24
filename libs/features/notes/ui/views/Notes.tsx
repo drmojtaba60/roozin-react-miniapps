@@ -1,3 +1,4 @@
+import { noteSchema } from "../../schemas/note";
 import { useState } from "react";
 import { useItems } from "../../stores";
 import type { Item } from "../../types";
@@ -63,12 +64,14 @@ export function Notes() {
       )}
       {draft && (
         <Editor
+          fields={["title"]}
           title="یادداشت"
-          value={draft.title}
+          schema={noteSchema}
+          draft={draft}
           change={(title) => set({ ...draft, title })}
           close={() => set(undefined)}
-          save={() => {
-            save({ ...draft, title: draft.title.trim(), updated: Date.now() });
+          save={(data) => {
+            save({ ...data, updated: Date.now() });
             query("");
           }}
         >

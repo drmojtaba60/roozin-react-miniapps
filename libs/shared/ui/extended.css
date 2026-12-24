@@ -1,0 +1,221 @@
+.rx-grid,
+.rx-transfer,
+.rx-days {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.rx-example,
+.rx-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.rx-example h3 {
+  font-weight: 700;
+  font-size: 15px;
+}
+.rx-tab-icon,
+.rx-color,
+.rx-tree label,
+.rx-rate,
+.rx-slide {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.rx-tab-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+.rx-rate button {
+  padding: 4px;
+  color: light-dark(#b66700, #ffce6d);
+}
+.rx-rate svg {
+  width: 24px;
+  height: 24px;
+}
+:root .rx-color input[type="color"] {
+  width: 46px;
+  height: 36px;
+  margin: 0;
+  padding: 3px;
+  cursor: pointer;
+}
+.rx-days {
+  gap: 4px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+.rx-calendar {
+  width: 100%;
+  min-width: min(270px, 75vw);
+}
+.rx-days span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.rx-days button {
+  position: relative;
+  padding: 6px 0;
+}
+:root .rx-days button[aria-pressed="true"] {
+  background: var(--rz-fill);
+  color: white;
+}
+.rx-dot {
+  position: absolute;
+  bottom: 2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #15be9a;
+}
+.rx-levels {
+  display: grid;
+  gap: 14px;
+}
+.rx-tree {
+  padding-inline-start: 18px;
+}
+.rx-tree label,
+.rx-tree summary {
+  padding: 6px;
+  cursor: pointer;
+}
+.rx-transfer {
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: center;
+}
+.rx-pane {
+  align-self: stretch;
+  max-height: 320px;
+  overflow: auto;
+}
+.rx-count {
+  position: relative;
+  display: inline-flex;
+}
+.rx-count sup {
+  position: absolute;
+  inset-inline-end: -6px;
+  top: -5px;
+  color: white;
+  background: var(--tone);
+  border-radius: 99px;
+  line-height: 20px;
+  min-width: 20px;
+  text-align: center;
+  padding: 0 4px;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.rx-qr {
+  max-width: 100%;
+  align-self: center;
+  border-radius: 8px;
+}
+.rx-slide {
+  justify-content: center;
+  height: 155px;
+  border-radius: 14px;
+  background: linear-gradient(125deg, #372788, #8561de);
+  color: white;
+  font-weight: 700;
+}
+.rx-slide[data-index="1"] {
+  background: linear-gradient(125deg, #126666, #158277);
+}
+.rx-slide[data-index="2"] {
+  background: linear-gradient(125deg, #174184, #3467c1);
+}
+.rx-group,
+.rx-line {
+  padding: 10px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.rx-group {
+  background: var(--soft);
+  font-weight: bold;
+}
+@media (max-width: 760px) {
+  .rx-grid {
+    grid-template-columns: 100%;
+  }
+  .rx-example,
+  .rx-pane {
+    padding: 10px;
+  }
+  .rx-transfer {
+    gap: 4px;
+    grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr);
+  }
+  .rx-transfer .rz-btn {
+    padding: 3px !important;
+  }
+  .rx-pane {
+    font-size: 12px;
+  }
+  .rx-calendar {
+    min-width: 0;
+  }
+  .rz-float .rx-calendar {
+    min-width: 72vw;
+  }
+}
+.rx-spin {
+  position: relative;
+  min-width: 0;
+}
+.rx-spin-label,
+.rx-cover,
+:root dialog.rx-screen[open] {
+  display: grid;
+  place-items: center;
+}
+.rx-spin-label {
+  gap: 7px;
+  align-content: center;
+  color: var(--ink);
+  font-size: 14px;
+  padding: 8px;
+}
+.rx-spin-label svg {
+  color: var(--accent);
+  width: 32px;
+  height: 32px;
+}
+.rx-spin-label[data-size="sm"] svg {
+  width: 20px;
+  height: 20px;
+}
+.rx-spin-label[data-size="lg"] svg {
+  width: 46px;
+  height: 46px;
+}
+.rx-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  border-radius: 14px;
+}
+:root dialog.rx-screen {
+  width: fit-content;
+  max-width: 90vw;
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: var(--rz-shadow);
+}
+:root dialog.rx-screen::backdrop {
+  background: #12112e80;
+  backdrop-filter: blur(5px);
+}

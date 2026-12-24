@@ -1,3 +1,4 @@
+import { expenseSchema } from "../../schemas/expense";
 import { MoneyInput, Input } from "../../../../shared/ui";
 import { useState } from "react";
 import { useItems } from "../../stores";
@@ -82,40 +83,41 @@ export function Expenses() {
       {draft && (
         <Editor
           title="جزئیات هزینه"
-          value={draft.title}
+          schema={expenseSchema}
+          draft={{ ...draft, amount: raw }}
           change={(title) => set({ ...draft, title })}
-          valid={amount > 0}
+          fields={["title", "amount"]}
           close={() => set(undefined)}
-          save={() => {
-            save({
-              ...draft,
-              title: draft.title.trim(),
-              category: draft.category.trim() || "سایر",
-              amount,
-            });
-            move(draft.day);
+          save={(data) => {
+            save(data);
+            move(data.day);
           }}
         >
-          <MoneyInput
-            label="مبلغ به تومان"
-            required
-            value={raw}
-            onChange={(e) => type(e.target.value)}
-            hint={amount ? money(amount) : undefined}
-            error={raw && !amount ? "مبلغ باید عدد صحیح مثبت باشد." : undefined}
-          />
-          <Input
-            label="دسته‌بندی"
-            placeholder="مثلاً حمل‌ونقل"
-            value={draft.category}
-            onChange={(e) => set({ ...draft, category: e.target.value })}
-          />
-          <DuePicker
-            label="تاریخ هزینه"
-            clearable={false}
-            value={draft.day}
-            onChange={(day) => set({ ...draft, day: day ?? localDay() })}
-          />
+          {(errors) => (
+            <>
+              <MoneyInput
+                name="amount"
+                label="مبلغ به تومان"
+                required
+                value={raw}
+                onChange={(e) => type(e.target.value)}
+                hint={amount ? money(amount) : undefined}
+                error={errors.amount}
+              />
+              <Input
+                label="دسته‌بندی"
+                placeholder="مثلاً حمل‌ونقل"
+                value={draft.category}
+                onChange={(e) => set({ ...draft, category: e.target.value })}
+              />
+              <DuePicker
+                label="تاریخ هزینه"
+                clearable={false}
+                value={draft.day}
+                onChange={(day) => set({ ...draft, day: day ?? localDay() })}
+              />
+            </>
+          )}
         </Editor>
       )}
     </div>

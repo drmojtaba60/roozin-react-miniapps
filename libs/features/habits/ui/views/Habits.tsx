@@ -1,3 +1,4 @@
+import { habitSchema } from "../../schemas/habit";
 import { useState } from "react";
 import { useItems } from "../../stores";
 import type { Item } from "../../types";
@@ -60,11 +61,13 @@ export function Habits() {
       ))}
       {draft && (
         <Editor
+          fields={["title"]}
           title="عادت روزانه"
-          value={draft.title}
+          schema={habitSchema}
+          draft={draft}
           change={(title) => set({ ...draft, title })}
           close={() => set(undefined)}
-          save={() => save({ ...draft, title: draft.title.trim() })}
+          save={save}
         />
       )}
     </div>

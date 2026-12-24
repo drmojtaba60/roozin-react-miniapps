@@ -1,0 +1,139 @@
+.ru-tag,
+.ru-progress,
+.ru-tree li > div,
+.ru-confirm {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ru-tag {
+  display: inline-flex;
+  font-size: 13px;
+  border-radius: 8px;
+  color: var(--fg);
+  background: var(--wash);
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+}
+.ru-tag button {
+  padding: 1px;
+}
+.ru-tag svg {
+  width: 15px;
+  height: 15px;
+}
+.ru-result {
+  text-align: center;
+  padding: 16px;
+  display: grid;
+  place-items: center;
+  gap: 14px;
+}
+.ru-result svg {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 12px;
+  color: var(--fg);
+}
+.ru-result h3 {
+  font-weight: 750;
+  font-size: 18px;
+}
+.ru-confirm {
+  align-items: flex-start;
+  flex-direction: column;
+  padding: 17px;
+  gap: 12px;
+}
+.ru-progress progress {
+  accent-color: var(--fg);
+  min-width: 0;
+  height: 14px;
+}
+.ru-tree li > div > span,
+.ru-tree button[aria-expanded] {
+  width: 30px;
+  padding: 4px;
+}
+.ru-tree ul ul {
+  margin-inline-start: 15px;
+  padding-inline-start: 10px;
+  border-inline-start: 1px dashed var(--rz-border);
+}
+.ru-tree button[aria-expanded="true"] svg {
+  transform: rotate(-90deg);
+}
+:root .ru-tree button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--tint);
+}
+.ru-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  overflow: hidden;
+}
+.ru-shade:empty {
+  background: #090c21aa;
+}
+.ru-spot {
+  position: absolute;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 3px #ab93ff,
+    0 0 0 200vmax #090c21b5;
+}
+.ru-tour {
+  position: fixed;
+  z-index: 141;
+  width: min(335px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  box-shadow: 0 14px 60px #080c2633;
+}
+.ru-tour p {
+  margin: 8px 0 16px;
+}
+.rz-modal[data-placement="left"] {
+  inset: 0 auto 0 0;
+  --from: translateX(-100%);
+}
+.rz-modal[data-placement="right"] {
+  inset: 0 0 0 auto;
+  --from: translateX(100%);
+}
+.rz-modal[data-placement="top"],
+.rz-modal[data-placement="bottom"] {
+  width: 100%;
+  max-height: 85dvh;
+}
+.rz-modal[data-placement="top"] {
+  inset: 0 0 auto;
+  --from: translateY(-100%);
+}
+.rz-modal[data-placement="bottom"] {
+  inset: auto 0 0;
+  --from: translateY(100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rz-modal[data-drawer="true"] {
+    animation: ruSlide 0.24s ease-out;
+  }
+}
+@keyframes ruSlide {
+  from {
+    transform: var(--from);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.ru-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}

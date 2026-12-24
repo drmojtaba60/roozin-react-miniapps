@@ -14,7 +14,13 @@ function subscribe(fn: () => void) {
   window.addEventListener("hashchange", fn);
   return () => window.removeEventListener("hashchange", fn);
 }
-import { NotebookPen, Repeat2, Wallet, LayoutDashboard } from "lucide-react";
+import {
+  NotebookPen,
+  Repeat2,
+  Wallet,
+  LayoutDashboard,
+  Users,
+} from "lucide-react";
 import { Dashboard } from "../../libs/features/dashboard";
 import { Notes } from "../../libs/features/notes";
 import { Habits } from "../../libs/features/habits";
@@ -22,6 +28,7 @@ import { Expenses } from "../../libs/features/expenses";
 import "./mini.css";
 import { ThemeSwitch } from "./ThemeSwitch";
 import "./theme.css";
+const TeamPage = lazy(() => import("./TeamPage"));
 const pages = [
   ["#/dashboard", "داشبورد", LayoutDashboard, Dashboard],
   ["#/calendar", "تقویم ماهانه", CalendarDays, Calendar],
@@ -29,6 +36,7 @@ const pages = [
   ["#/notes", "یادداشت‌ها", NotebookPen, Notes],
   ["#/habits", "عادت‌ها", Repeat2, Habits],
   ["#/expenses", "هزینه‌ها", Wallet, Expenses],
+  ["#/team", "تیم و محصولات", Users, TeamPage],
 ] as const;
 const Gallery = lazy(() => import("../../libs/shared/gallery"));
 function App() {
@@ -77,7 +85,9 @@ function App() {
               <Gallery />
             </Suspense>
           ) : ready ? (
-            <View />
+            <Suspense fallback={<Spinner />}>
+              <View />
+            </Suspense>
           ) : (
             !error && <Spinner />
           )}

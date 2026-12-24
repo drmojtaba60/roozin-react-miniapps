@@ -49,17 +49,17 @@ nav strong {
 .theme-switch button:focus-visible {
   outline: 2px solid var(--accent);
 }
-@media (max-width: 1420px) {
+@media (max-width: 1560px) {
   nav .storage {
     display: none;
   }
 }
-@media (max-width: 1280px) {
+@media (max-width: 1420px) {
   .theme-switch button span {
     display: none;
   }
 }
-@media (max-width: 1160px) {
+@media (max-width: 1280px) {
   nav {
     justify-content: center;
   }

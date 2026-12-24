@@ -4,6 +4,7 @@ import {
   Dialog as D,
   AlertDialog as A,
   Popover as P,
+  HoverCard as H,
   DropdownMenu as M,
   Tooltip as T,
   Accordion as F,
@@ -26,6 +27,8 @@ export function UIProvider({
       <T.Provider delayDuration={350}>
         {children}
         <Toaster
+          offset={{ top: 88 }}
+          mobileOffset={{ top: 154 }}
           dir={dir}
           position="bottom-center"
           toastOptions={{ className: "rz-toast" }}
@@ -43,6 +46,7 @@ export type DialogProps = {
   size?: "sm" | "md" | "lg" | "xl";
   dismissible?: boolean;
   drawer?: boolean;
+  placement?: "left" | "right" | "top" | "bottom";
 };
 /** پنجره فقط هنگام باز بودن نصب می‌شود. در فرم‌های حساس خروج با کلیک بیرون پیش‌فرض غیرفعال است. */
 export function Modal({
@@ -54,6 +58,7 @@ export function Modal({
   size = "md",
   dismissible = false,
   drawer,
+  placement = "left",
 }: DialogProps) {
   // در فرم‌های شرطی، دکمهٔ بازکننده بیرون درخت Dialog است. پس از لغو یا ذخیره،
   // اگر دکمه هنوز در سند باشد فوکوس را به همان نقطه بازمی‌گردانیم.
@@ -73,6 +78,7 @@ export function Modal({
           className="rz-modal"
           data-size={size}
           data-drawer={drawer}
+          data-placement={drawer ? placement : undefined}
           onCloseAutoFocus={(event) => {
             if (opener instanceof HTMLElement && opener.isConnected) {
               event.preventDefault();
@@ -159,11 +165,29 @@ export function Tooltip({ trigger, children, side }: Floating) {
   );
 }
 export function Popover({
+  mode = "click",
   trigger,
   children,
   side,
   label,
-}: Floating & { label: string }) {
+}: Floating & { label: string; mode?: "click" | "hover" }) {
+  if (mode === "hover")
+    return (
+      <H.Root openDelay={160}>
+        <H.Trigger asChild>{trigger}</H.Trigger>
+        <H.Portal>
+          <H.Content
+            aria-label={label}
+            side={side}
+            sideOffset={6}
+            collisionPadding={8}
+            className="rz-float"
+          >
+            {children}
+          </H.Content>
+        </H.Portal>
+      </H.Root>
+    );
   return (
     <P.Root>
       <P.Trigger asChild>{trigger}</P.Trigger>
@@ -210,6 +234,7 @@ export function DropdownMenu({
   );
 }
 export type Panel = {
+  icon?: ReactNode;
   id: string;
   title: string;
   content: ReactNode;
@@ -237,6 +262,11 @@ export function Tabs({
       <B.List aria-label={label} className="rz-tabs">
         {items.map((i) => (
           <B.Trigger key={i.id} value={i.id} disabled={i.disabled}>
+            {i.icon && (
+              <span className="rx-tab-icon" aria-hidden>
+                {i.icon}
+              </span>
+            )}
             {i.title}
           </B.Trigger>
         ))}

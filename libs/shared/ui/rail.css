@@ -1,0 +1,200 @@
+.team-page > header {
+  padding-bottom: 0;
+}
+.rr {
+  margin: 22px 0 30px;
+  min-width: 0;
+}
+.rr-heading,
+.rr-heading h2,
+.rr-heading > div,
+.rr-controls,
+.rr-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rr-heading,
+.rr-price {
+  justify-content: space-between;
+}
+.rr-heading h2 {
+  font-size: 18px;
+}
+.rr-heading h2 svg {
+  color: var(--accent);
+  width: 23px;
+  height: 23px;
+}
+:root .rr-heading button.rz-btn {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+}
+.rr-window {
+  overflow: hidden;
+  padding-block: 14px 5px;
+  cursor: grab;
+  outline-offset: 3px;
+}
+.rr-window:active {
+  cursor: grabbing;
+}
+.rr-track {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  margin-inline-start: -16px;
+}
+.rr-slot {
+  min-width: 0;
+  flex: 0 0 clamp(265px, 24.5%, 350px);
+  padding-inline-start: 16px;
+}
+.rr[data-compact="true"] .rr-slot {
+  flex-basis: clamp(174px, 16.5%, 230px);
+}
+.rr-slot > button {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: start;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  color: var(--ink);
+  text-align: start;
+  white-space: normal;
+  cursor: inherit;
+  gap: 8px;
+}
+:root .rr-slot > button:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--ink);
+}
+.rr-slot > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.rr[data-compact="true"] .rr-slot > button {
+  align-items: center;
+  padding: 18px 8px;
+  gap: 4px;
+}
+.rr-slot small {
+  font-size: 13px;
+}
+.rr-controls {
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.rr-controls button {
+  padding: 9px 4px;
+}
+.rr-controls button:after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 8px;
+  background: var(--rz-border);
+}
+.rr-controls button[aria-current]:after {
+  width: 24px;
+  background: var(--accent);
+}
+.rr-portrait {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  margin-bottom: 6px;
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 5px var(--soft);
+}
+.rr-visual {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  height: 132px;
+  border-radius: 13px;
+  isolation: isolate;
+  color: white;
+}
+.rr-visual:before,
+.rr-visual:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 165px;
+  height: 165px;
+  border-radius: 45px;
+  border: 1px solid #ffffff44;
+  transform: rotate(32deg);
+  background: #ffffff12;
+  left: -42px;
+  top: 20px;
+}
+.rr-visual:after {
+  left: auto;
+  top: -85px;
+  right: -60px;
+  transform: rotate(54deg);
+}
+.rr-visual svg {
+  width: 62px;
+  height: 62px;
+  stroke-width: 1.55;
+  filter: drop-shadow(0 6px 6px #18143338);
+}
+.rr-visual span {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  color: #373153;
+  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 24px;
+}
+.rr-price {
+  margin-top: auto;
+  flex-wrap: wrap;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+.rr-price del {
+  color: var(--muted);
+  font-size: 12px;
+}
+.rr-price strong {
+  margin-inline-start: auto;
+}
+@media (max-width: 500px) {
+  .rr-heading h2 {
+    font-size: 15px;
+  }
+  .rr-slot {
+    flex-basis: 84%;
+  }
+  .rr[data-compact="true"] .rr-slot {
+    flex-basis: 47%;
+  }
+  .rr-track {
+    margin-inline-start: -10px;
+  }
+  .rr-slot {
+    padding-inline-start: 10px;
+  }
+  .rr-heading {
+    gap: 4px;
+  }
+}

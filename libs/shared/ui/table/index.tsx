@@ -1,3 +1,4 @@
+import { Pagination } from "../navigation";
 import { useMemo, useState, type ReactNode, type Key } from "react";
 import { queryRows, type Accessor, type Sort } from "./model";
 import { Button } from "../actions";
@@ -26,39 +27,6 @@ export type TableProps<T> = {
     label: (row: T) => string;
   };
 };
-export function Pagination({
-  page,
-  pages,
-  onChange,
-}: {
-  page: number;
-  pages: number;
-  onChange: (page: number) => void;
-}) {
-  return (
-    <div className="flex items-center justify-between gap-2 mt-3">
-      <Button
-        size="sm"
-        variant="outline"
-        disabled={page <= 1}
-        onClick={() => onChange(page - 1)}
-      >
-        قبلی
-      </Button>
-      <span aria-live="polite">
-        صفحهٔ {page.toLocaleString("fa")} از {pages.toLocaleString("fa")}
-      </span>
-      <Button
-        size="sm"
-        variant="outline"
-        disabled={page >= pages}
-        onClick={() => onChange(page + 1)}
-      >
-        بعدی
-      </Button>
-    </div>
-  );
-}
 /** برای داده‌های محلی، ترتیب عملیات فیلتر، مرتب‌سازی و سپس برش صفحه است. */
 export function DataTable<T>({
   label,

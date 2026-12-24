@@ -5,7 +5,11 @@ export type Size = "sm" | "md" | "lg";
 export type Tone =
   "neutral" | "brand" | "success" | "warning" | "danger" | "info";
 export type ButtonProps = ComponentProps<"button"> & {
-  variant?: "solid" | "outline" | "soft" | "ghost";
+  variant?: "solid" | "outline" | "soft" | "ghost" | "dashed" | "link";
+  shape?: "default" | "circle" | "round" | "square";
+  icon?: ReactNode;
+  iconPosition?: "start" | "end";
+  loading?: boolean;
   tone?: Tone;
   size?: Size;
   busy?: boolean;
@@ -19,7 +23,11 @@ export function Button({
   variant = "solid",
   tone = "brand",
   size = "md",
-  busy,
+  shape = "default",
+  icon,
+  iconPosition = "start",
+  loading,
+  busy = loading,
   disabled,
   startIcon,
   endIcon,
@@ -33,6 +41,7 @@ export function Button({
       {...rest}
       type={type}
       className={cx("rz-btn", fullWidth && "w-full", className)}
+      data-shape={shape}
       data-variant={variant}
       data-size={size}
       data-tone={tone}
@@ -42,10 +51,10 @@ export function Button({
       {busy ? (
         <LoaderCircle className="motion-safe:animate-spin" aria-hidden />
       ) : (
-        startIcon
+        (startIcon ?? (iconPosition === "start" ? icon : null))
       )}
       {children}
-      {endIcon}
+      {!busy && (endIcon ?? (iconPosition === "end" ? icon : null))}
     </button>
   );
 }
@@ -55,9 +64,13 @@ export function IconButton({
   ...rest
 }: Omit<ButtonProps, "children"> & { label: string; icon: ReactNode }) {
   return (
-    <Button variant="ghost" title={label} {...rest} aria-label={label}>
-      {icon}
-    </Button>
+    <Button
+      variant="ghost"
+      title={label}
+      {...rest}
+      aria-label={label}
+      icon={icon}
+    />
   );
 }
 export function ButtonGroup({
@@ -74,6 +87,7 @@ export function ButtonGroup({
   );
 }
 export type Choice<T extends string = string> = {
+  icon?: ReactNode;
   value: T;
   label: string;
   disabled?: boolean;
@@ -94,6 +108,7 @@ export function Segmented<T extends string>({
       {options.map((o) => (
         <Button
           key={o.value}
+          startIcon={o.icon}
           disabled={o.disabled}
           aria-pressed={value === o.value}
           variant={value === o.value ? "soft" : "ghost"}

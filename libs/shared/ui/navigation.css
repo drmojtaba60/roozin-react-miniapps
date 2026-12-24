@@ -1,0 +1,221 @@
+.rz-path,
+.rz-path li,
+.rz-path li > *,
+.rz-pagination,
+.rz-pagination > div,
+.rz-flow,
+.rz-flow li,
+.rz-flow li > *,
+.rz-folder,
+.rz-report {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rz-path,
+.rz-pagination {
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.rz-path {
+  color: var(--muted);
+}
+.rz-path button {
+  padding: 4px;
+}
+.rz-path [aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.rz-path a:hover,
+.rz-path button:hover {
+  color: var(--accent);
+}
+.rz-path svg {
+  width: 16px;
+}
+.rz-folder,
+.rz-report {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.rz-folder {
+  margin-top: 12px;
+  border-radius: 12px;
+  background: var(--soft);
+  flex-wrap: wrap;
+}
+.rz-report svg,
+.rz-folder svg {
+  color: var(--accent);
+}
+.rz-report .rz-badge,
+.rz-folder button {
+  margin-inline-start: auto;
+}
+.rz-pagination {
+  margin-top: 18px;
+  justify-content: center;
+  gap: 5px;
+}
+.rz-flow {
+  margin: 18px 0;
+  gap: 8px;
+}
+.rz-flow li:not(:last-child) {
+  flex: 1;
+}
+.rz-flow li:not(:last-child):after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+}
+.rz-flow li[data-state="finish"]:after {
+  background: var(--accent);
+}
+.rz-flow li > * {
+  padding: 5px;
+  font-size: 14px;
+  text-align: start;
+}
+.rz-flow li[data-state="wait"] {
+  color: var(--muted);
+}
+.rz-step-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--soft);
+}
+[data-state="finish"] > :is(button, div) > .rz-step-icon {
+  color: var(--accent);
+  background: var(--tint);
+}
+[data-state="process"] > :is(button, div) > .rz-step-icon {
+  background: var(--rz-fill);
+  color: white;
+  box-shadow: 0 0 0 4px var(--rz-focus);
+}
+.rz-flow li[data-state="error"] {
+  color: light-dark(#bb2545, #ff9ab3);
+}
+[data-state="error"] > :is(button, div) > .rz-step-icon {
+  background: #bd274b;
+  color: white;
+}
+.rz-flow[data-vertical="true"] {
+  flex-direction: column;
+  align-items: start;
+}
+@media (max-width: 600px) {
+  .rz-flow:not([data-vertical="true"]) li > * {
+    flex-direction: column;
+    font-size: 12px;
+  }
+  .rz-flow li:not(:last-child):after {
+    min-width: 5px;
+  }
+}
+:root .rz-btn[data-variant="dashed"],
+:root .rz-btn[data-variant="link"] {
+  color: var(--fg);
+  background: transparent;
+}
+:root .rz-btn[data-variant="dashed"] {
+  border: 1px dashed var(--fg);
+}
+:root .rz-btn[data-variant="link"]:hover {
+  text-decoration: underline;
+}
+:root .rz-btn[data-shape="round"] {
+  border-radius: 999px;
+}
+:root .rz-btn:is([data-shape="circle"], [data-shape="square"]) {
+  padding: 0;
+  width: 40px;
+  height: 40px;
+}
+:root .rz-btn:is([data-shape="circle"], [data-shape="square"])[data-size="sm"] {
+  width: 32px;
+  height: 32px;
+}
+:root .rz-btn:is([data-shape="circle"], [data-shape="square"])[data-size="lg"] {
+  width: 48px;
+  height: 48px;
+}
+:root .rz-btn[data-shape="circle"] {
+  border-radius: 50%;
+}
+/* reset محلی برای جلوگیری از تأثیر استایل فرم‌های قدیمی بر ورودی فیلتر */
+.rz-field .rz-choice__control {
+  border: 1px solid var(--rz-border);
+  border-radius: 10px;
+  min-height: 44px;
+  background: var(--surface);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.rz-field .rz-choice__control--is-focused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--rz-focus);
+}
+.rz-field .rz-choice__value-container,
+.rz-choice__indicators {
+  gap: 6px;
+}
+.rz-field .rz-choice__placeholder,
+.rz-choice__indicators {
+  color: var(--muted);
+}
+.rz-field .rz-choice__multi-value {
+  background: var(--tint);
+  color: var(--accent);
+  padding: 3px 7px;
+  border-radius: 7px;
+  gap: 6px;
+}
+.rz-field .rz-choice__menu {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 26px #16122b24;
+  margin-block: 5px;
+  padding: 5px;
+  z-index: 20;
+}
+.rz-field .rz-choice__option,
+.rz-choice__menu-notice {
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+.rz-field .rz-choice__option--is-focused {
+  background: var(--soft);
+}
+.rz-field .rz-choice__option--is-selected {
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: bold;
+}
+.rz-field .rz-choice__option--is-selected:after {
+  content: "✓";
+  float: left;
+}
+.rz-field .rz-choice__option--is-disabled,
+.rz-choice__control--is-disabled {
+  opacity: 0.5;
+}
+:root .rz-field .rz-choice__control input {
+  min-height: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  background: transparent;
+  outline: none;
+}

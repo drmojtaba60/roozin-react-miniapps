@@ -1,3 +1,4 @@
+import { NavigationExamples } from "./NavigationExamples";
 import { useState } from "react";
 import { Plus, Settings } from "lucide-react";
 import * as UI from "./ui";
@@ -11,6 +12,10 @@ const rows = [
   { id: 2, title: "مطالعه", count: 3 },
   { id: 3, title: "خرید", count: 5 },
 ];
+import { Showcase } from "./Showcase";
+import { SpinExample } from "./SpinExample";
+import { FeedbackExamples } from "./FeedbackExamples";
+import { ExtendedExamples } from "./ExtendedExamples";
 export default function Gallery() {
   const [tags, setTags] = useState<string[]>([]),
     [checked, setChecked] = useState<string[]>([]),
@@ -20,7 +25,7 @@ export default function Gallery() {
     [dialog, show] = useState<"modal" | "drawer">();
   const Layer = dialog === "drawer" ? UI.Drawer : UI.Modal;
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="rz-gallery max-w-6xl mx-auto">
       <UI.Stack>
         <UI.Breadcrumbs
           items={[
@@ -28,11 +33,11 @@ export default function Gallery() {
             { label: "کتابخانهٔ رابط کاربری" },
           ]}
         />
-        <h1>کتابخانهٔ رابط کاربری روزین</h1>
-        <p>
-          برای آزمون تم از نوار بالا استفاده کنید. داده‌های نمونه در این صفحه
-          ذخیره نمی‌شوند.
-        </p>
+        <Showcase />
+        <FeedbackExamples />
+        <ExtendedExamples />
+        <SpinExample />
+        <NavigationExamples />
         <UI.Card>
           <UI.Stack>
             <h2>دکمه و عملیات</h2>

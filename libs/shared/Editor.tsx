@@ -1,3 +1,5 @@
+import type { z } from "zod";
+import { ZodForm } from "./forms/ZodForm";
 import { Button, IconButton, ConfirmDialog, Modal, Input } from "./ui";
 import { Pencil, Trash2, Plus } from "lucide-react";
 export function Heading({
@@ -43,47 +45,56 @@ export function Actions({
   );
 }
 /** تغییرات پیش‌نویس فقط با ارسال معتبر فرم به مخزن منتقل می‌شوند. */
-export function Editor({
+export function Editor<
+  S extends z.ZodType<{ title: string }, { title: string }>,
+>({
   title,
-  value,
+  schema,
+  draft,
   change,
   close,
   save,
-  valid = true,
   children,
+  fields,
 }: {
   title: string;
-  value: string;
-  change: (s: string) => void;
+  schema: S;
+  draft: z.input<S>;
+  change: (title: string) => void;
   close: () => void;
-  save: () => void;
-  valid?: boolean;
-  children?: React.ReactNode;
+  save: (data: z.output<S>) => void;
+  children?:
+    | React.ReactNode
+    | ((errors: Partial<Record<keyof z.input<S>, string>>) => React.ReactNode);
+  fields: readonly (keyof z.input<S> & string)[];
 }) {
   return (
     <Modal title={title} close={close}>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (value.trim() && valid) {
-            save();
-            close();
-          }
+      <ZodForm
+        schema={schema}
+        draft={draft}
+        fields={fields}
+        onValid={(data) => {
+          save(data);
+          close();
         }}
       >
-        <Input
-          label="عنوان"
-          required
-          autoFocus
-          value={value}
-          onChange={(e) => change(e.target.value)}
-        />
-
-        {children}
-        <Button type="submit" disabled={!valid || !value.trim()}>
-          ذخیره
-        </Button>
-      </form>
+        {(errors) => (
+          <>
+            <Input
+              name="title"
+              label="عنوان"
+              required
+              autoFocus
+              value={draft.title}
+              error={errors.title}
+              onChange={(e) => change(e.target.value)}
+            />
+            {typeof children === "function" ? children(errors) : children}
+            <Button type="submit">ذخیره</Button>
+          </>
+        )}
+      </ZodForm>
     </Modal>
   );
 }

@@ -1,3 +1,6 @@
+import { ZodForm } from "../../../../shared/forms/ZodForm";
+import { Input, TimeInput } from "../../../../shared/ui";
+import { meetingSchema } from "../../schemas/meeting";
 import {
   ChevronLeft,
   ChevronRight,
@@ -150,97 +153,101 @@ export function Calendar() {
           title={existing ? "ویرایش ملاقات" : "ملاقات جدید"}
           close={() => setEdit(undefined)}
         >
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              save({ ...edit, title: edit.title.trim() });
-              select(edit.date);
+          <ZodForm
+            schema={meetingSchema}
+            draft={edit}
+            fields={["title", "time"]}
+            onValid={(data) => {
+              save(data);
+              select(data.date);
               setEdit(undefined);
             }}
           >
-            <label>
-              پیام ملاقات
-              <input
-                autoFocus
-                required
-                pattern={String.raw`.*\S.*`}
-                value={edit.title}
-                onChange={(e) => setEdit({ ...edit, title: e.target.value })}
-              />
-            </label>
-            <header>
-              <button
-                type="button"
-                aria-label="روز قبل"
-                onClick={() => setEdit({ ...edit, date: edit.date - 1 })}
-              >
-                <ChevronRight />
-              </button>
-              {full.format(edit.date * ms)}{" "}
-              {num(
-                Number(
-                  formatter({
-                    year: "numeric",
-                    numberingSystem: "latn",
-                  }).format(edit.date * ms),
-                ),
-              )}
-              <button
-                type="button"
-                aria-label="روز بعد"
-                onClick={() => setEdit({ ...edit, date: edit.date + 1 })}
-              >
-                <ChevronLeft />
-              </button>
-            </header>
-            <label>
-              ساعت
-              <input
-                type="time"
-                required
-                value={edit.time}
-                onChange={(e) => setEdit({ ...edit, time: e.target.value })}
-              />
-            </label>
-            <label>
-              توضیحات
-              <textarea
-                value={edit.note}
-                onChange={(e) => setEdit({ ...edit, note: e.target.value })}
-              />
-            </label>
-            <div className="flex gap-3">
-              {colors.map((c, i) => (
-                <button
-                  key={c}
-                  aria-label={"رنگ " + num(i + 1)}
-                  type="button"
-                  className="swatch"
-                  style={{ background: c }}
-                  onClick={() => setEdit({ ...edit, color: i })}
-                >
-                  {edit.color === i ? "✓" : ""}
-                </button>
-              ))}
-            </div>
-            <header>
-              <button className="primary">ذخیره ملاقات</button>
-              {existing && (
-                <button
-                  type="button"
-                  className="text-red-600"
-                  onClick={() => {
-                    if (confirm("ملاقات حذف شود؟")) {
-                      remove(edit.id);
-                      setEdit(undefined);
-                    }
-                  }}
-                >
-                  حذف ملاقات
-                </button>
-              )}
-            </header>
-          </form>
+            {(errors) => (
+              <>
+                <Input
+                  label="پیام ملاقات"
+                  name="title"
+                  error={errors.title}
+                  required
+                  autoFocus
+                  value={edit.title}
+                  onChange={(e) => setEdit({ ...edit, title: e.target.value })}
+                />
+                <header>
+                  <button
+                    type="button"
+                    aria-label="روز قبل"
+                    onClick={() => setEdit({ ...edit, date: edit.date - 1 })}
+                  >
+                    <ChevronRight />
+                  </button>
+                  {full.format(edit.date * ms)}{" "}
+                  {num(
+                    Number(
+                      formatter({
+                        year: "numeric",
+                        numberingSystem: "latn",
+                      }).format(edit.date * ms),
+                    ),
+                  )}
+                  <button
+                    type="button"
+                    aria-label="روز بعد"
+                    onClick={() => setEdit({ ...edit, date: edit.date + 1 })}
+                  >
+                    <ChevronLeft />
+                  </button>
+                </header>
+                <TimeInput
+                  name="time"
+                  label="ساعت"
+                  required
+                  error={errors.time}
+                  value={edit.time}
+                  onChange={(e) => setEdit({ ...edit, time: e.target.value })}
+                />
+                <label>
+                  توضیحات
+                  <textarea
+                    value={edit.note}
+                    onChange={(e) => setEdit({ ...edit, note: e.target.value })}
+                  />
+                </label>
+                <div className="flex gap-3">
+                  {colors.map((c, i) => (
+                    <button
+                      key={c}
+                      aria-label={"رنگ " + num(i + 1)}
+                      type="button"
+                      className="swatch"
+                      style={{ background: c }}
+                      onClick={() => setEdit({ ...edit, color: i })}
+                    >
+                      {edit.color === i ? "✓" : ""}
+                    </button>
+                  ))}
+                </div>
+                <header>
+                  <button className="primary">ذخیره ملاقات</button>
+                  {existing && (
+                    <button
+                      type="button"
+                      className="text-red-600"
+                      onClick={() => {
+                        if (confirm("ملاقات حذف شود؟")) {
+                          remove(edit.id);
+                          setEdit(undefined);
+                        }
+                      }}
+                    >
+                      حذف ملاقات
+                    </button>
+                  )}
+                </header>
+              </>
+            )}
+          </ZodForm>
         </Modal>
       )}
     </>

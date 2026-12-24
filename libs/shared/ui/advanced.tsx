@@ -180,27 +180,6 @@ export function FileDropzone({
     </div>
   );
 }
-export function Steps({
-  items,
-  current,
-}: {
-  items: readonly string[];
-  current: number;
-}) {
-  return (
-    <ol className="flex flex-wrap gap-3">
-      {items.map((s, i) => (
-        <li
-          className="rounded-lg p-2 aria-[current=step]:bg-[var(--tint)]"
-          key={i}
-          aria-current={current === i ? "step" : undefined}
-        >
-          {(i + 1).toLocaleString("fa")} · {s}
-        </li>
-      ))}
-    </ol>
-  );
-}
 /** دامنهٔ خطا را به نمای فعلی محدود می‌کنیم تا مسیریابی بعد از خطای رندر همچنان کار کند. */
 export class ErrorBoundary extends Component<{
   children: ReactNode;

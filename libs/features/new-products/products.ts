@@ -1,0 +1,58 @@
+export const newProducts = [
+  {
+    id: "new-0",
+    title: "تمرکز",
+    category: "تایمر کار",
+    price: 120000,
+    symbol: "Timer",
+  },
+  {
+    id: "new-1",
+    title: "خوانا",
+    category: "دفتر مطالعه",
+    price: 195000,
+    symbol: "BookOpen",
+  },
+  {
+    id: "new-2",
+    title: "حسابیار",
+    category: "مدیریت مالی",
+    price: 370000,
+    symbol: "Wallet",
+  },
+  {
+    id: "new-3",
+    title: "صبح نو",
+    category: "برنامه روزانه",
+    price: 140000,
+    symbol: "CloudSun",
+  },
+  {
+    id: "new-4",
+    title: "لایه‌ها",
+    category: "سیستم طراحی",
+    price: 720000,
+    symbol: "Layers",
+  },
+  {
+    id: "new-5",
+    title: "ضربان",
+    category: "پیگیری عادت",
+    price: 210000,
+    symbol: "Activity",
+  },
+  {
+    id: "new-6",
+    title: "مسیر",
+    category: "نقشه راه",
+    price: 335000,
+    symbol: "Map",
+  },
+  {
+    id: "new-7",
+    title: "جرقه",
+    category: "دفتر ایده‌ها",
+    price: 150000,
+    symbol: "Lightbulb",
+  },
+] as const;

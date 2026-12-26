@@ -5,12 +5,17 @@ import { gzipSync } from "node:zlib";
 
 const manifest = JSON.parse(readFileSync("dist/.vite/manifest.json", "utf8"));
 const entry = "index.html";
+// داده‌های مشترک دو نسخه ممکن است باعث تولید کلید هش‌دار برای TeamPage شوند.
+const team = manifest[entry].dynamicImports.find(
+  (key) => manifest[key].name === "TeamPage",
+);
+assert.ok(team, "Missing dynamic TeamPage entry");
 const routes = [
   ...["Calendar", "Tasks", "Notes", "Habits", "Expenses"].map(
     (name) => `libs/features/${name.toLowerCase()}/ui/views/${name}.tsx`,
   ),
   "libs/features/karbon/index.tsx",
-  "apps/planner/TeamPage.tsx",
+  team,
   "libs/shared/gallery.tsx",
 ];
 
@@ -64,4 +69,11 @@ test("تصاویر محلی کاروسل در خروجی انتشار موجود
     assert.match(svg, /^<svg\b/);
     assert.match(svg, /<\/svg>\s*$/);
   }
+});
+
+test("نسخهٔ قبلی اسلایدرهای تیم فقط با درخواست کاربر بارگذاری می‌شود", () => {
+  const classic = "apps/planner/ClassicTeamRails.tsx";
+  assert.ok(manifest[team].dynamicImports.includes(classic));
+  assert.ok(!scripts(team).has(manifest[classic].file));
+  for (const file of scripts(team)) assert.doesNotMatch(file, /embla/i);
 });

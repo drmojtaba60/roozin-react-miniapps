@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اسلایدرهای نیتیو تیم و محصولات | روزین</title>
+<style>body{background:#f4f4fc;color:#252446;font:16px/2 Tahoma,sans-serif}main{max-width:780px;background:white;border-radius:22px;padding:4%;margin:4vh auto}h2,a{color:#5836bc}pre{direction:ltr;overflow:auto;background:#202039;color:#ece9ff;padding:18px;border-radius:14px}code{direction:ltr;unicode-bidi:isolate}</style>
+</head><body><main>
+<h1>اسلایدرهای نیتیو تیم و محصولات</h1>
+<p>در <a href="http://127.0.0.1:4173/#/team">دموی محلی</a> نسخهٔ نیتیو پیش‌فرض است. دکمهٔ «نسخهٔ قبلی» پیاده‌سازی Embla را بارگذاری می‌کند. هر دو نسخه از داده‌های یکسان استفاده می‌کنند.</p>
+<h2>استفادهٔ مستقل</h2>
+<p>فایل‌های NativeRail.tsx و nativeRailModel.ts در libs/shared/ui فقط به React، TypeScript و کلاس‌های Tailwind CSS پروژه نیاز دارند. برای استفادهٔ مستقل متغیرهای رنگ پوسته را تعریف کنید. مستقیماً از فایل کامپوننت وارد کنید.</p>
+<pre>import { NativeRail } from "./libs/shared/ui/NativeRail";
+
+&lt;NativeRail
+  title="اعضای تیم"
+  items={members}
+  compact
+  dir="rtl"
+  onPositionChange={index =&gt; console.log(index)}
+  render={person =&gt; (
+    &lt;button onClick={() =&gt; openProfile(person)}&gt;
+      {person.name}
+    &lt;/button&gt;
+  )}
+/&gt;</pre>
+<h2>رفتار و تنظیمات</h2>
+<p>هر آیتم باید id یکتا داشته باشد. تابع render آیتم و اندیس آن را دریافت می‌کند. برای عنوان می‌توان icon داد. در حالت compact حداکثر شش کارت و در حالت عادی حداکثر پنج کارت دیده می‌شود. ResizeObserver تعداد کارت‌ها را با عرض ردیف هماهنگ می‌کند. اندیس اولین کارت از صفر شروع می‌شود.</p>
+<p>برای حرکت از لمس، کشیدن با ماوس، دکمه‌های قبلی و بعدی یا نشانگرهای موقعیت استفاده کنید. کلیدهای چپ و راست با جهت rtl یا ltr هماهنگ‌اند. Home و End به ابتدا و انتها و PageUp و PageDown به اندازهٔ یک نما حرکت می‌کنند. با انتخاب کارت، جزئیات داخل dialog بومی باز می‌شود. با Escape یا دکمهٔ بستن به کارت بازگردید.</p>
+<h2>آزمون</h2>
+<p>با npm test محاسبهٔ موقعیت و مرزهای پیمایش و با npm run build تفکیک نسخهٔ قبلی از خروجی نیتیو را بررسی کنید. برای اجرای نسخهٔ ساخته‌شده از npx vite preview استفاده کنید. قیمت نهایی و شرح محصول را با نسخهٔ قبلی مقایسه کنید. پس از کشیدن کارت، جزئیات نباید ناخواسته باز شود.</p>
+</main></body></html>

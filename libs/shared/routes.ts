@@ -13,11 +13,12 @@ export const routes = {
 export type Route = keyof typeof routes;
 export const routeNames = Object.keys(routes) as Route[];
 
-export function hrefFor<T extends Route>(route: T) {
-  return `#/${route}` as const;
-}
 
-export function resolveRoute(hash: string): Route {
-  const path = hash.split("?", 1)[0].replace(/\/+$/, "");
-  return routeNames.find((name) => hrefFor(name) === path) ?? "dashboard";
+const appBase = import.meta.env?.BASE_URL ?? "/";
+export function hrefFor(route: Route, base = appBase) {
+  return base + route + "/";
+}
+export function resolveRoute(pathname: string, base = appBase): Route {
+  const path = pathname.split("?", 1)[0].replace(/\/+$/, "") + "/";
+  return routeNames.find((name) => hrefFor(name, base) === path) ?? "dashboard";
 }

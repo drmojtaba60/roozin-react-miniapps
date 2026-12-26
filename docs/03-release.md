@@ -8,7 +8,7 @@
 
 کامیت اولیه `9f2c09e` و راه‌اندازی Pages در `77900a3` ثبت شده‌اند. [گردش‌کار](../.github/workflows/pages.yml) با Node.js 24 وابستگی‌ها را نصب و تست‌ها و بیلد را اجرا می‌کند. سپس محتوای dist را منتشر می‌کند. [تنظیم Vite](../vite.config.ts) مسیر پایه را از VITE_BASE می‌گیرد تا فایل‌ها زیر نام مخزن پیدا شوند.
 
-پس از هر انتشار، [اجرای Actions](https://github.com/drmojtaba60/roozin-react-miniapps/actions) و مسیر [کارها](https://drmojtaba60.github.io/roozin-react-miniapps/#/tasks) را بررسی کنید. داده‌های localhost به دامنهٔ Pages منتقل نمی‌شوند. پاک کردن داده‌های سایت می‌تواند سوابق را حذف کند.
+پس از هر انتشار، [اجرای Actions](https://github.com/drmojtaba60/roozin-react-miniapps/actions) و مسیر [کارها](https://drmojtaba60.github.io/roozin-react-miniapps/tasks/) را بررسی کنید. داده‌های localhost به دامنهٔ Pages منتقل نمی‌شوند. پاک کردن داده‌های سایت می‌تواند سوابق را حذف کند.
 
 ## پرامپت ثبت تاریخچه
 

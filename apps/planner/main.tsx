@@ -97,13 +97,30 @@ const messages = {
 };
 const selectStorage = (s: { storage: StorageStatus }) => s.storage;
 function subscribe(fn: () => void) {
-  window.addEventListener("hashchange", fn);
-  return () => window.removeEventListener("hashchange", fn);
+  window.addEventListener("popstate", fn);
+  function navigate(event: MouseEvent) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!(link instanceof HTMLAnchorElement) || link.target || link.hasAttribute("download") ||
+        link.origin !== location.origin || link.hash ||
+        !routeNames.some(name => hrefFor(name) === link.pathname)) return;
+    event.preventDefault();
+    if (link.href === location.href) return;
+    history.pushState(null, "", link.href);
+    fn();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", navigate);
+  return () => {
+    window.removeEventListener("popstate", fn);
+    document.removeEventListener("click", navigate);
+  };
 }
 
 function App() {
   const current = useSyncExternalStore(subscribe, () =>
-    resolveRoute(location.hash),
+    resolveRoute(location.pathname),
   );
   const [, View] = pages[current];
   useEffect(() => {

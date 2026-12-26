@@ -1,3 +1,4 @@
+import { routeNames } from "../../../libs/shared/routes.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -76,4 +77,11 @@ test("نسخهٔ قبلی اسلایدرهای تیم فقط با درخواست
   assert.ok(manifest[team].dynamicImports.includes(classic));
   assert.ok(!scripts(team).has(manifest[classic].file));
   for (const file of scripts(team)) assert.doesNotMatch(file, /embla/i);
+});
+
+test("static entry points for direct navigation on Pages", () => {
+  const html = readFileSync("dist/index.html", "utf8");
+  for (const route of routeNames) {
+    assert.equal(readFileSync("dist/" + route + "/index.html", "utf8"), html);
+  }
 });

@@ -1,3 +1,4 @@
+import { ChartExample } from "./ChartExample";
 import { hrefFor } from "./routes";
 import { TimelineExample } from "./TimelineExample";
 import { NativeModalExample } from "./NativeModalExample";
@@ -150,6 +151,7 @@ function GalleryContent() {
             { label: "کتابخانهٔ رابط کاربری" },
           ]}
         />
+        <ChartExample />
         <NativeModalExample />
         <CarouselDemo />
         <TransferDemo />

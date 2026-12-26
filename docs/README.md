@@ -26,6 +26,7 @@
 20. [پنجرهٔ نیتیو](20-native-modal.html)
 21. [سرویس پنجرهٔ نیتیو](21-native-modal-service.html)
 22. [مسیریابی برنامه](22-routing.html)
+23. [نمودار تعاملی](23-chart.html)
 
 برای اجرای محلی با Node.js 24 در ریشهٔ پروژه، ابتدا `npm ci` و سپس `npm run dev` را اجرا کنید. آدرس را از خروجی Vite بخوانید. برای بررسی TypeScript و ساخت نسخهٔ تولیدی از `npm run build` استفاده کنید.
 

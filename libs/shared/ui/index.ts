@@ -50,3 +50,5 @@ export {
   type NativeModalContentProps,
 } from "./NativeModalService";
 export { NativeModalServiceHost } from "./NativeModalServiceHost";
+export * from "./Chart";
+export * from "./PieChart";

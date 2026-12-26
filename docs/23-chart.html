@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نمودار تعاملی روزین</title>
+<style>body{font:16px/2 Tahoma;background:#f4f4fc;color:#232340;margin:4% auto;padding:24px;max-width:760px}pre{background:#222340;color:white;padding:18px;overflow:auto;border-radius:16px}code{direction:ltr;unicode-bidi:isolate}</style>
+<h1>نمودار تعاملی روزین</h1>
+<p>برای مقایسهٔ چند مجموعه روی یک محور، از Chart در libs/shared/ui استفاده کنید. نمودار با SVG و React رسم می‌شود. مقادیر از چپ به راست به ترتیب ورودی قرار می‌گیرند.</p>
+<pre dir="ltr">import { Chart } from "./libs/shared/ui";
+
+&lt;Chart title="فروش" type="bar"
+  labels={["شنبه", "یکشنبه"]}
+  series={[{ label: "فروشگاه", values: [12, 24], color: "#9071fa" }]}
+  formatValue={n =&gt; n.toLocaleString("fa-IR")}
+  onSelect={index =&gt; console.log(index)}
+/&gt;</pre>
+<h2>تنظیمات و محدودیت‌ها</h2>
+<p>نوع پیش‌فرض <code>area</code> است. برای نمودار خطی <code>line</code> و برای ستون‌های گروهی <code>bar</code> را انتخاب کنید. رنگ اختیاری است. برای هر برچسب یک عدد متناهی در هر مجموعه لازم است. مقادیر منفی پشتیبانی می‌شوند. برای خوانایی در موبایل از برچسب کوتاه و تعداد محدود بازه‌ها استفاده کنید.</p>
+<h2>دایره‌ای و حلقه‌ای</h2>
+<p>از <code>type="pie"</code> یا <code>type="donut"</code> روی Chart استفاده کنید. هر مجموعه دایرهٔ مستقلی دارد و درصدها نسبت به مجموع همان مجموعه محاسبه می‌شوند. مقدار منفی مجاز نیست. اگر مجموع صفر باشد نمودار رسم نمی‌شود.</p>
+<pre dir="ltr">import { PieChart } from "./libs/shared/ui";
+&lt;PieChart title="سهم کارها" type="donut"
+  labels={["انجام شده","باقی مانده"]}
+  colors={["#0bb4a0","#835ded"]}
+  series={[{label:"امروز",values:[3,1]}]} /&gt;</pre>
+<p>PicChart نام دیگر PieChart است. با انتخاب قطعه یا دکمهٔ راهنما مقدار و درصد را ببینید. در نمونهٔ بالا سهم کارهای انجام‌شده باید ۷۵٪ باشد. با Tab و Enter هم انتخاب را بررسی کنید.</p>
+<h2>آزمون</h2>
+<p>پس از <code>npm test</code> و <code>npm run build</code> با <code>npx vite preview</code> وارد <a href="http://127.0.0.1:4173/ui/">گالری</a> شوید. نوع نمودار را تغییر دهید و با لمس، ماوس یا Tab مقادیر هر روز را با جدول مقایسه کنید. کلیک یا Enter تابع onSelect را با اندیس شروع‌شونده از صفر فراخوانی می‌کند.</p></html>

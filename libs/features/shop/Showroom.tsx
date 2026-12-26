@@ -1,7 +1,5 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import {
-  ChevronLeft,
-  ChevronRight,
   Flame,
   ArrowLeft,
   Scale,
@@ -15,6 +13,7 @@ import {
   Truck,
 } from "lucide-react";
 import { image } from "./store";
+import { NativeRail } from "../../shared/ui/NativeRail";
 import { sale, type Product, freeShipping, addComparison } from "./model";
 import "./showroom.css";
 const fa = (n: number) => n.toLocaleString("fa-IR");
@@ -36,14 +35,19 @@ export function Stories({ products, detail }: Browse) {
   ];
   return (
     <div className="dkStories">
-      {products.slice(0, labels.length).map((p, i) => (
-        <button key={p.id} onClick={() => detail(p)}>
-          <span>
-            <img src={image(p.id)} alt="" />
-          </span>
-          {labels[i]}
-        </button>
-      ))}
+      <NativeRail
+        title="استوری‌های فروشگاه"
+        minItemWidth={86}
+        items={products.slice(0, labels.length)}
+        render={(p, i) => (
+          <button type="button" className="dkStory" onClick={() => detail(p)}>
+            <span>
+              <img draggable={false} src={image(p.id)} alt="" />
+            </span>
+            {labels[i]}
+          </button>
+        )}
+      />
     </div>
   );
 }
@@ -54,38 +58,28 @@ export function Rail({
   special = false,
   all,
 }: Browse & { title: string; special?: boolean; all?: () => void }) {
-  const ref = useRef<HTMLDivElement>(null);
   if (!products.length) return null;
-  function scroll(dir: number) {
-    const el = ref.current!;
-    el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
-  }
   return (
-    <section
-      className={"dkRail " + (special ? "dkSale" : "")}
-      aria-label={title}
-    >
-      <header>
-        {special ? <Flame /> : <History />}
-        <h2>{title}</h2>
-        {all && (
-          <button onClick={all}>
-            مشاهده همه <ArrowLeft size={16} />
-          </button>
-        )}
-        <div className="flex gap-2">
-          <button aria-label={"قبلی " + title} onClick={() => scroll(1)}>
-            <ChevronRight />
-          </button>
-          <button aria-label={"بعدی " + title} onClick={() => scroll(-1)}>
-            <ChevronLeft />
-          </button>
-        </div>
-      </header>
-      <div ref={ref} className="dkStrip">
-        {products.map((p) => (
-          <button key={p.id} onClick={() => detail(p)}>
-            <img loading="lazy" src={image(p.id)} alt="" />
+    <div className={"dkRail " + (special ? "dkSale" : "")}>
+      <NativeRail
+        title={title}
+        icon={special ? <Flame /> : <History />}
+        items={products}
+        minItemWidth={148}
+        headerAction={
+          all && (
+            <button
+              type="button"
+              className="ms-auto flex items-center gap-2 text-xs font-bold"
+              onClick={all}
+            >
+              مشاهده همه <ArrowLeft size={16} />
+            </button>
+          )
+        }
+        render={(p) => (
+          <button type="button" className="dkDeal" onClick={() => detail(p)}>
+            <img draggable={false} loading="lazy" src={image(p.id)} alt="" />
             <span>{p.title}</span>
             <div>
               {!!p.off && <b>{fa(p.off)}٪</b>}
@@ -93,9 +87,9 @@ export function Rail({
             </div>
             {p.off > 0 && <del>{fa(p.price)}</del>}
           </button>
-        ))}
-      </div>
-    </section>
+        )}
+      />
+    </div>
   );
 }
 export function Showroom({

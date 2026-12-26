@@ -6,6 +6,15 @@ import {
   clampRail,
 } from "../ui/nativeRailModel.ts";
 
+test("قاب‌های استوری در عرض‌های مختلف فشرده نمی‌شوند", () => {
+  for (const [width, count] of [[320, 3], [1030, 10], [1200, 11]]) {
+    const layout = railLayout(width, 86, 11, 11);
+    assert.equal(layout.visible, count);
+    assert.equal(layout.last, 11 - count);
+    assert.ok(layout.stride - 16 >= 86);
+  }
+});
+
 test("اندازهٔ ردیف برای موبایل، دسکتاپ و فهرست خالی", () => {
   assert.deepEqual(railLayout(320, 218, 5, 8), {
     visible: 1,

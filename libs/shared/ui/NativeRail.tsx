@@ -13,7 +13,9 @@ export type NativeRailProps<T extends { id: string }> = {
   items: readonly T[];
   render: (item: T, index: number) => ReactNode;
   compact?: boolean;
+  minItemWidth?: number;
   icon?: ReactNode;
+  headerAction?: ReactNode;
   dir?: "rtl" | "ltr";
   onPositionChange?: (index: number) => void;
 };
@@ -23,7 +25,9 @@ export function NativeRail<T extends { id: string }>({
   items,
   render,
   compact = false,
+  minItemWidth,
   icon,
+  headerAction,
   dir = "rtl",
   onPositionChange,
 }: NativeRailProps<T>) {
@@ -35,8 +39,8 @@ export function NativeRail<T extends { id: string }>({
   const [index, setIndex] = useState(0);
   const { visible, last, stride } = railLayout(
     width,
-    compact ? 156 : 218,
-    compact ? 6 : 5,
+    minItemWidth ?? (compact ? 156 : 218),
+    minItemWidth === undefined ? (compact ? 6 : 5) : items.length,
     items.length,
   );
   const current = clampRail(index, last);
@@ -106,6 +110,7 @@ export function NativeRail<T extends { id: string }>({
             {number(items.length)}
           </span>
         </h2>
+        {headerAction}
         {last > 0 && (
           <div className="flex items-center gap-2">
             <span aria-live="polite" className="text-xs text-(--muted) me-1">
@@ -216,7 +221,7 @@ export function NativeRail<T extends { id: string }>({
         ))}
       </div>
       {last > 0 && (
-        <div className="flex justify-center gap-1 overflow-x-auto">
+        <div className="flex justify-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {Array.from({ length: last + 1 }, (_, i) => (
             <button
               type="button"

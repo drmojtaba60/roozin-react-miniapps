@@ -1,6 +1,4 @@
-.dkStories,
-.dkLinks,
-.dkStrip {
+.dkLinks {
   display: flex;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -9,7 +7,7 @@
   gap: 14px;
   padding: 14px 0 5px;
 }
-.dkStories button,
+.dkStory,
 .dkLinks button {
   display: grid;
   justify-items: center;
@@ -21,11 +19,12 @@
 }
 .dkStories {
   --story-size: 82px;
+  padding-top: 14px;
 }
-.dkStories button {
-  flex: 1 0 var(--story-size);
+.dkStory {
+  width: 100%;
 }
-.dkStories span {
+.dkStory span {
   box-sizing: border-box;
   width: var(--story-size);
   aspect-ratio: 1;
@@ -33,7 +32,7 @@
   background: linear-gradient(40deg, #ff9941, #ee2665, #7023ac);
   border-radius: 50%;
 }
-.dkStories img {
+.dkStory img {
   display: block;
   width: 100%;
   height: 100%;
@@ -54,14 +53,16 @@
   place-items: center;
 }
 .dkLinks span,
-.dkStories span,
+.dkStory span,
 .dkRank img,
 .dkCampaign img,
-.dkStrip img {
+.dkDeal img {
   transition: transform 0.22s;
 }
-:is(.dkLinks, .dkStories) button:hover span,
-:is(.dkRank, .dkCampaign, .dkStrip) button:hover img {
+.dkLinks button:hover span,
+.dkStory:hover span,
+:is(.dkRank, .dkCampaign) button:hover img,
+.dkDeal:hover img {
   transform: translateY(-3px) scale(1.04);
 }
 .dkRail {
@@ -97,30 +98,25 @@
   font-weight: 700;
   white-space: nowrap;
 }
-.dkRail header div button {
-  border: 1px solid #ffffff88;
-  border-radius: 50%;
-  padding: 4px;
-}
 .dkSale {
+  --muted: white;
+  --rz-border: #ffffff70;
   background: linear-gradient(115deg, #c01442, #ee3047 70%, #f94750);
   color: white;
   border: none;
 }
-.dkStrip {
-  justify-content: flex-start;
-  gap: 5px;
-  align-items: stretch;
-  scroll-snap-type: x mandatory;
-  padding: 0 0 6px;
-  scrollbar-color: #ffffff90 transparent;
+.dkSale h2 {
+  color: white;
 }
-.dkStrip button {
-  flex: 0 0 174px;
+.dkSale [aria-current="true"] span {
+  background: white;
+}
+.dkDeal {
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  scroll-snap-align: start;
   background: white;
   color: #232638;
   border: 1px solid #eee;
@@ -129,28 +125,28 @@
   font-size: 12px;
   text-align: right;
 }
-.dkStrip img {
+.dkDeal img {
   height: 128px;
   width: 100%;
   object-fit: contain;
 }
-.dkStrip span {
+.dkDeal span {
   height: 40px;
 }
-.dkStrip button div {
+.dkDeal div {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 4px;
   width: 100%;
 }
-.dkStrip b {
+.dkDeal b {
   background: #e32548;
   color: white;
   border-radius: 18px;
   padding: 1px 6px;
 }
-.dkStrip del {
+.dkDeal del {
   align-self: flex-end;
   color: #757985;
 }
@@ -307,17 +303,8 @@
   .dkRail {
     padding: 10px;
   }
-  .dkSale header > svg {
-    display: none;
-  }
-  .dkStrip button {
-    flex-basis: 154px;
-  }
   .dkRail header {
     flex-wrap: wrap;
-  }
-  .dkRail header div {
-    display: none;
   }
   .dkRank {
     margin: 0;

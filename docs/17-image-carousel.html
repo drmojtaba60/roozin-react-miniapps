@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاروسل تصاویر | روزین</title>
+<style>body{background:#f4f4fc;color:#252446;font:16px/2 Tahoma,sans-serif}main{max-width:760px;background:white;border-radius:22px;padding:4%;margin:4vh auto}img{width:100%;border-radius:16px}h2,a{color:#5836bc}pre{direction:ltr;overflow:auto;background:#202039;color:#ece9ff;padding:18px;border-radius:14px}</style>
+</head><body><main>
+<img src="../public/carousel/lake.svg" alt="طلوع در کنار دریاچه">
+<h1>کاروسل تصاویر</h1>
+<p>کامپوننت ImageCarousel در کنار Carousel قبلی برای نمایش تصویر، عنوان و توضیح ساخته شده است. موتور حرکت Embla و جهت پیمایش راست‌به‌چپ است.</p>
+<a href="http://127.0.0.1:4173/#/ui">مشاهدهٔ نمونه در گالری محلی</a>
+<h2>استفاده در React</h2>
+<pre>import { ImageCarousel } from "./libs/shared/ui";
+
+&lt;ImageCarousel
+  label="طبیعت"
+  slides={[
+    { id: "lake", src: "carousel/lake.svg", alt: "دریاچه", title: "سپیده‌دم" },
+    { id: "sea", src: "carousel/sea.svg", alt: "ساحل", caption: "فانوس دریایی" }
+  ]}
+  loop
+  thumbnails
+  autoplay={false}
+  interval={5500}
+  onSlideChange={console.log}
+/&gt;</pre>
+<h2>گزینه‌ها</h2>
+<p>هر تصویر به id یکتا، src و alt نیاز دارد. برای پیش‌نمایش کوچک‌تر از thumbnail و برای تنظیم محل برش از position مانند «center top» استفاده کنید. عنوان و شرح اختیاری هستند. با thumbnails={false} نقطه‌ها جای پیش‌نمایش‌ها را می‌گیرند. loop={false} گردش بی‌پایان را متوقف می‌کند. اندیس از صفر شروع می‌شود.</p>
+<p>پخش خودکار پیش‌فرض خاموش است. فاصله برحسب میلی‌ثانیه و حداقل دو ثانیه است. با قرار گرفتن ماوس روی تصویر یا پنهان شدن تب پخش موقتاً متوقف می‌شود. در حالت کاهش حرکت سیستم، پخش خودکار هنگام شروع غیرفعال است.</p>
+<h2>آزمون</h2>
+<p>پس از npm run build و اجرای npx vite preview، گالری را باز کنید. تصویر را بکشید، پیش‌نمایش‌ها و پخش را امتحان کنید. با کلید چپ به تصویر بعدی، راست به قبلی و با Home و End به ابتدا و انتها بروید. برای یک تصویر کنترل‌ها پنهان می‌شوند و تصویر خراب پیام جایگزین دارد.</p>
+</main></body></html>

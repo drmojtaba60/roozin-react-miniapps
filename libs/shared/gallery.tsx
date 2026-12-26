@@ -73,6 +73,39 @@ function GalleryContent() {
             { label: "کتابخانهٔ رابط کاربری" },
           ]}
         />
+        <UI.ImageCarousel
+          label="سفر در طبیعت"
+          slides={[
+            {
+              id: "lake",
+              src: "carousel/lake.svg",
+              alt: "کوه‌های برفی و انعکاس نارنجی خورشید روی دریاچه",
+              title: "سپیده‌دم دریاچه",
+              caption: "اولین پرتوهای آفتاب روی آب آرام کوهستان",
+            },
+            {
+              id: "sand",
+              src: "carousel/sand.svg",
+              alt: "تل‌های طلایی و کاروان کوچک در افق",
+              title: "سکوت کویر",
+              caption: "رد باریک باد روی شن‌های گرم عصر",
+            },
+            {
+              id: "night",
+              src: "carousel/night.svg",
+              alt: "آسمان پرستاره و جنگل کاج زیر نور ماه",
+              title: "شب‌های شمال",
+              caption: "پشت درختان کاج، آسمان به رنگ شفق درمی‌آید",
+            },
+            {
+              id: "sea",
+              src: "carousel/sea.svg",
+              alt: "فانوس دریایی در ساحل صخره‌ای و آب فیروزه‌ای",
+              title: "لبهٔ اقیانوس",
+              caption: "فانوس سفید و صدای موج‌های ساحل",
+            },
+          ]}
+        />
         <TransferDemo />
         <TimelineExample />
         <ModalServiceExample />

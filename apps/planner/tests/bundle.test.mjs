@@ -57,3 +57,11 @@ for (const route of routes) {
     t.diagnostic(`Additional JS: ${raw} bytes, gzip: ${gzip} bytes`);
   });
 }
+
+test("تصاویر محلی کاروسل در خروجی انتشار موجودند", () => {
+  for (const name of ["lake", "sand", "night", "sea"]) {
+    const svg = readFileSync(`dist/carousel/${name}.svg`, "utf8");
+    assert.match(svg, /^<svg\b/);
+    assert.match(svg, /<\/svg>\s*$/);
+  }
+});

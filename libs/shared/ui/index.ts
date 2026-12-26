@@ -39,3 +39,4 @@ export {
 } from "./ModalService";
 export { ModalServiceHost } from "./ModalServiceHost";
 export * from "./DragDrop";
+export * from "./ImageCarousel";

@@ -7,7 +7,12 @@ import { CalendarDays, ListChecks, HardDrive } from "lucide-react";
 import { RoozinLogo } from "../../libs/shared/ui/brand";
 import { Calendar } from "../../libs/features/calendar";
 import { Tasks, tasksPath } from "../../libs/features/tasks";
-import { status } from "../../libs/shared";
+import { canEdit, type StorageStatus } from "../../libs/shared/storage";
+import { useTasks } from "../../libs/features/tasks";
+import { useMeetings } from "../../libs/features/calendar";
+import { useHabits } from "../../libs/features/habits";
+import { useNotes } from "../../libs/features/notes";
+import { useExpenses } from "../../libs/features/expenses";
 import "@fontsource-variable/vazirmatn";
 import "./style.css";
 function subscribe(fn: () => void) {
@@ -39,12 +44,32 @@ const pages = [
   ["#/team", "تیم و محصولات", Users, TeamPage],
 ] as const;
 const Gallery = lazy(() => import("../../libs/shared/gallery"));
+const messages = {
+  readError:
+    "خواندن اطلاعات ممکن نشد. دسترسی مرورگر به فضای ذخیره‌سازی را بررسی کنید.",
+  invalid: "ساختار اطلاعات معتبر نیست. داده‌های قبلی دست‌نخورده باقی ماندند.",
+  future: "برای خواندن این اطلاعات به نسخهٔ جدیدتر برنامه نیاز دارید.",
+  migrationError: "ارتقای اطلاعات انجام نشد. فضای آزاد دستگاه را بررسی کنید.",
+  unsaved:
+    "تغییرات فقط در حافظه‌اند. پیش از بستن صفحه، فضای آزاد و تغییرات تب‌های دیگر را بررسی کنید.",
+};
+const selectStorage = (s: { storage: StorageStatus }) => s.storage;
 function App() {
   const hash = useSyncExternalStore(subscribe, () => location.hash);
   const [current, , , View] = pages.find(([path]) => path === hash) ?? pages[0];
-  // بازیابی IndexedDB ناهمگام است. تا پایان آن فرم‌ها را نمایش نمی‌دهیم
-  // تا ثبت زودهنگام روی فهرست خالی، داده‌های ذخیره‌شده را بازنویسی نکند.
-  const { ready, error } = status();
+  const stores = [
+    [tasksPath, "کارها", useTasks(selectStorage)],
+    ["#/calendar", "ملاقات‌ها", useMeetings(selectStorage)],
+    ["#/notes", "یادداشت‌ها", useNotes(selectStorage)],
+    ["#/habits", "عادت‌ها", useHabits(selectStorage)],
+    ["#/expenses", "هزینه‌ها", useExpenses(selectStorage)],
+  ] as const;
+  const own = stores.find(([path]) => path === current)?.[2];
+  const loading =
+    own?.phase === "loading" ||
+    (current === "#/dashboard" &&
+      stores.some(([, , s]) => s.phase === "loading"));
+  const blocked = own && !canEdit(own.phase);
   return (
     <>
       <nav>
@@ -74,22 +99,32 @@ function App() {
       </nav>
       <main>
         <ErrorBoundary key={hash}>
-          {error && (
-            <Alert tone="danger">
-              ذخیره یا بازیابی اطلاعات ناموفق بود. دسترسی مرورگر به فضای
-              ذخیره‌سازی را بررسی کنید.
-            </Alert>
-          )}
+          {stores.map(([path, label, { phase, retry }]) => {
+            if (phase === "ready" || phase === "loading" || phase === "saving")
+              return null;
+            return (
+              <Alert key={path} tone="danger">
+                {label} — {messages[phase]}{" "}
+                {current === "#/dashboard" &&
+                  hash !== "#/ui" &&
+                  phase !== "unsaved" &&
+                  "آمار این بخش ناقص است. "}
+                <button type="button" onClick={retry}>
+                  تلاش دوباره
+                </button>
+              </Alert>
+            );
+          })}
           {hash === "#/ui" ? (
             <Suspense fallback={<Spinner />}>
               <Gallery />
             </Suspense>
-          ) : ready ? (
+          ) : loading ? (
+            <Spinner />
+          ) : blocked ? null : (
             <Suspense fallback={<Spinner />}>
               <View />
             </Suspense>
-          ) : (
-            !error && <Spinner />
           )}
         </ErrorBoundary>
       </main>

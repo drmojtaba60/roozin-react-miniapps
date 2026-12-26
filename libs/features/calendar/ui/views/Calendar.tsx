@@ -1,3 +1,4 @@
+import { canEdit } from "../../../../shared/storage";
 import { ZodForm } from "../../../../shared/forms/ZodForm";
 import { Input, TimeInput } from "../../../../shared/ui";
 import { meetingSchema } from "../../schemas/meeting";
@@ -20,7 +21,7 @@ import {
 } from "../../../../shared/dates";
 import { colors, week } from "../../constants";
 import { useCalendar } from "../../hooks/useCalendar";
-import { DayTasks, useDueTasks } from "../../../tasks";
+import { DayTasks, useDueTasks, useTasks } from "../../../tasks";
 export function Calendar() {
   const {
     today,
@@ -38,6 +39,7 @@ export function Calendar() {
     existing,
   } = useCalendar();
   const due = useDueTasks();
+  const phase = useTasks((s) => s.storage.phase);
   return (
     <>
       <header>
@@ -117,7 +119,9 @@ export function Calendar() {
             <small>{today === selected ? "امروز" : "روز انتخاب‌شده"}</small>
             <h2>{full.format(selected * ms)}</h2>
           </div>
-          <DayTasks date={selected} items={due.get(selected) ?? []} />
+          {canEdit(phase) && (
+            <DayTasks date={selected} items={due.get(selected) ?? []} />
+          )}
           <header>
             <strong>ملاقات‌ها ({num(events(selected).length)})</strong>
             <button aria-label="افزودن ملاقات" onClick={() => add(selected)}>

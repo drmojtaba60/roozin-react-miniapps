@@ -14,3 +14,7 @@ export const expenseSchema = z.object({
     .transform(parseAmount)
     .pipe(z.int().positive("مبلغ باید عدد صحیح مثبت با جداکنندهٔ معتبر باشد.")),
 });
+
+export const storedExpenseSchema = expenseSchema.extend({
+  amount: z.int().positive(),
+});

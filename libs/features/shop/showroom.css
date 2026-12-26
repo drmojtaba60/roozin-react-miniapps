@@ -19,14 +19,24 @@
   font-weight: 650;
   flex: 1;
 }
+.dkStories {
+  --story-size: 82px;
+}
+.dkStories button {
+  flex: 1 0 var(--story-size);
+}
 .dkStories span {
+  box-sizing: border-box;
+  width: var(--story-size);
+  aspect-ratio: 1;
   padding: 3px;
   background: linear-gradient(40deg, #ff9941, #ee2665, #7023ac);
   border-radius: 50%;
 }
 .dkStories img {
-  width: 76px;
-  height: 76px;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   background: white;
   border-radius: 50%;
@@ -291,9 +301,8 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
   }
-  .dkStories img {
-    width: 60px;
-    height: 60px;
+  .dkStories {
+    --story-size: 66px;
   }
   .dkRail {
     padding: 10px;

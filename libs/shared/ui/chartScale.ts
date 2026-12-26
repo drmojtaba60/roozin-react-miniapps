@@ -3,7 +3,11 @@ export type ChartSeries = {
   values: readonly number[];
   color?: string;
 };
-export function chartScale(series: readonly ChartSeries[], count: number) {
+export function chartScale(
+  series: readonly ChartSeries[],
+  count: number,
+  integerAxis = false,
+) {
   if (!count || !series.length) return null;
   let low = 0,
     high = 0;
@@ -16,6 +20,10 @@ export function chartScale(series: readonly ChartSeries[], count: number) {
     }
   }
   if (low === high) high = 1;
+  if (integerAxis) {
+    low = Math.floor(low);
+    high = low + Math.ceil((high - low) / 4) * 4;
+  }
   const span = high - low;
   if (!Number.isFinite(span)) return null;
   return {

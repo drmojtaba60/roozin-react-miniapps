@@ -1,0 +1,13 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش‌های داشبورد روزین</title>
+<style>body{max-width:740px;margin:4vh auto;padding:24px;background:#f4f4fc;color:#262342;font:16px/2 Tahoma}article{background:white;border-radius:22px;padding:5%}h2,a{color:#5f42bf}code{direction:ltr;unicode-bidi:isolate}</style>
+<article><h1>گزارش‌های داشبورد</h1>
+<a href="http://127.0.0.1:4173/dashboard/">باز کردن داشبورد محلی</a>
+<p>در داشبورد بدون کار، برنامهٔ آتی و هزینهٔ این ماه، «نمایش گزارش نمونه» سه نمودار را با دادهٔ موقت نمایش می‌دهد. کارت‌های بالای صفحه، عادت‌ها، برنامه‌های نزدیک و یادداشت‌ها همیشه واقعی‌اند. برای خروج از نمونه «بازگشت به آمار من» را بزنید.</p>
+<h2>خواندن گزارش‌ها</h2>
+<ul><li>برنامهٔ پیش رو از امروز آغاز می‌شود. بازهٔ ۷ یا ۱۴ روزه و حالت ستونی یا سطحی را انتخاب کنید. هر روز تعداد کارهای باز با سررسید و ملاقات‌های همان روز را نشان می‌دهد. زیر نمودار جدول داده‌ها را باز کنید.</li>
+<li>حلقهٔ وضعیت همهٔ کارها را در سه گروه نمایش می‌دهد. کار باز بدون تاریخ یا با موعد امروز معوق محسوب نمی‌شود.</li>
+<li>دایرهٔ هزینه‌ها سهم چهار دستهٔ بزرگ و مجموع بقیه را در ماه شمسی جاری نشان می‌دهد. اگر جمع از محدودهٔ صحیح امن JavaScript بیشتر شود، مبلغ‌ها به صورت فهرست دقیق نمایش داده می‌شوند.</li></ul>
+<h2>پیاده‌سازی و آزمون</h2>
+<p>در <code>Dashboard.tsx</code> کامپوننت Chart به صورت تدریجی بارگیری می‌شود. گزینه‌های <code>integerAxis</code> و <code>initialIndex</code> محور صحیح و انتخاب اولیهٔ امروز را تنظیم می‌کنند. دسته‌بندی هزینه در <code>dashboard/services/index.ts</code> با BigInt انجام می‌شود.</p>
+<p>با <code>npm test</code> و <code>npm run build</code> آزمون‌ها را اجرا کنید. با <code>npx vite preview</code> در حالت نمونه، جمع هفت روز را با ۵۱ و چهارده روز را با ۹۹ مقایسه کنید. سهم کارهای انجام‌شده باید ۶۰٪ باشد.</p></article></html>

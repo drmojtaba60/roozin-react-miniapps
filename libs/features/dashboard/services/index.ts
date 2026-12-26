@@ -22,3 +22,11 @@ export function summarize(
     if (days[m.date - today]) days[m.date - today].meetings++;
   return { days, done, late, remaining: open.length - late };
 }
+export function expenseBreakdown(totals: ReadonlyMap<string, bigint>) {
+  const sorted = [...totals]
+    .filter(([, n]) => n > 0n)
+    .sort((a, b) => (a[1] === b[1] ? 0 : a[1] > b[1] ? -1 : 1));
+  if (sorted.length <= 4) return sorted;
+  const rest = sorted.slice(4).reduce((sum, [, n]) => sum + n, 0n);
+  return [...sorted.slice(0, 4), ["بقیهٔ دسته‌ها", rest] as [string, bigint]];
+}

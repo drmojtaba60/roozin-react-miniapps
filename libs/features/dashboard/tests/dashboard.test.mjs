@@ -29,3 +29,21 @@ test("داشبورد خالی شمارندهٔ ساختگی ندارد", () => {
   assert.equal(r.days.length, 7);
   assert.equal(r.done + r.remaining + r.late, 0);
 });
+import { expenseBreakdown } from "../services/index.ts";
+test("گزارش دسته‌ها مجموع دقیق را حفظ می‌کند", () => {
+  const data = new Map([
+    ["a", 1n],
+    ["b", 2n],
+    ["c", 3n],
+    ["d", 4n],
+    ["e", 9007199254740993n],
+    ["f", 5n],
+  ]);
+  const rows = expenseBreakdown(data);
+  assert.deepEqual(
+    rows.map(([, v]) => v),
+    [9007199254740993n, 5n, 4n, 3n, 3n],
+  );
+  assert.equal(data.size, 6);
+  assert.deepEqual(expenseBreakdown(new Map()), []);
+});

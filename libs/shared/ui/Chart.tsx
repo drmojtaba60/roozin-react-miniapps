@@ -3,6 +3,8 @@ import { useId, useState } from "react";
 import { chartScale, type ChartSeries } from "./chartScale";
 export type { ChartSeries };
 export type ChartProps = {
+  integerAxis?: boolean;
+  initialIndex?: number;
   title: string;
   labels: readonly string[];
   series: readonly ChartSeries[];
@@ -16,20 +18,27 @@ export function Chart({
   title,
   labels,
   series,
+  integerAxis,
+  initialIndex,
   type = "area",
   formatValue = number.format,
   onSelect,
 }: ChartProps) {
   const id = useId();
-  const [selected, setSelected] = useState<number>();
+  const [selected, setSelected] = useState(initialIndex);
   if (type === "pie" || type === "donut")
     return (
       <PieChart {...{ title, labels, series, type, formatValue, onSelect }} />
     );
   const count = labels.length;
   const active =
-    selected !== undefined && selected < count ? selected : count - 1;
-  const scale = chartScale(series, count);
+    selected !== undefined &&
+    Number.isInteger(selected) &&
+    selected >= 0 &&
+    selected < count
+      ? selected
+      : count - 1;
+  const scale = chartScale(series, count, integerAxis);
   if (!scale)
     return (
       <p role="status">

@@ -44,3 +44,8 @@ test("reject invalid pie data", () => {
   ])
     assert.equal(pieSlices(v), null);
 });
+test("محور شمارش، برچسب‌های صحیح و محدودهٔ کافی دارد", () => {
+  const scale = chartScale([row([0, 9])], 2, true);
+  assert.deepEqual(scale.ticks, [12, 9, 6, 3, 0]);
+  assert.equal(scale.y(9), 25);
+});

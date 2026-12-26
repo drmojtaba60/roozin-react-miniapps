@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کاروسل نیتیو | روزین</title>
+<style>body{background:#f4f4fc;color:#252446;font:16px/2 Tahoma,sans-serif}main{max-width:780px;background:white;border-radius:22px;padding:4%;margin:4vh auto}img{width:100%;border-radius:16px}h2,a{color:#5836bc}pre{direction:ltr;overflow:auto;background:#202039;color:#ece9ff;padding:18px;border-radius:14px}code{direction:ltr;unicode-bidi:isolate}</style>
+</head><body><main>
+<img src="../public/carousel/night.svg" alt="جنگل و دریاچه زیر نور ماه">
+<h1>کاروسل نیتیو تصاویر</h1>
+<p>در <a href="http://127.0.0.1:4173/#/ui">دموی محلی</a> با انتخاب «نیتیو» و «نسخهٔ قبلی» هر دو پیاده‌سازی را مقایسه کنید. <a href="17-image-carousel.html">ImageCarousel قبلی</a> همچنان در دسترس است.</p>
+<h2>راه‌اندازی مستقل</h2>
+<p>برای استفاده بدون وابستگی به گالری، مستقیماً فایل NativeImageCarousel.tsx را وارد کنید. فایل nativeCarouselModel.ts را کنار آن نگه دارید. پروژه باید React 19.3، TypeScript و Tailwind CSS 4 داشته باشد و مسیر فایل در محدودهٔ اسکن کلاس‌ها باشد. آیکون‌ها SVG داخلی هستند.</p>
+<pre>import { NativeImageCarousel } from "./libs/shared/ui/NativeImageCarousel";
+
+&lt;NativeImageCarousel
+  label="سفر در طبیعت"
+  slides={[
+    { id: "lake", src: "carousel/lake.svg", alt: "دریاچه", title: "سپیده‌دم" },
+    { id: "sea", src: "carousel/sea.svg", alt: "ساحل", caption: "فانوس دریایی" }
+  ]}
+  loop thumbnails autoplay interval={5500}
+  initialIndex={0} dir="rtl" fit="cover" fullscreen
+  onSlideChange={index =&gt; console.log(index)}
+/&gt;</pre>
+<h2>ورودی‌ها</h2>
+<p>هر اسلاید به id یکتا، src و alt نیاز دارد. عنوان، شرح، thumbnail و position اختیاری‌اند. برای انتخاب خودکار وضوح مناسب از srcSet و sizes استفاده کنید. اگر بندانگشتی خراب باشد، عکس اصلی و در صورت شکست آن پیام جایگزین نمایش داده می‌شود.</p>
+<p>پیش‌فرض‌ها شامل پیمایش حلقه‌ای و بندانگشتی، راست‌به‌چپ و برش cover است. با thumbnails={false} نقطه‌ها نمایش داده می‌شوند. fit="contain" کل تصویر را حفظ می‌کند. در حالت تمام‌صفحه هم تصویر کامل است. برای حذف کنترل بزرگ‌نمایی fullscreen={false} بدهید. اگر مرورگر اجازهٔ تمام‌صفحه ندهد، پنجرهٔ بومی dialog نمای بزرگ را در محدودهٔ همان تب باز می‌کند.</p>
+<p>اندیس آغازین و خروجی onSlideChange از صفر شروع می‌شوند. پخش خودکار پیش‌فرض خاموش است. فاصله برحسب میلی‌ثانیه با حداقل ۲۰۰۰ و پیش‌فرض ۵۵۰۰ است. پنهان شدن تب و مکث ماوس روی تصویر، پخش را موقتاً متوقف می‌کنند. پیمایش دستی پخش را خاموش می‌کند. تنظیم کاهش حرکت سیستم در شروع پخش و انیمیشن رعایت می‌شود.</p>
+<h2>آزمون</h2>
+<p>با npm test منطق حرکت را بررسی کنید. سپس npm run build و npx vite preview را اجرا کنید. در گالری تصویر را بکشید، بندانگشتی انتخاب کنید و با کلیدهای جهت، Home و End حرکت کنید. بعد از عبور از مرز فهرست، حلقه را خاموش و غیرفعال شدن دکمهٔ مرزی را بررسی کنید. برای خروج از تمام‌صفحه Escape را بزنید.</p>
+</main></body></html>

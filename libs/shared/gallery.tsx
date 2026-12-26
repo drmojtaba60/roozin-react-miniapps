@@ -56,6 +56,82 @@ function TransferDemo() {
   );
 }
 
+const landscapes = [
+  {
+    id: "lake",
+    src: "carousel/lake.svg",
+    alt: "کوه‌های برفی و انعکاس نارنجی خورشید روی دریاچه",
+    title: "سپیده‌دم دریاچه",
+    caption: "اولین پرتوهای آفتاب روی آب آرام کوهستان",
+  },
+  {
+    id: "sand",
+    src: "carousel/sand.svg",
+    alt: "تل‌های طلایی و کاروان کوچک در افق",
+    title: "سکوت کویر",
+    caption: "رد باریک باد روی شن‌های گرم عصر",
+  },
+  {
+    id: "night",
+    src: "carousel/night.svg",
+    alt: "آسمان پرستاره و جنگل کاج زیر نور ماه",
+    title: "شب‌های شمال",
+    caption: "پشت درختان کاج، آسمان به رنگ شفق درمی‌آید",
+  },
+  {
+    id: "sea",
+    src: "carousel/sea.svg",
+    alt: "فانوس دریایی در ساحل صخره‌ای و آب فیروزه‌ای",
+    title: "لبهٔ اقیانوس",
+    caption: "فانوس سفید و صدای موج‌های ساحل",
+  },
+];
+
+function CarouselDemo() {
+  const [mode, setMode] = useState<"native" | "classic">("native");
+  const [thumbs, setThumbs] = useState(true);
+  const [loop, setLoop] = useState(true);
+  const Slider = mode === "native" ? UI.NativeImageCarousel : UI.ImageCarousel;
+  return (
+    <UI.Stack>
+      <div className="flex flex-wrap gap-3 justify-between items-center">
+        <h2>گالری تصاویر</h2>
+        <UI.Segmented
+          label="نسخهٔ کاروسل"
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: "native", label: "نیتیو" },
+            { value: "classic", label: "نسخهٔ قبلی" },
+          ]}
+        />
+      </div>
+      <Slider
+        label="سفر در طبیعت"
+        slides={landscapes}
+        thumbnails={thumbs}
+        loop={loop}
+      />
+      <UI.Stack horizontal>
+        <UI.Button
+          aria-pressed={thumbs}
+          variant={thumbs ? "soft" : "outline"}
+          onClick={() => setThumbs(!thumbs)}
+        >
+          تصاویر بندانگشتی
+        </UI.Button>
+        <UI.Button
+          aria-pressed={loop}
+          variant={loop ? "soft" : "outline"}
+          onClick={() => setLoop(!loop)}
+        >
+          پیمایش حلقه‌ای
+        </UI.Button>
+      </UI.Stack>
+    </UI.Stack>
+  );
+}
+
 function GalleryContent() {
   const [tags, setTags] = useState<string[]>([]),
     [checked, setChecked] = useState<string[]>([]),
@@ -73,39 +149,7 @@ function GalleryContent() {
             { label: "کتابخانهٔ رابط کاربری" },
           ]}
         />
-        <UI.ImageCarousel
-          label="سفر در طبیعت"
-          slides={[
-            {
-              id: "lake",
-              src: "carousel/lake.svg",
-              alt: "کوه‌های برفی و انعکاس نارنجی خورشید روی دریاچه",
-              title: "سپیده‌دم دریاچه",
-              caption: "اولین پرتوهای آفتاب روی آب آرام کوهستان",
-            },
-            {
-              id: "sand",
-              src: "carousel/sand.svg",
-              alt: "تل‌های طلایی و کاروان کوچک در افق",
-              title: "سکوت کویر",
-              caption: "رد باریک باد روی شن‌های گرم عصر",
-            },
-            {
-              id: "night",
-              src: "carousel/night.svg",
-              alt: "آسمان پرستاره و جنگل کاج زیر نور ماه",
-              title: "شب‌های شمال",
-              caption: "پشت درختان کاج، آسمان به رنگ شفق درمی‌آید",
-            },
-            {
-              id: "sea",
-              src: "carousel/sea.svg",
-              alt: "فانوس دریایی در ساحل صخره‌ای و آب فیروزه‌ای",
-              title: "لبهٔ اقیانوس",
-              caption: "فانوس سفید و صدای موج‌های ساحل",
-            },
-          ]}
-        />
+        <CarouselDemo />
         <TransferDemo />
         <TimelineExample />
         <ModalServiceExample />

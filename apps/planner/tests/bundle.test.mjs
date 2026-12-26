@@ -1,0 +1,59 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+
+const manifest = JSON.parse(readFileSync("dist/.vite/manifest.json", "utf8"));
+const entry = "index.html";
+const routes = [
+  ...["Calendar", "Tasks", "Notes", "Habits", "Expenses"].map(
+    (name) => `libs/features/${name.toLowerCase()}/ui/views/${name}.tsx`,
+  ),
+  "libs/features/karbon/index.tsx",
+  "apps/planner/TeamPage.tsx",
+  "libs/shared/gallery.tsx",
+];
+
+// فقط وابستگی‌های ایستا هنگام ورود دریافت می‌شوند. فایل مشترک یک بار حساب می‌شود.
+function scripts(key, files = new Set()) {
+  const chunk = manifest[key];
+  assert.ok(chunk, `Missing chunk: ${key}`);
+  if (files.has(chunk.file)) return files;
+  files.add(chunk.file);
+  for (const dep of chunk.imports ?? []) scripts(dep, files);
+  return files;
+}
+
+function measure(files) {
+  let raw = 0,
+    gzip = 0;
+  for (const file of files) {
+    const bytes = readFileSync("dist/" + file);
+    raw += bytes.length;
+    gzip += gzipSync(bytes).length;
+  }
+  return { raw, gzip };
+}
+
+test("حجم جاوااسکریپت اولیه با تمام وابستگی‌های ایستا", (t) => {
+  const { raw, gzip } = measure(scripts(entry));
+  t.diagnostic(`Initial JS: ${raw} bytes, gzip: ${gzip} bytes`);
+  assert.ok(raw <= 410000, `Initial JS: ${raw} > 410000`);
+  assert.ok(gzip <= 130000, `Initial gzip: ${gzip} > 130000`);
+});
+
+for (const route of routes) {
+  test("بارگذاری مستقل " + route, (t) => {
+    assert.ok(manifest[entry].dynamicImports.includes(route));
+    assert.ok(manifest[route].isDynamicEntry);
+    const initial = scripts(entry);
+    const extra = scripts(route);
+    for (const file of initial) extra.delete(file);
+    assert.ok(extra.has(manifest[route].file));
+    for (const other of routes) {
+      if (other !== route) assert.ok(!extra.has(manifest[other].file), other);
+    }
+    const { raw, gzip } = measure(extra);
+    t.diagnostic(`Additional JS: ${raw} bytes, gzip: ${gzip} bytes`);
+  });
+}

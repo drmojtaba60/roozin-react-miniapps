@@ -1,3 +1,5 @@
+import { TimelineExample } from "./TimelineExample";
+import { ModalServiceExample } from "./ModalServiceExample";
 import { NavigationExamples } from "./NavigationExamples";
 import { useState } from "react";
 import { Plus, Settings } from "lucide-react";
@@ -17,6 +19,44 @@ import { SpinExample } from "./SpinExample";
 import { FeedbackExamples } from "./FeedbackExamples";
 import { ExtendedExamples } from "./ExtendedExamples";
 export default function Gallery() {
+  return (
+    <UI.UIProvider>
+      <GalleryContent />
+    </UI.UIProvider>
+  );
+}
+
+function TransferDemo() {
+  const [lists, setLists] = useState([
+    {
+      id: "available",
+      title: "در دسترس",
+      items: [
+        { id: "a", title: "طراحی رابط کاربری" },
+        { id: "b", title: "توسعهٔ وب" },
+      ],
+    },
+    {
+      id: "chosen",
+      title: "انتخاب شده",
+      items: [{ id: "c", title: "آزمون نرم‌افزار" }],
+    },
+  ]);
+  return (
+    <UI.Card>
+      <UI.Stack>
+        <h2>انتقال بین دو فهرست</h2>
+        <p>کارت را بکشید یا روی دستگیره بزنید و مقصد را انتخاب کنید.</p>
+        <UI.DragDrop lists={lists} onChange={setLists} />
+        <a className="text-(--accent)" href="#/karbon">
+          مشاهدهٔ برد کاربن ←
+        </a>
+      </UI.Stack>
+    </UI.Card>
+  );
+}
+
+function GalleryContent() {
   const [tags, setTags] = useState<string[]>([]),
     [checked, setChecked] = useState<string[]>([]),
     [keys, setKeys] = useState<React.Key[]>([]);
@@ -33,6 +73,9 @@ export default function Gallery() {
             { label: "کتابخانهٔ رابط کاربری" },
           ]}
         />
+        <TransferDemo />
+        <TimelineExample />
+        <ModalServiceExample />
         <Showcase />
         <FeedbackExamples />
         <ExtendedExamples />

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Users } from "lucide-react";
-import { Rail, Modal } from "../../shared/ui";
+import { Modal } from "../../shared/ui/overlays";
+import { Rail } from "../../shared/ui/Rail";
 import { members, type Member } from "./members";
 function Portrait({ person: p }: { person: Member }) {
   const { bg, hair, skin, shirt, style } = p;

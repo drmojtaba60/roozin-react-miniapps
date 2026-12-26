@@ -1,4 +1,6 @@
-import { Segmented, Select, EmptyState } from "../../../../shared/ui";
+import { Select } from "../../../../shared/ui/fields";
+import { Segmented } from "../../../../shared/ui/actions";
+import { EmptyState } from "../../../../shared/ui/display";
 import { useState } from "react";
 import { useTasks } from "../../stores";
 import { TaskList } from "../containers/TaskList";

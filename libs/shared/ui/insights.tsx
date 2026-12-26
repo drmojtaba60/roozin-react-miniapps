@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowDownLeft, ArrowUpRight, Check } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import type { Tone } from "./actions";
 import { Avatar } from "./display";
 
@@ -122,33 +122,7 @@ export function Statistic({
   );
 }
 
-export function Timeline({
-  items,
-}: {
-  items: readonly {
-    id: string;
-    title: string;
-    description?: ReactNode;
-    time?: string;
-    tone?: Tone;
-    icon?: ReactNode;
-  }[];
-}) {
-  return (
-    <ol className="rz-timeline">
-      {items.map((i) => (
-        <li key={i.id} data-tone={i.tone ?? "brand"}>
-          <span aria-hidden>{i.icon ?? <Check />}</span>
-          <div>
-            <strong>{i.title}</strong>
-            {i.description && <div>{i.description}</div>}
-          </div>
-          <small>{i.time}</small>
-        </li>
-      ))}
-    </ol>
-  );
-}
+export * from "./Timeline";
 
 export function Descriptions({
   items,

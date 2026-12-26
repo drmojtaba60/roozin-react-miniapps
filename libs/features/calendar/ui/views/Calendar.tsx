@@ -1,6 +1,6 @@
 import { canEdit } from "../../../../shared/storage";
 import { ZodForm } from "../../../../shared/forms/ZodForm";
-import { Input, TimeInput } from "../../../../shared/ui";
+import { Input, TimeInput } from "../../../../shared/ui/fields";
 import { meetingSchema } from "../../schemas/meeting";
 import {
   ChevronLeft,
@@ -21,7 +21,9 @@ import {
 } from "../../../../shared/dates";
 import { colors, week } from "../../constants";
 import { useCalendar } from "../../hooks/useCalendar";
-import { DayTasks, useDueTasks, useTasks } from "../../../tasks";
+import { DayTasks } from "../../../tasks/ui/containers/TaskList";
+import { useDueTasks } from "../../../tasks/hooks/useDueTasks";
+import { useTasks } from "../../../tasks/stores";
 export function Calendar() {
   const {
     today,

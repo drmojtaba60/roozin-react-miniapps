@@ -1,0 +1,180 @@
+.rz-history {
+  min-width: 0;
+  container-type: inline-size;
+}
+.rz-track {
+  --point: 38px;
+  --space: 16px;
+  padding: 8px;
+  margin: 0;
+  list-style: none;
+  color: var(--ink);
+  isolation: isolate;
+}
+.rz-track[data-variant="compact"] {
+  --point: 28px;
+  --space: 10px;
+}
+.rz-track[data-marker="dot"] {
+  --point: 16px;
+}
+.rz-track > li {
+  position: relative;
+  display: grid;
+  align-items: start;
+  grid-template-columns: var(--point) minmax(0, 1fr);
+  gap: 14px;
+  padding-block-end: var(--space);
+  --link: solid;
+}
+.rz-track[data-dashed="true"] > li {
+  --link: dashed;
+}
+.rz-track > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-start: calc(var(--point) / 2 - 1px);
+  inset-block: var(--point) 0;
+  border-inline-start: 2px var(--link) var(--rz-border);
+}
+.rz-track > li[data-state="done"]::before {
+  border-color: var(--fg);
+}
+.rz-point {
+  display: grid;
+  place-items: center;
+  width: var(--point);
+  height: var(--point);
+  color: var(--fg);
+  background: var(--wash);
+  border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 750;
+}
+.rz-point svg {
+  width: 52%;
+  height: 52%;
+}
+.rz-track [data-state="active"] > .rz-point,
+.rz-track[data-marker="dot"] .rz-point {
+  color: white;
+  background: var(--tone);
+  box-shadow: 0 0 0 5px var(--wash);
+}
+.rz-event {
+  min-width: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.rz-track[data-variant="card"] .rz-event {
+  background: linear-gradient(135deg, var(--wash), var(--surface) 65%);
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, var(--line));
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 5px 16px #23224308;
+}
+.rz-track[data-variant="card"] [aria-current] .rz-event {
+  border-color: var(--accent);
+  box-shadow: 0 5px 18px var(--wash);
+}
+.rz-event-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.rz-event-meta span:nth-child(2),
+[data-state] > .rz-event .rz-event-meta span:only-child {
+  font-weight: 650;
+  color: var(--fg);
+  background: var(--wash);
+  border-radius: 20px;
+  padding: 3px 9px;
+}
+.rz-event-detail {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-top: 6px;
+}
+.rz-event > button {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 750;
+  text-align: start;
+}
+.rz-event > button:hover {
+  color: var(--accent);
+  background: transparent;
+  text-decoration: underline;
+}
+.rz-track[data-variant="compact"] .rz-event {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.rz-track[data-variant="compact"] .rz-event-meta {
+  order: 1;
+  margin: 0;
+  gap: 10px;
+}
+.rz-track[data-axis="horizontal"] {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 8px;
+  scrollbar-color: var(--accent) var(--soft);
+  scrollbar-width: thin;
+}
+.rz-track[data-axis="horizontal"] > li {
+  flex: 1 0 min(224px, 85%);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--point) 1fr;
+  padding-inline: 7px;
+  scroll-snap-align: start;
+}
+.rz-track[data-axis="horizontal"] .rz-point {
+  justify-self: center;
+}
+.rz-track[data-axis="horizontal"] .rz-event {
+  align-self: stretch;
+}
+.rz-track[data-axis="horizontal"] > li:not(:last-child)::before {
+  inset-block: calc(var(--point) / 2 - 1px) auto;
+  inset-inline-start: calc(50% + var(--point) / 2);
+  width: calc(100% - var(--point));
+  border-inline: none;
+  border-block-start: 2px var(--link) var(--rz-border);
+}
+.rz-track[data-axis="horizontal"]
+  > li[data-state="done"]:not(:last-child)::before {
+  border-color: var(--fg);
+}
+@container (min-width: 560px) {
+  .rz-track[data-axis="vertical"][data-alternate="true"] > li {
+    grid-template-columns: 1fr var(--point) 1fr;
+    &::before {
+      inset-inline-start: calc(50% - 1px);
+    }
+    & > .rz-point {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    & > .rz-event {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    &:nth-child(even) > .rz-event {
+      grid-column: 3;
+    }
+  }
+}

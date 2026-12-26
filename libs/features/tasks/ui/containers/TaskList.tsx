@@ -1,4 +1,5 @@
-import { ConfirmDialog, IconButton } from "../../../../shared/ui";
+import { IconButton } from "../../../../shared/ui/actions";
+import { ConfirmDialog } from "../../../../shared/ui/overlays";
 import { useState } from "react";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { num } from "../../../../shared";

@@ -1,5 +1,6 @@
 import { expenseSchema } from "../../schemas/expense";
-import { MoneyInput, Input } from "../../../../shared/ui";
+import { Input } from "../../../../shared/ui/fields";
+import { MoneyInput } from "../../../../shared/ui/advanced";
 import { useState } from "react";
 import { useItems } from "../../stores";
 import type { Item } from "../../types";

@@ -168,7 +168,6 @@
 .rz-ring,
 .rz-ring > span,
 .rz-extra,
-.rz-timeline li > span,
 .rz-steps li span {
   display: inline-grid;
   place-items: center;
@@ -214,35 +213,14 @@
 .rz-extra {
   background: var(--soft);
 }
-.rz-timeline li {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: start;
-  gap: 12px;
-  font-size: 14px;
-  padding-block: 9px;
-}
-.rz-timeline li > span,
+
 .rz-steps li span {
   width: 26px;
   height: 26px;
   background: var(--wash);
   color: var(--fg);
 }
-.rz-timeline svg {
-  width: 15px;
-  height: 15px;
-}
-.rz-timeline li:not(:last-child):after {
-  content: "";
-  position: absolute;
-  inset-inline-start: 12px;
-  top: 36px;
-  bottom: -8px;
-  width: 2px;
-  background: var(--line);
-}
+
 .rz-table {
   margin-top: 14px;
   border-collapse: separate;

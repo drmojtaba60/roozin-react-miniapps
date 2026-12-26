@@ -9,7 +9,7 @@ import {
   Pin,
   Sun,
 } from "lucide-react";
-import { num } from "../../../../shared";
+import { num } from "../../../../shared/num";
 import { dueLabel, full, ms, number } from "../../../../shared/dates";
 import { useDashboard } from "../../hooks/useDashboard";
 import "./dashboard.css";

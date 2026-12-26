@@ -1,6 +1,8 @@
 import type { z } from "zod";
 import { ZodForm } from "./forms/ZodForm";
-import { Button, IconButton, ConfirmDialog, Modal, Input } from "./ui";
+import { Input } from "./ui/fields";
+import { Button, IconButton } from "./ui/actions";
+import { ConfirmDialog, Modal } from "./ui/overlays";
 import { Pencil, Trash2, Plus } from "lucide-react";
 export function Heading({
   title,

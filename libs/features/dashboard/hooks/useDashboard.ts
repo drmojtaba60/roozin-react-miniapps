@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { useTasks } from "../../tasks";
-import { useMeetings } from "../../calendar";
-import { useHabits } from "../../habits";
-import { useNotes } from "../../notes";
-import { useExpenses, report } from "../../expenses";
+import { useTasks } from "../../tasks/stores";
+import { useMeetings } from "../../calendar/stores";
+import { useItems as useHabits } from "../../habits/stores";
+import { useItems as useNotes } from "../../notes/stores";
+import { useItems as useExpenses } from "../../expenses/stores";
+import { report } from "../../expenses/services";
 import { localDay, monthRange } from "../../../shared/dates";
 import { summarize } from "../services";
 /** دادهٔ مشتق‌شده را دوباره در IndexedDB نمی‌نویسیم تا پس از ویرایش، آمار قدیمی باقی نماند. */

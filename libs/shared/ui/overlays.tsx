@@ -9,34 +9,9 @@ import {
   Tooltip as T,
   Accordion as F,
   Tabs as B,
-  Direction,
 } from "radix-ui";
 import { X } from "lucide-react";
-import { Toaster } from "sonner";
 import { Button, IconButton } from "./actions";
-export { toast } from "sonner";
-export function UIProvider({
-  children,
-  dir = "rtl",
-}: {
-  children: ReactNode;
-  dir?: "rtl" | "ltr";
-}) {
-  return (
-    <Direction.Provider dir={dir}>
-      <T.Provider delayDuration={350}>
-        {children}
-        <Toaster
-          offset={{ top: 88 }}
-          mobileOffset={{ top: 154 }}
-          dir={dir}
-          position="bottom-center"
-          toastOptions={{ className: "rz-toast" }}
-        />
-      </T.Provider>
-    </Direction.Provider>
-  );
-}
 export type DialogProps = {
   title: string;
   description?: ReactNode;

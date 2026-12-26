@@ -3,6 +3,6 @@
   "projectType": "application",
   "targets": {
     "serve": { "command": "vite" },
-    "build": { "command": "tsc && vite build" }
+    "build": { "command": "tsc && vite build && npm run test:bundle" }
   }
 }

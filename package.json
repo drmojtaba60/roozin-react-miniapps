@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"libs/features/*/tests/*.test.mjs\" \"libs/shared/tests/*.test.mjs\"",
+    "test:bundle": "node --test apps/planner/tests/bundle.test.mjs",
     "dev": "nx serve planner",
     "build": "nx build planner"
   },

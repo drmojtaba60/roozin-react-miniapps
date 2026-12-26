@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { Rail, Modal } from "./ui";
+import { Modal } from "./ui/overlays";
+import { Rail } from "./ui/Rail";
 import { salePrice } from "./pricing";
 export type Product = {
   id: string;

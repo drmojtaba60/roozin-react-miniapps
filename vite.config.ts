@@ -5,5 +5,6 @@ import tailwind from "@tailwindcss/vite";
 export default {
   base: process.env.VITE_BASE || "/",
   plugins: [tailwind()],
+  build: { manifest: true },
   esbuild: { jsx: "automatic" },
 };

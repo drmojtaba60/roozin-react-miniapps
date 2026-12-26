@@ -219,3 +219,15 @@ nav strong {
     background: currentColor;
   }
 }
+.demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent);
+}
+.demo-link:hover, .demo-link[aria-current] { background: var(--tint); }

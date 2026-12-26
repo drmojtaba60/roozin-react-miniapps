@@ -1,6 +1,6 @@
 import { ZodForm } from "../../../../shared/forms/ZodForm";
-import { Input } from "../../../../shared/ui";
-import { Autocomplete, Textarea, Button } from "../../../../shared/ui";
+import { Input, Autocomplete, Textarea } from "../../../../shared/ui/fields";
+import { Button } from "../../../../shared/ui/actions";
 import { taskSchema } from "../../schemas/task";
 import { useState } from "react";
 import { Modal } from "../../../../shared";

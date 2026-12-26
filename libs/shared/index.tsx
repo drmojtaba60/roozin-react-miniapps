@@ -1,4 +1,9 @@
 export { collection } from "./storage";
 export { Modal } from "./ui/overlays";
-export const num = (n: number) =>
-  n.toLocaleString("fa", { useGrouping: false });
+export { num } from "./num";
+export {
+  ModalService,
+  type ModalContentProps,
+  type ModalOptions,
+  type ModalResult,
+} from "./ui/ModalService";

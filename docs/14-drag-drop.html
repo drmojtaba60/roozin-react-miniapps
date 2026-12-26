@@ -16,7 +16,10 @@ pre{direction:ltr;overflow:auto;background:#202039;color:#ece9ff;padding:18px;bo
 <h1>کامپوننت DragDrop</h1>
 <p>این کامپوننت مشترک با React، TypeScript و Tailwind CSS ساخته شده است. فهرست‌ها و ترتیب کارت‌ها را والد کنترل می‌کند.</p>
 <a class="demo" href="http://127.0.0.1:4173/#/ui">باز کردن دموی محلی</a>
-<h2>راه‌اندازی</h2><pre>import { DragDrop } from "./libs/shared/ui";
+<h2>پیاده‌سازی بومی</h2>
+<p>کامپوننت با React 19.3، TypeScript و Tailwind CSS ساخته شده است. برای جابه‌جایی یا آیکون‌های آن نصب بستهٔ جانبی لازم نیست. برای استفادهٔ مستقل، DragDrop.tsx و moveItem.ts را از libs/shared/ui کنار هم قرار دهید، کامپوننت را مستقیم از فایل DragDrop وارد کنید و متغیرهای رنگ پوستهٔ روزین را تعریف کنید.</p>
+<p>رویدادهای Pointer مرورگر ورودی ماوس، قلم و لمس را مدیریت می‌کنند. با setPointerCapture حرکت پس از خروج از کارت دنبال می‌شود. elementFromPoint ستون زیر اشاره‌گر را پیدا می‌کند و موقعیت عمودی نسبت به مرکز کارت‌ها محل درج را تعیین می‌کند. تابع moveItem در TypeScript فهرست بعدی را بدون تغییر ورودی می‌سازد. آیکون‌ها SVG داخلی هستند.</p>
+<h2>راه‌اندازی</h2><pre>import { DragDrop } from "./libs/shared/ui/DragDrop";
 
 const [lists, setLists] = useState([
   { id: "a", title: "اول", items: [{ id: "1", title: "کارت" }] },

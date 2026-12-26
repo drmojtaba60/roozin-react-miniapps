@@ -6,7 +6,6 @@ import {
   type ReactNode,
   type PointerEvent,
 } from "react";
-import { GripVertical, ArrowDownToLine } from "lucide-react";
 import {
   moveItem,
   type DragItem,
@@ -14,6 +13,41 @@ import {
   type DropTarget,
 } from "./moveItem";
 export type { DragItem, DragList, DropTarget } from "./moveItem";
+
+function DragHandleIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+      className="size-5"
+    >
+      {[4, 10, 16].map((y) => (
+        <g key={y}>
+          <circle cx="7" cy={y} r="1.6" />
+          <circle cx="13" cy={y} r="1.6" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function DropIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-5"
+    >
+      <path d="M10 2v11m-5-5 5 5 5-5M3 17h14" />
+    </svg>
+  );
+}
 
 export type DragDropProps<T extends DragItem> = {
   lists: DragList<T>[];
@@ -168,7 +202,7 @@ export function DragDrop<T extends DragItem>({
             }}
           >
             <span className="grid size-9 place-items-center rounded-full bg-(--tint)">
-              <ArrowDownToLine />
+              <DropIcon />
             </span>
             <strong className="text-sm">رها کردن در {list.title}</strong>
           </div>
@@ -210,7 +244,7 @@ export function DragDrop<T extends DragItem>({
                         select(selected?.id === item.id ? undefined : item);
                     }}
                   >
-                    <GripVertical />
+                    <DragHandleIcon />
                   </button>
                   <div className="flex-1 min-w-0 py-1 wrap-anywhere">
                     {renderItem ? renderItem(item, list, false) : item.title}
@@ -230,7 +264,7 @@ export function DragDrop<T extends DragItem>({
                   })
                 }
               >
-                <ArrowDownToLine />
+                <DropIcon />
                 انتقال به {list.title}
               </button>
             ) : (
@@ -273,7 +307,7 @@ export function DragDrop<T extends DragItem>({
           }}
         >
           <span className="p-2 text-(--accent)">
-            <GripVertical />
+            <DragHandleIcon />
           </span>
           <div className="flex-1 min-w-0 wrap-anywhere py-1">
             {renderItem

@@ -1,3 +1,4 @@
+import { hrefFor, type Route } from "../../../../shared/routes";
 import { useState } from "react";
 import {
   ArrowUpLeft,
@@ -13,9 +14,9 @@ import { num } from "../../../../shared/num";
 import { dueLabel, full, ms, number } from "../../../../shared/dates";
 import { useDashboard } from "../../hooks/useDashboard";
 import "./dashboard.css";
-function Link({ path, title }: { path: string; title: string }) {
+function Link({ path, title }: { path: Route; title: string }) {
   return (
-    <a className="panelTitle" href={"#/" + path}>
+    <a className="panelTitle" href={hrefFor(path)}>
       {title}
       <ArrowUpLeft />
     </a>
@@ -103,7 +104,7 @@ export function Dashboard() {
       </div>
       <div className="stats">
         {cards.map(([path, label, Icon, value, caption, color]) => (
-          <a key={path} href={"#/" + path}>
+          <a key={path} href={hrefFor(path)}>
             <div>
               <i style={{ color, background: color + "14" }}>
                 <Icon />
@@ -268,7 +269,7 @@ export function Dashboard() {
               .sort((a, b) => b.updated - a.updated)
               .slice(0, 3)
               .map((n) => (
-                <a href="#/notes" key={n.id}>
+                <a href={hrefFor("notes")} key={n.id}>
                   <strong>
                     {n.pinned && <Pin />}
                     {n.title}

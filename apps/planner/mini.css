@@ -1,7 +1,7 @@
 nav {
   flex-wrap: wrap;
 }
-nav button[aria-current] {
+nav .page-link[aria-current] {
   background: #eee9ff;
   color: #5833c3;
 }
@@ -98,7 +98,8 @@ button:disabled {
     justify-content: center;
     margin: 0;
   }
-  nav button {
+  nav button,
+  nav .page-link {
     padding: 7px;
     font-size: 12px;
   }

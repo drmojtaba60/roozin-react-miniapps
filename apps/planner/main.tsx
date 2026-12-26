@@ -3,7 +3,13 @@ import { ModalServiceHost } from "../../libs/shared/ui/ModalServiceHost";
 import { Direction } from "radix-ui";
 import "../../libs/shared/ui/styles";
 import { ErrorBoundary } from "../../libs/shared/ui/advanced";
-import { lazy, Suspense, useSyncExternalStore } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useSyncExternalStore,
+  type ComponentType,
+} from "react";
 import { Spinner, Alert } from "../../libs/shared/ui/display";
 import { createRoot } from "react-dom/client";
 import { RoozinLogo } from "../../libs/shared/ui/brand";
@@ -31,7 +37,13 @@ import { Dashboard } from "../../libs/features/dashboard";
 import "./mini.css";
 import { ThemeSwitch } from "./ThemeSwitch";
 import "./theme.css";
-import { tasksPath } from "../../libs/features/tasks/router";
+import {
+  routes,
+  routeNames,
+  hrefFor,
+  resolveRoute,
+  type Route,
+} from "../../libs/shared/routes";
 
 // داشبورد برای نمایش آمار به مخزن‌ها نیاز دارد. نمای هر بخش فقط با باز شدن همان مسیر دریافت می‌شود.
 const Calendar = lazy(() =>
@@ -61,17 +73,19 @@ const Expenses = lazy(() =>
 );
 const Karbon = lazy(() => import("../../libs/features/karbon"));
 const TeamPage = lazy(() => import("./TeamPage"));
-const pages = [
-  ["#/dashboard", "داشبورد", LayoutDashboard, Dashboard],
-  ["#/calendar", "تقویم ماهانه", CalendarDays, Calendar],
-  [tasksPath, "کارهای من", ListChecks, Tasks],
-  ["#/notes", "یادداشت‌ها", NotebookPen, Notes],
-  ["#/habits", "عادت‌ها", Repeat2, Habits],
-  ["#/expenses", "هزینه‌ها", Wallet, Expenses],
-  ["#/karbon", "کاربن", Columns3, Karbon],
-  ["#/team", "تیم و محصولات", Users, TeamPage],
-] as const;
 const Gallery = lazy(() => import("../../libs/shared/gallery"));
+const pages = {
+  dashboard: [LayoutDashboard, Dashboard],
+  calendar: [CalendarDays, Calendar],
+  tasks: [ListChecks, Tasks],
+  notes: [NotebookPen, Notes],
+  habits: [Repeat2, Habits],
+  expenses: [Wallet, Expenses],
+  karbon: [Columns3, Karbon],
+  team: [Users, TeamPage],
+  ui: [Blocks, Gallery],
+} satisfies Record<Route, [typeof Blocks, ComponentType]>;
+
 const messages = {
   readError:
     "خواندن اطلاعات ممکن نشد. دسترسی مرورگر به فضای ذخیره‌سازی را بررسی کنید.",
@@ -88,49 +102,48 @@ function subscribe(fn: () => void) {
 }
 
 function App() {
-  const hash = useSyncExternalStore(subscribe, () => location.hash);
-  const [current, , , View] = pages.find(([path]) => path === hash) ?? pages[0];
+  const current = useSyncExternalStore(subscribe, () =>
+    resolveRoute(location.hash),
+  );
+  const [, View] = pages[current];
+  useEffect(() => {
+    document.title = routes[current] + " | روزین";
+  }, [current]);
   const stores = [
-    [tasksPath, "کارها", useTasks(selectStorage)],
-    ["#/calendar", "ملاقات‌ها", useMeetings(selectStorage)],
-    ["#/notes", "یادداشت‌ها", useNotes(selectStorage)],
-    ["#/habits", "عادت‌ها", useHabits(selectStorage)],
-    ["#/expenses", "هزینه‌ها", useExpenses(selectStorage)],
-  ] as const;
+    ["tasks", "کارها", useTasks(selectStorage)],
+    ["calendar", "ملاقات‌ها", useMeetings(selectStorage)],
+    ["notes", "یادداشت‌ها", useNotes(selectStorage)],
+    ["habits", "عادت‌ها", useHabits(selectStorage)],
+    ["expenses", "هزینه‌ها", useExpenses(selectStorage)],
+  ] as const satisfies readonly [Route, string, StorageStatus][];
   const own = stores.find(([path]) => path === current)?.[2];
   const loading =
     own?.phase === "loading" ||
-    (current === "#/dashboard" &&
+    (current === "dashboard" &&
       stores.some(([, , s]) => s.phase === "loading"));
   const blocked = own && !canEdit(own.phase);
   return (
     <>
       <nav>
         <strong>
-          <a href="#/dashboard" aria-label="روزین، صفحهٔ اصلی">
+          <a href={hrefFor("dashboard")} aria-label="روزین، صفحهٔ اصلی">
             <RoozinLogo />
           </a>
         </strong>
-        {pages.map(([path, label, Icon]) => (
-          <button
-            key={path}
-            aria-current={
-              hash !== "#/ui" && current === path ? "page" : undefined
-            }
-            className={hash !== "#/ui" && current === path ? "active" : ""}
-            onClick={() => (location.hash = path)}
-          >
-            <Icon />
-            {label}
-          </button>
-        ))}
-        <a
-          className="demo-link"
-          href="#/ui"
-          aria-current={hash === "#/ui" ? "page" : undefined}
-        >
-          <Blocks aria-hidden /> دموی کامپوننت‌ها
-        </a>
+        {routeNames.map((name) => {
+          const [Icon] = pages[name];
+          return (
+            <a
+              key={name}
+              href={hrefFor(name)}
+              aria-current={current === name ? "page" : undefined}
+              className={name === "ui" ? "demo-link" : "page-link"}
+            >
+              <Icon aria-hidden />
+              {routes[name]}
+            </a>
+          );
+        })}
         <ThemeSwitch />
         <small className="storage">
           <HardDrive />
@@ -138,15 +151,14 @@ function App() {
         </small>
       </nav>
       <main>
-        <ErrorBoundary key={hash}>
+        <ErrorBoundary key={current}>
           {stores.map(([path, label, { phase, retry }]) => {
             if (phase === "ready" || phase === "loading" || phase === "saving")
               return null;
             return (
               <Alert key={path} tone="danger">
                 {label} — {messages[phase]}{" "}
-                {current === "#/dashboard" &&
-                  hash !== "#/ui" &&
+                {current === "dashboard" &&
                   phase !== "unsaved" &&
                   "آمار این بخش ناقص است. "}
                 <button type="button" onClick={retry}>
@@ -155,11 +167,7 @@ function App() {
               </Alert>
             );
           })}
-          {hash === "#/ui" ? (
-            <Suspense fallback={<Spinner />}>
-              <Gallery />
-            </Suspense>
-          ) : loading ? (
+          {loading ? (
             <Spinner />
           ) : blocked ? null : (
             <Suspense fallback={<Spinner />}>

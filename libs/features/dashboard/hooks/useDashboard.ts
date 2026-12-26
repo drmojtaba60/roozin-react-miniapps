@@ -1,3 +1,4 @@
+import { hrefFor } from "../../../shared/routes";
 import { useEffect, useState } from "react";
 import { useTasks } from "../../tasks/stores";
 import { useMeetings } from "../../calendar/stores";
@@ -33,7 +34,7 @@ export function useDashboard(length: number) {
         title: m.title,
         day: m.date,
         time: m.time,
-        path: "#/calendar",
+        path: hrefFor("calendar"),
       })),
     ...tasks
       .filter((t) => !t.done && t.due !== undefined && t.due >= today)
@@ -42,7 +43,7 @@ export function useDashboard(length: number) {
         title: t.title,
         day: t.due!,
         time: "",
-        path: "#/tasks",
+        path: hrefFor("tasks"),
       })),
   ].sort((a, b) => a.day - b.day || a.time.localeCompare(b.time));
   return {

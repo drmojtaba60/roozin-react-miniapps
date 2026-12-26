@@ -1,2 +1,2 @@
-// مسیر مبتنی بر هش در بارگذاری مجدد به تنظیمات سمت سرور نیاز ندارد.
-export const tasksPath = "#/tasks";
+import { hrefFor } from "../../../shared/routes";
+export const tasksPath = hrefFor("tasks");

@@ -1,3 +1,4 @@
+import { hrefFor } from "./routes";
 import { TimelineExample } from "./TimelineExample";
 import { NativeModalExample } from "./NativeModalExample";
 import { NavigationExamples } from "./NavigationExamples";
@@ -48,7 +49,7 @@ function TransferDemo() {
         <h2>انتقال بین دو فهرست</h2>
         <p>کارت را بکشید یا روی دستگیره بزنید و مقصد را انتخاب کنید.</p>
         <UI.DragDrop lists={lists} onChange={setLists} />
-        <a className="text-(--accent)" href="#/karbon">
+        <a className="text-(--accent)" href={hrefFor("karbon")}>
           مشاهدهٔ برد کاربن ←
         </a>
       </UI.Stack>
@@ -145,7 +146,7 @@ function GalleryContent() {
       <UI.Stack>
         <UI.Breadcrumbs
           items={[
-            { label: "روزین", href: "#/dashboard" },
+            { label: "روزین", href: hrefFor("dashboard") },
             { label: "کتابخانهٔ رابط کاربری" },
           ]}
         />

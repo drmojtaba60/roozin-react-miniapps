@@ -9,6 +9,7 @@
 nav,
 header,
 button,
+.page-link,
 small,
 nav strong,
 i {
@@ -41,6 +42,7 @@ svg {
   width: 19px;
   height: 19px;
 }
+.page-link,
 button {
   cursor: pointer;
   font-weight: 550;
@@ -50,6 +52,7 @@ button {
   justify-content: center;
 }
 button:hover,
+.page-link:hover,
 .active {
   background: #f0ecff;
   color: var(--accent);
@@ -265,7 +268,8 @@ input[type="checkbox"] {
     font-size: 18px;
     margin-left: auto;
   }
-  nav button svg {
+  nav button svg,
+  nav .page-link svg {
     display: none;
   }
   h1 {

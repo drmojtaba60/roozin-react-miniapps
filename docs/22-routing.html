@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسیریابی | روزین</title>
+<style>body{background:#f4f4fc;color:#252446;font:16px/2 Tahoma,sans-serif}main{max-width:780px;background:white;border-radius:22px;padding:4%;margin:4vh auto}h2,a{color:#5836bc}code{direction:ltr;unicode-bidi:isolate;background:#eee9ff;padding:3px;border-radius:4px}</style>
+</head><body><main>
+<h1>مسیریابی روزین</h1>
+<p>منوی اصلی از پیوندهای معمولی استفاده می‌کند. هر صفحه را می‌توان در تب جدید باز کرد یا نشانی آن را کپی کرد. مسیر در بخش پس از # قرار می‌گیرد تا بازخوانی صفحه در GitHub Pages به تنظیم سرور نیاز نداشته باشد.</p>
+<h2>ساخت پیوند</h2>
+<p>برای تولید نشانی کارها از <code>hrefFor("tasks")</code> در <code>libs/shared/routes.ts</code> استفاده کنید. نام‌های مسیر، عنوان تب و ترتیب منو در همین فایل تعریف شده‌اند. گالری نیز مثل بقیهٔ صفحه‌ها مسیر مستقل دارد.</p>
+<h2>افزودن صفحه</h2>
+<ol><li>نام مسیر و عنوان فارسی را به routes اضافه کنید.</li><li>در <code>apps/planner/main.tsx</code> نمای صفحه را با lazy وارد و کنار آیکون آن در pages ثبت کنید. TypeScript نبودن یک نما را گزارش می‌کند.</li><li>در صورت نیاز، وضعیت مخزن را به stores وصل کنید. آزمون‌های مسیر و خروجی صفحهٔ جدید را اضافه کنید.</li></ol>
+<h2>آزمون</h2>
+<p>پس از npm test و npm run build با npx vite preview دمو را اجرا کنید. <a href="http://127.0.0.1:4173/?v=test#/team/">صفحهٔ تیم</a> را باز کنید و سپس از منو به گالری بروید. عقب و جلو رفتن باید صفحه، عنوان تب و پیوند فعال را هم‌زمان تغییر دهد.</p>
+<p>اسلش انتهایی و پارامترهای بعد از مسیر در انتخاب صفحه نادیده گرفته می‌شوند. این پارامترها به‌خودی‌خود فیلتری اعمال نمی‌کنند. مسیر خالی و نامعتبر مثل قبل داشبورد را نشان می‌دهند.</p>
+</main></body></html>

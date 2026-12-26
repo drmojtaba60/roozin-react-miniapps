@@ -129,7 +129,8 @@ nav strong {
   }
   & button:hover,
   & .active,
-  & nav button[aria-current],
+  & nav .page-link:hover,
+  & nav .page-link[aria-current],
   & article button,
   & aside header button,
   & .welcome span,

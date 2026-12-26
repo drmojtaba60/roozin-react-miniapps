@@ -7,3 +7,11 @@ export {
   type ModalOptions,
   type ModalResult,
 } from "./ui/ModalService";
+export { NativeModal, type NativeModalProps } from "./ui/NativeModal";
+export {
+  NativeModalService,
+  type NativeModalOptions,
+  type NativeModalResult,
+  type NativeModalContentProps,
+} from "./ui/NativeModalService";
+export { NativeModalServiceHost } from "./ui/NativeModalServiceHost";

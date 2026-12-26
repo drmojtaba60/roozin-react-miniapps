@@ -1,5 +1,5 @@
 import { TimelineExample } from "./TimelineExample";
-import { ModalServiceExample } from "./ModalServiceExample";
+import { NativeModalExample } from "./NativeModalExample";
 import { NavigationExamples } from "./NavigationExamples";
 import { useState } from "react";
 import { Plus, Settings } from "lucide-react";
@@ -149,10 +149,10 @@ function GalleryContent() {
             { label: "کتابخانهٔ رابط کاربری" },
           ]}
         />
+        <NativeModalExample />
         <CarouselDemo />
         <TransferDemo />
         <TimelineExample />
-        <ModalServiceExample />
         <Showcase />
         <FeedbackExamples />
         <ExtendedExamples />

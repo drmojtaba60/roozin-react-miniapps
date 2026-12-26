@@ -1,3 +1,4 @@
+import { NativeModalServiceHost } from "../../libs/shared/ui/NativeModalServiceHost";
 import { ModalServiceHost } from "../../libs/shared/ui/ModalServiceHost";
 import { Direction } from "radix-ui";
 import "../../libs/shared/ui/styles";
@@ -174,5 +175,6 @@ createRoot(document.getElementById("root")!).render(
   <Direction.Provider dir="rtl">
     <App />
     <ModalServiceHost />
+    <NativeModalServiceHost />
   </Direction.Provider>,
 );

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سرویس NativeModalService | روزین</title>
+<style>body{background:#f4f4fc;color:#252446;font:16px/2 Tahoma,sans-serif}main{max-width:780px;background:white;border-radius:22px;padding:4%;margin:4vh auto}h2,a{color:#5836bc}pre{direction:ltr;overflow:auto;background:#202039;color:#ece9ff;padding:18px;border-radius:14px}code{direction:ltr;unicode-bidi:isolate}</style>
+</head><body><main>
+<h1>سرویس NativeModalService</h1>
+<p>در <a href="http://127.0.0.1:4173/#/ui">دموی محلی</a> بخش «پنجره‌ها و فرم‌های تعاملی» را باز کنید. دکمهٔ «مودال قبلی» پیاده‌سازی قبلی را نمایش می‌دهد.</p>
+<h2>نمونهٔ استفاده</h2>
+<pre>import { NativeModalService, type NativeModalContentProps }
+  from "./libs/shared/ui/NativeModalService";
+
+function Choose({payload, ok, cancel}: NativeModalContentProps&lt;{name:string},string&gt;) {
+  return &lt;&gt;
+    &lt;button onClick={() =&gt; ok(payload.name)}&gt;{payload.name}&lt;/button&gt;
+    &lt;button onClick={cancel}&gt;لغو&lt;/button&gt;
+  &lt;/&gt;;
+}
+
+async function example() {
+  const result = await NativeModalService.open(
+    "انتخاب", Choose, {name:"روزین"}, {size:"sm"}
+  );
+  if (!result.ok) return;
+  const answer = await NativeModalService.open(
+    "تأیید", "نام انتخاب شود؟", result.data,
+    {okText:"انتخاب", cancelText:"بازگشت", tone:"success"}
+  );
+  if (answer.ok) console.log(answer.data);
+}</pre>
+<h2>میزبان و نتیجه</h2>
+<p>یک نمونه از <code>&lt;NativeModalServiceHost /&gt;</code> را از فایل هم‌نام در ریشهٔ پایدار برنامه نصب کنید. در planner از قبل نصب شده است. بدون میزبان درخواستی نمایش داده نمی‌شود.</p>
+<p>برای متن، تأیید همان payload را برمی‌گرداند. فوکوس اولیه روی لغو است. فرم پویا با ok(data) یا cancel() تمام می‌شود. در حالت لغو، ok برابر false و data برابر undefined است. نتیجه را با ok بررسی کنید تا صفر یا false از دست نرود.</p>
+<h2>درخواست‌های هم‌زمان</h2>
+<p>درخواست‌ها به ترتیب اجرا می‌شوند. درون فرم فعال، منتظر نتیجهٔ درخواست بعدی نمانید. برای لغو مستقل، signal یک AbortController را در گزینه‌ها بدهید و abort را فراخوانی کنید. cancelCurrent فقط درخواست فعال و cancelAll تمام صف را لغو می‌کند. در خطای رندر، درخواست لغو می‌شود.</p>
+<p>در نمونهٔ «آزمون صف»، پیام اول را تأیید و دومی را با Escape لغو کنید. هر دو نتیجه باید با ترتیب صحیح دیده شوند.</p>
+<a href="20-native-modal.html">تنظیمات NativeModal</a>
+<p>برای آزمون از npm test و npm run build استفاده کنید. برای نمایش خروجی محلی npx vite preview را اجرا کنید.</p>
+</main></body></html>

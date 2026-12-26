@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنجرهٔ نیتیو با NativeModal | روزین</title>
+<style>body{background:#f4f4fc;color:#252446;font:16px/2 Tahoma,sans-serif}main{max-width:780px;background:white;border-radius:22px;padding:4%;margin:4vh auto}h2,a{color:#5836bc}pre{direction:ltr;overflow:auto;background:#202039;color:#ece9ff;padding:18px;border-radius:14px}code{direction:ltr;unicode-bidi:isolate}</style>
+</head><body><main>
+<h1>پنجرهٔ نیتیو با NativeModal</h1>
+<p>در <a href="http://127.0.0.1:4173/#/ui">دموی محلی</a> بخش «پنجره‌ها و فرم‌های تعاملی» را باز کنید. دکمهٔ «مودال قبلی» پیاده‌سازی قبلی را نمایش می‌دهد.</p>
+<h2>نمونهٔ استفاده</h2>
+<pre>import { useState } from "react";
+import { NativeModal } from "./libs/shared/ui/NativeModal";
+
+function Example() {
+  const [open, setOpen] = useState(false);
+  return &lt;&gt;
+    &lt;button onClick={() =&gt; setOpen(true)}&gt;نمایش&lt;/button&gt;
+    {open &amp;&amp; &lt;NativeModal
+      title="پروفایل" description="مشخصات کاربر"
+      close={() =&gt; setOpen(false)} size="md"
+      footer={&lt;button onClick={() =&gt; setOpen(false)}&gt;بازگشت&lt;/button&gt;}&gt;
+      &lt;input aria-label="نام" /&gt;
+    &lt;/NativeModal&gt;}
+  &lt;/&gt;;
+}</pre>
+<h2>رفتار و گزینه‌ها</h2>
+<p>پنجره را هنگام باز بودن نصب و در close از درخت React خارج کنید. showModal مرورگر، تعامل با پس‌زمینه را محدود می‌کند. تا بسته شدن آخرین پنجره، اسکرول سند قفل می‌شود. در پایان، فوکوس به عنصر بازکنندهٔ موجود بازمی‌گردد.</p>
+<ul><li>اندازه‌های sm، md، lg و xl برای عرض پنجره و پنل جانبی هستند. drawer و placement با مقادیر left، right، top و bottom حالت کشویی را فعال می‌کنند. بالا و پایین تمام‌عرض هستند.</li>
+<li>dismissible به‌صورت پیش‌فرض خاموش است. برای بستن با کلیک بیرون، آن را فعال کنید. closeOnEscape به‌صورت پیش‌فرض روشن است.</li>
+<li>initialFocus مقدار content، close، primary یا cancel می‌پذیرد. برای دو مورد آخر روی دکمهٔ دلخواه data-focus با مقدار متناظر بگذارید.</li>
+<li>جهت با dir و رنگ با tone از میان brand، success و danger تعیین می‌شود.</li></ul>
+<p>فایل مستقل با React 19.3، TypeScript، Tailwind CSS 4 و متغیرهای رنگ پوستهٔ روزین کار می‌کند. مرورگر باید dialog و showModal را پشتیبانی کند.</p>
+<a href="21-native-modal-service.html">باز کردن با سرویس</a>
+<p>برای آزمون از npm test و npm run build استفاده کنید. برای نمایش خروجی محلی npx vite preview را اجرا کنید.</p>
+</main></body></html>

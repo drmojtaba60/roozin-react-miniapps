@@ -42,3 +42,11 @@ export * from "./DragDrop";
 export * from "./ImageCarousel";
 export * from "./NativeImageCarousel";
 export * from "./NativeRail";
+export { NativeModal, type NativeModalProps } from "./NativeModal";
+export {
+  NativeModalService,
+  type NativeModalOptions,
+  type NativeModalResult,
+  type NativeModalContentProps,
+} from "./NativeModalService";
+export { NativeModalServiceHost } from "./NativeModalServiceHost";

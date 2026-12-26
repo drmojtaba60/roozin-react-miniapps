@@ -1,0 +1,36 @@
+.rz-placeholder {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rz-placeholder[data-motion="wave"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 25%,
+      #fff5,
+      transparent 75%
+    );
+    animation: rz-shimmer 1.65s infinite;
+  }
+  .rz-placeholder[data-motion="pulse"] {
+    animation: rz-breathe 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes rz-shimmer {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes rz-breathe {
+  to {
+    opacity: 0.35;
+  }
+}

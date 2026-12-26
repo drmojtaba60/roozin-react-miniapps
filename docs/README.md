@@ -28,6 +28,14 @@
 22. [مسیریابی برنامه](22-routing.html)
 23. [نمودار تعاملی](23-chart.html)
 24. [گزارش‌های داشبورد](24-dashboard.html)
+25. [گزارش هزینه‌ها](25-expense-reports.html)
+26. [گفتگوی چندسطحی](26-comments.html)
+27. [نماها](27-views.html)
+28. [فروشگاه روزین‌کالا](28-shop.html)
+29. [پروفایل نماها](29-views-profile.html)
+30. [اسکلتون](30-skeleton.html)
+31. [گالری زوم‌دار](31-image-viewer.html)
+32. [ویترین و مقایسهٔ فروشگاه](32-shop-showroom.html)
 
 برای اجرای محلی با Node.js 24 در ریشهٔ پروژه، ابتدا `npm ci` و سپس `npm run dev` را اجرا کنید. آدرس را از خروجی Vite بخوانید. برای بررسی TypeScript و ساخت نسخهٔ تولیدی از `npm run build` استفاده کنید.
 

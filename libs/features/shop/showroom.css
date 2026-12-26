@@ -1,0 +1,319 @@
+.dkStories,
+.dkLinks,
+.dkStrip {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0 5px;
+}
+.dkStories button,
+.dkLinks button {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 650;
+  flex: 1;
+}
+.dkStories span {
+  padding: 3px;
+  background: linear-gradient(40deg, #ff9941, #ee2665, #7023ac);
+  border-radius: 50%;
+}
+.dkStories img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+  border: 3px solid white;
+}
+.dkLinks {
+  padding: 20px 2%;
+  gap: 12px;
+}
+.dkLinks span {
+  border-radius: 19px;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+}
+.dkLinks span,
+.dkStories span,
+.dkRank img,
+.dkCampaign img,
+.dkStrip img {
+  transition: transform 0.22s;
+}
+:is(.dkLinks, .dkStories) button:hover span,
+:is(.dkRank, .dkCampaign, .dkStrip) button:hover img {
+  transform: translateY(-3px) scale(1.04);
+}
+.dkRail {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 16px;
+  background: var(--surface);
+  min-width: 0;
+  margin-bottom: 16px;
+}
+.dkRail header,
+.dkRail header button,
+.dkCompareBtn,
+.dkReview summary,
+.dkShipping,
+.dkCampaign span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.dkRail header {
+  margin-bottom: 14px;
+}
+.dkRail header h2 {
+  font-size: clamp(14px, 1.6vw, 19px);
+  font-weight: 850;
+  margin: 0;
+  flex: 1;
+  color: inherit;
+}
+.dkRail header button {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dkRail header div button {
+  border: 1px solid #ffffff88;
+  border-radius: 50%;
+  padding: 4px;
+}
+.dkSale {
+  background: linear-gradient(115deg, #c01442, #ee3047 70%, #f94750);
+  color: white;
+  border: none;
+}
+.dkStrip {
+  justify-content: flex-start;
+  gap: 5px;
+  align-items: stretch;
+  scroll-snap-type: x mandatory;
+  padding: 0 0 6px;
+  scrollbar-color: #ffffff90 transparent;
+}
+.dkStrip button {
+  flex: 0 0 174px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  scroll-snap-align: start;
+  background: white;
+  color: #232638;
+  border: 1px solid #eee;
+  padding: 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  text-align: right;
+}
+.dkStrip img {
+  height: 128px;
+  width: 100%;
+  object-fit: contain;
+}
+.dkStrip span {
+  height: 40px;
+}
+.dkStrip button div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+}
+.dkStrip b {
+  background: #e32548;
+  color: white;
+  border-radius: 18px;
+  padding: 1px 6px;
+}
+.dkStrip del {
+  align-self: flex-end;
+  color: #757985;
+}
+.dkCampaign,
+.dkRank {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.dkCampaign button {
+  background: linear-gradient(126deg, #a5dcdd, #e4fbf7);
+  color: #104c51;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 20px;
+  text-align: right;
+  padding: 16px;
+  overflow: hidden;
+}
+.dkCampaign button:nth-child(2) {
+  background: linear-gradient(126deg, #e6b7ef, #fff0f8);
+  color: #532057;
+}
+.dkCampaign button:nth-child(3) {
+  background: linear-gradient(126deg, #f9c387, #fff4d8);
+  color: #60360c;
+}
+.dkCampaign img {
+  width: 48%;
+  height: 145px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.dkCampaign strong {
+  display: block;
+  font-size: clamp(16px, 1.5vw, 24px);
+  margin: 6px 0 15px;
+}
+.dkCampaign span {
+  font-size: 13px;
+  font-weight: bold;
+}
+.dkRank button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: right;
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.dkRank b {
+  font-size: 26px;
+  color: #0ab4ca;
+}
+.dkRank img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: white;
+  border-radius: 12px;
+}
+.dkRank small {
+  display: block;
+  margin-top: 8px;
+}
+.dkCompareBtn {
+  justify-content: center;
+  color: #0991a7;
+  font-size: 13px;
+}
+.dkCompare article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 165px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  font-size: 14px;
+}
+.dkCompare article img {
+  height: 130px;
+  object-fit: contain;
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.dkCompare article button:last-child {
+  margin-top: auto;
+  color: #e82c51;
+}
+.dkCompare select,
+.dkReview textarea,
+.dkReview,
+.dkHelp details,
+.dkShipping {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.dkReview summary,
+.dkHelp summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.dkHelp p,
+.dkReview p {
+  margin-top: 12px;
+}
+.dkShipping {
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #098575;
+}
+.dkShipping progress {
+  width: 100%;
+  height: 9px;
+  accent-color: #059a86;
+}
+@media (max-width: 950px) {
+  .dkRank {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dkCampaign {
+    display: flex;
+    overflow: auto;
+  }
+  .dkCampaign button {
+    min-width: 248px;
+  }
+  .dkCampaign img {
+    height: 110px;
+  }
+}
+@media (max-width: 600px) {
+  .dkRank {
+    grid-template-columns: 1fr;
+  }
+  .dkLinks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dkStories img {
+    width: 60px;
+    height: 60px;
+  }
+  .dkRail {
+    padding: 10px;
+  }
+  .dkSale header > svg {
+    display: none;
+  }
+  .dkStrip button {
+    flex-basis: 154px;
+  }
+  .dkRail header {
+    flex-wrap: wrap;
+  }
+  .dkRail header div {
+    display: none;
+  }
+  .dkRank {
+    margin: 0;
+  }
+  .dkCampaign button {
+    min-width: 76%;
+  }
+}

@@ -15,6 +15,9 @@ const routes = [
   ...["Calendar", "Tasks", "Notes", "Habits", "Expenses"].map(
     (name) => `libs/features/${name.toLowerCase()}/ui/views/${name}.tsx`,
   ),
+  "libs/features/shop/index.tsx",
+  "libs/features/views/index.tsx",
+  "libs/features/comments/index.tsx",
   "libs/features/karbon/index.tsx",
   team,
   "libs/shared/gallery.tsx",
@@ -65,7 +68,12 @@ for (const route of routes) {
 }
 
 test("تصاویر محلی کاروسل در خروجی انتشار موجودند", () => {
+  const html = readFileSync("dist/ui/index.html", "utf8");
+  const base = html.match(/href="([^"]*?)favicon\.ico"/)?.[1];
+  assert.ok(base?.startsWith("/"));
+  const gallery = readFileSync("dist/" + manifest["libs/shared/gallery.tsx"].file, "utf8");
   for (const name of ["lake", "sand", "night", "sea"]) {
+    assert.ok(gallery.includes(base + "carousel/" + name + ".svg"), name);
     const svg = readFileSync(`dist/carousel/${name}.svg`, "utf8");
     assert.match(svg, /^<svg\b/);
     assert.match(svg, /<\/svg>\s*$/);

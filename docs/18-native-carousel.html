@@ -15,8 +15,8 @@
 &lt;NativeImageCarousel
   label="سفر در طبیعت"
   slides={[
-    { id: "lake", src: "carousel/lake.svg", alt: "دریاچه", title: "سپیده‌دم" },
-    { id: "sea", src: "carousel/sea.svg", alt: "ساحل", caption: "فانوس دریایی" }
+    { id: "lake", src: import.meta.env.BASE_URL + "carousel/lake.svg", alt: "دریاچه", title: "سپیده‌دم" },
+    { id: "sea", src: import.meta.env.BASE_URL + "carousel/sea.svg", alt: "ساحل", caption: "فانوس دریایی" }
   ]}
   loop thumbnails autoplay interval={5500}
   initialIndex={0} dir="rtl" fit="cover" fullscreen

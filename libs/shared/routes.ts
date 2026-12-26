@@ -8,6 +8,9 @@ export const routes = {
   expenses: "هزینه‌ها",
   karbon: "کاربن",
   team: "تیم و محصولات",
+  shop: "فروشگاه",
+  views: "نماها",
+  comments: "نظرات",
   ui: "دموی کامپوننت‌ها",
 } as const;
 export type Route = keyof typeof routes;

@@ -30,6 +30,9 @@ import {
   Wallet,
   LayoutDashboard,
   Blocks,
+  ShoppingBag,
+  Camera,
+  MessagesSquare,
   Columns3,
   Users,
 } from "lucide-react";
@@ -73,6 +76,9 @@ const Expenses = lazy(() =>
 );
 const Karbon = lazy(() => import("../../libs/features/karbon"));
 const TeamPage = lazy(() => import("./TeamPage"));
+const Shop = lazy(() => import("../../libs/features/shop"));
+const Views = lazy(() => import("../../libs/features/views"));
+const Comments = lazy(() => import("../../libs/features/comments"));
 const Gallery = lazy(() => import("../../libs/shared/gallery"));
 const pages = {
   dashboard: [LayoutDashboard, Dashboard],
@@ -83,6 +89,9 @@ const pages = {
   expenses: [Wallet, Expenses],
   karbon: [Columns3, Karbon],
   team: [Users, TeamPage],
+  shop: [ShoppingBag, Shop],
+  views: [Camera, Views],
+  comments: [MessagesSquare, Comments],
   ui: [Blocks, Gallery],
 } satisfies Record<Route, [typeof Blocks, ComponentType]>;
 

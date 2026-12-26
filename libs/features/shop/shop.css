@@ -1,0 +1,478 @@
+.shop {
+  --red: #df2348;
+  --ruby: #bd163e;
+  max-width: 1380px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.shNotice {
+  text-align: center;
+  background: #8f1638;
+  color: white;
+  padding: 9px;
+  font-size: 13px;
+  border-radius: 16px 16px 0 0;
+}
+.shTop,
+.shCats,
+.shSearch,
+.shBetween,
+.shBenefits,
+.shBenefits span,
+.shSlides,
+.shLine,
+.shCounter,
+.shRating,
+.shPrice,
+.shFilters label,
+.shDelivery label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shTop,
+.shCats,
+.shProduct,
+.shFilters,
+.shBenefits {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.shTop {
+  padding: 16px 22px;
+  flex-wrap: wrap;
+}
+.shTop .shLogo {
+  color: var(--red);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.shLogo svg {
+  width: 32px;
+  height: 32px;
+}
+.shSearch {
+  flex: 1;
+  background: var(--soft);
+  border-radius: 13px;
+  padding: 0 16px;
+  color: var(--muted);
+}
+.shSearch input {
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 13px;
+  color: var(--ink);
+}
+.shBasket span,
+.shPrice span {
+  background: var(--red);
+  color: white;
+  border-radius: 18px;
+  font-size: 12px;
+  padding: 3px 9px;
+}
+.shCats {
+  padding: 5px 20px;
+  overflow: auto;
+  white-space: nowrap;
+  border-radius: 0 0 16px 16px;
+  border-top: none;
+}
+.shCats button {
+  flex: none;
+}
+.shop button:hover,
+.shop button[aria-pressed="true"],
+.shSpecial,
+.shHeart[aria-pressed="true"] {
+  color: var(--red);
+  background: #f82f5910;
+}
+.shHero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: linear-gradient(115deg, #ffd0ca, #ffe8eb 60%, #fff1ed);
+  color: #491328;
+  border-radius: 24px;
+  margin-top: 18px;
+  padding: 16px 5%;
+  overflow: hidden;
+  gap: 12px;
+}
+.shHero[data-slide="1"] {
+  background: linear-gradient(125deg, #a4d4df, #e8faff);
+  color: #093c50;
+}
+.shHero[data-slide="2"] {
+  background: linear-gradient(120deg, #d9b5ea, #fceeff);
+  color: #421956;
+}
+.shHero:before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  width: 39%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff80;
+  box-shadow:
+    0 0 0 32px #ffffff35,
+    0 0 0 70px #ffffff29;
+  z-index: -1;
+}
+.shHero img {
+  width: 43%;
+  height: 280px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.shHero h1 {
+  font-size: clamp(25px, 4vw, 50px);
+  font-weight: 950;
+  margin: 8px 0;
+  letter-spacing: -1px;
+}
+.shHero p {
+  color: inherit !important;
+  font-size: 16px;
+}
+.shHero > div:first-child > span {
+  font-size: 13px;
+  border-radius: 30px;
+  background: #ffffffa8;
+  padding: 6px 14px;
+}
+.shHero > div:first-child button,
+.shop .shBuy {
+  background: #de2046;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+.shSlides {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  border-radius: 30px;
+  background: #ffffffde;
+  font-size: 12px;
+  gap: 4px;
+}
+.shBenefits {
+  justify-content: space-evenly;
+  padding: 17px;
+  margin: 14px 0 22px;
+  border-radius: 16px;
+  font-size: 13px;
+}
+.shBenefits svg {
+  color: var(--red);
+}
+.shLayout {
+  display: grid;
+  grid-template-columns: 225px minmax(0, 1fr);
+  gap: 16px;
+}
+.shFilters {
+  align-self: start;
+  position: sticky;
+  top: 15px;
+  padding: 18px;
+  border-radius: 18px;
+  font-size: 14px;
+}
+.shFilters label {
+  padding: 17px 0;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.shFilters button {
+  font-size: 12px;
+  color: var(--red);
+}
+.shRange input {
+  width: 100%;
+}
+.shop input {
+  accent-color: var(--red);
+}
+.shBetween {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.shSort {
+  margin-bottom: 12px;
+}
+.shSort h2 {
+  font-size: 17px;
+}
+.shSort select,
+.shDelivery select {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.shGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(205px, 100%), 1fr));
+  gap: 10px;
+}
+.shProduct {
+  position: relative;
+  padding: 14px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow 0.2s;
+}
+.shProduct:hover {
+  box-shadow: 0 8px 26px #341a3718;
+}
+.shProduct .shHeart {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: #fffffff0;
+  border-radius: 50%;
+  color: #545064;
+  z-index: 1;
+}
+.shProduct .shHeart[aria-pressed="true"] {
+  color: var(--red);
+}
+.shProduct .shInfo {
+  padding: 0;
+  display: block;
+  text-align: right;
+  line-height: 1.8;
+  flex: 1;
+  background: transparent;
+}
+.shInfo img,
+.shDetail img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: white;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+.shRating {
+  gap: 4px;
+  font-size: 13px;
+}
+.shRating svg {
+  color: #ffbe2e;
+  width: 16px;
+}
+.shPrice {
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 52px;
+  justify-content: space-between;
+}
+.shPrice del {
+  color: var(--muted);
+  font-size: 13px;
+}
+.shPrice strong {
+  width: 100%;
+  text-align: left;
+}
+.shop .shBuy,
+.shCounter {
+  width: 100%;
+  font-size: 14px;
+  margin: 0;
+  min-height: 42px;
+}
+.shop .shBuy:hover,
+.shHero > div:first-child button:hover {
+  background: #b41035;
+  color: white;
+}
+.shCounter {
+  justify-content: space-between;
+  color: var(--red);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  max-width: 165px;
+  align-self: center;
+}
+.shDetail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.shDetail > div,
+.shBill,
+.shDelivery,
+.shEmpty {
+  display: grid;
+  gap: 15px;
+  align-content: start;
+}
+.shDetail p,
+.shDelivery {
+  font-size: 14px;
+}
+.shLine {
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  font-size: 14px;
+}
+.shLine img {
+  width: 74px;
+  border-radius: 10px;
+}
+.shBill,
+.shDelivery,
+.shEmpty {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--soft);
+  margin: 16px 0;
+  font-size: 14px;
+}
+.shBill summary {
+  cursor: pointer;
+}
+.shBill div:nth-child(2) {
+  color: #15866b;
+}
+.shEmpty {
+  justify-items: center;
+  text-align: center;
+}
+.shEmpty svg {
+  width: 44px;
+  height: 44px;
+  color: #12a886;
+}
+@media (max-width: 880px) {
+  .shLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shFilters {
+    position: static;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px;
+  }
+  .shFilters label {
+    border: 0;
+    padding: 0;
+    font-size: 12px;
+  }
+  .shRange {
+    flex: 1;
+    min-width: 160px;
+  }
+  .shTop {
+    padding: 10px;
+    gap: 4px;
+  }
+  .shSearch {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .shLogo {
+    margin-left: auto;
+  }
+  .shHero img {
+    height: 220px;
+  }
+}
+@media (max-width: 590px) {
+  .shGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .shNotice {
+    font-size: 11px;
+  }
+  .shProduct {
+    padding: 9px;
+  }
+  .shProduct .shInfo,
+  .shPrice strong,
+  .shop .shBuy,
+  .shBenefits {
+    font-size: 12px;
+  }
+  .shProduct .shHeart {
+    right: 10px;
+    top: 10px;
+    padding: 5px;
+  }
+  .shTop .shLogo {
+    font-size: 19px;
+  }
+  .shTop button {
+    padding: 6px;
+  }
+  .shTop button[aria-label="سفارش‌های من"] span {
+    display: none;
+  }
+  .shCats {
+    padding: 4px;
+  }
+  .shHero {
+    padding: 30px 12px 48px;
+  }
+  .shHero img {
+    height: 145px;
+  }
+  .shHero p,
+  .shHero > div:first-child > span {
+    font-size: 11px;
+  }
+  .shHero > div:first-child button {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .shBenefits {
+    padding: 10px;
+    text-align: center;
+  }
+  .shBenefits span {
+    flex: 1;
+    flex-direction: column;
+  }
+  .shDetail {
+    grid-template-columns: 1fr;
+  }
+  .shDetail img {
+    height: 190px;
+  }
+  .shProduct small {
+    font-size: 10px;
+  }
+  .shLine .shCounter {
+    max-width: 115px;
+  }
+  .shSort h2 {
+    font-size: 14px;
+  }
+  .shop .shBuy {
+    padding: 8px;
+  }
+  .shProduct .shBetween {
+    gap: 4px;
+  }
+}

@@ -1,0 +1,14 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گفتگوی چندسطحی | روزین</title>
+<style>body{max-width:750px;margin:4vh auto;padding:24px;font:16px/2 Tahoma;background:#f4f4fc;color:#292243}main{padding:5%;background:white;border-radius:22px}h2,a{color:#6140bc}code{direction:ltr;unicode-bidi:isolate}pre{overflow:auto;background:#241f42;color:white;padding:16px;border-radius:12px}</style>
+<main><h1>گفتگو و نظرات</h1><a href="http://127.0.0.1:4173/comments/">نمایش گفتگو</a>
+<p>روی «پاسخ» زیر هر پیام بزنید. متن تا ۲۰۰۰ کاراکتر پذیرفته می‌شود. برای ارسال از Ctrl یا Command همراه Enter و برای انصراف از پاسخ از Escape استفاده کنید. با دکمهٔ شمارنده، شاخه را جمع کنید. مرتب‌سازی روی نظرهای اصلی اعمال می‌شود و زیر هر نظر، پاسخ‌ها به ترتیب زمان قرار دارند.</p>
+<h2>استفاده در بخش‌های دیگر</h2>
+<pre dir="ltr">import { CommentThread } from "./libs/shared/ui/CommentThread";
+
+&lt;CommentThread items={items} onPost={post}
+  onLike={like} onEdit={edit} onDelete={remove} /&gt;</pre>
+<p>کامپوننت فهرست تخت CommentItem می‌گیرد. هر شناسه باید یکتا باشد. parent برای ریشه null و برای پاسخ شناسهٔ والد است. created زمان بر حسب میلی‌ثانیه است. ساختار باید بدون چرخه و بدون والد گمشده باشد. onPost متن و شناسهٔ والد، onEdit نظر و متن، و دو تابع دیگر شیء نظر را دریافت می‌کنند. برای حفظ پاسخ‌ها، متن والد حذف‌شده را پاک و deleted را فعال کنید.</p>
+<h2>ذخیره و محدودیت‌ها</h2>
+<p>فیچر <code>libs/features/comments</code> به‌صورت مستقل بارگیری می‌شود. پیام‌های نمونه ثابت هستند و تغییرات کاربر در IndexedDB همین مرورگر با کلید roozin-comments ذخیره می‌شوند. نسخهٔ فعلی حساب کاربری و همگام‌سازی بین دستگاه‌ها ندارد. در نسخهٔ آنلاین چندکاربره، سرور باید هویت و اجازهٔ ویرایش و حذف را بررسی کند.</p>
+<h2>آزمون</h2><p>با npm test و npm run build ترتیب نمایش، شاخه‌های بسته، عمق زیاد و بارگذاری مستقل بررسی می‌شود. برای آزمون دستی یک پاسخ بنویسید، صفحه را بازخوانی کنید و سپس پاسخ خود را ویرایش و حذف کنید.</p></main></html>

@@ -1,0 +1,214 @@
+.vpCard,
+.vpShelves {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 6px 26px #25275509;
+}
+.vpCover {
+  height: clamp(140px, 22vw, 204px);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 16px 20px;
+}
+.vpCover span {
+  color: white;
+  background: #171728ab;
+  backdrop-filter: blur(8px);
+  padding: 5px 13px;
+  border-radius: 20px;
+  max-width: 65%;
+  font: 600 14px/1.6 system-ui;
+}
+.vpHead,
+.vpActions,
+.vpStats,
+.vpShelves,
+.profilePhotoEdit,
+.profilePhotoEdit label,
+.vpText span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vpHead {
+  padding: 0 22px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.vpAvatar {
+  margin-top: -55px;
+  padding: 4px;
+  background: var(--nv-ring);
+  border: 5px solid var(--surface);
+  border-radius: 50%;
+}
+.vpAvatar:hover {
+  background: var(--nv-ring);
+}
+.vpAvatar .nvSelf,
+.vpAvatar .nvAvatar {
+  width: 106px;
+  height: 106px;
+  border: 3px solid var(--surface);
+}
+.vpAvatar svg {
+  width: 52px;
+  height: 52px;
+}
+.vpActions {
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.vpActions button,
+.profilePhotoEdit label {
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+.vpActions button:not(.nvPrimary),
+.profilePhotoEdit label {
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+}
+.vpActions .nvPrimary,
+.profileEditor .nvPrimary {
+  background: linear-gradient(115deg, #c72b71, #7633be);
+  color: white;
+}
+.vpText {
+  padding: 10px 24px 18px;
+}
+.vpText h2 {
+  font-size: 22px;
+}
+.vpText span {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.vpText span svg {
+  width: 15px;
+}
+.vpText p {
+  white-space: pre-wrap;
+  line-height: 1.9;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.vpStats {
+  border-top: 1px solid var(--line);
+  padding: 14px 5px;
+}
+.vpStats > * {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 0;
+}
+.vpStats strong {
+  font-size: 20px;
+  color: var(--ink);
+}
+.vpStats > * + * {
+  border-inline-start: 1px solid var(--line);
+}
+.vpShelves {
+  margin-top: 14px;
+  padding: 5px;
+  border-radius: 16px;
+}
+.vpShelves button {
+  flex: 1;
+  white-space: nowrap;
+}
+.vpShelves button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.profileEditor {
+  display: grid;
+  gap: 14px;
+  font-size: 14px;
+  min-width: 0;
+}
+.profileEditor > label input,
+.profileEditor textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--ink);
+}
+.profileEditor [role="alert"] {
+  color: #e14562;
+}
+.profilePhotoEdit {
+  flex-wrap: wrap;
+}
+.profilePhotoEdit label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.profileCovers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 7px;
+}
+.profileCovers button {
+  padding: 2px;
+  border: 2px solid transparent;
+}
+.profileCovers button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.profileCovers img {
+  width: 100%;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+@media (max-width: 530px) {
+  .vpAvatar .nvSelf,
+  .vpAvatar .nvAvatar {
+    width: 68px;
+    height: 68px;
+  }
+  .vpHead {
+    padding: 0 12px;
+  }
+  .vpAvatar {
+    margin-top: -38px;
+  }
+  .vpActions button,
+  .vpShelves button {
+    font-size: 12px;
+    padding: 8px 6px;
+    gap: 5px;
+  }
+  .vpActions svg,
+  .vpShelves svg {
+    width: 15px;
+  }
+  .vpText {
+    padding: 10px 16px;
+  }
+  .vpStats > * {
+    font-size: 11px;
+  }
+  .vpCover span {
+    font-size: 12px;
+  }
+  .vpShelves {
+    gap: 0;
+  }
+}

@@ -160,7 +160,15 @@ export function Spinner({ label = "در حال بارگذاری" }: { label?: st
     </span>
   );
 }
-export function Skeleton({
+import { Skeleton as Shape, type SkeletonProps as ShapeProps } from "./Skeleton";
+export type SkeletonProps = ShapeProps & { rows?: number; avatar?: boolean; active?: boolean };
+export function Skeleton({ rows, avatar, active, ...props }: SkeletonProps) {
+  if (props.variant || props.animation || props.lines !== undefined || props.width !== undefined || props.height !== undefined) {
+    return <Shape {...props} variant={props.variant ?? (props.lines !== undefined || rows !== undefined ? "text" : "rect")} lines={props.lines ?? rows} animation={active === false ? "none" : props.animation} />;
+  }
+  return <LegacySkeleton className={props.className} rows={rows} avatar={avatar} active={active} />;
+}
+function LegacySkeleton({
   className,
   rows = 1,
   avatar = false,

@@ -1,4 +1,5 @@
 import { ChartExample } from "./ChartExample";
+import { MediaExample } from "./MediaExample";
 import { hrefFor } from "./routes";
 import { TimelineExample } from "./TimelineExample";
 import { NativeModalExample } from "./NativeModalExample";
@@ -61,28 +62,28 @@ function TransferDemo() {
 const landscapes = [
   {
     id: "lake",
-    src: "carousel/lake.svg",
+    src: import.meta.env.BASE_URL + "carousel/lake.svg",
     alt: "کوه‌های برفی و انعکاس نارنجی خورشید روی دریاچه",
     title: "سپیده‌دم دریاچه",
     caption: "اولین پرتوهای آفتاب روی آب آرام کوهستان",
   },
   {
     id: "sand",
-    src: "carousel/sand.svg",
+    src: import.meta.env.BASE_URL + "carousel/sand.svg",
     alt: "تل‌های طلایی و کاروان کوچک در افق",
     title: "سکوت کویر",
     caption: "رد باریک باد روی شن‌های گرم عصر",
   },
   {
     id: "night",
-    src: "carousel/night.svg",
+    src: import.meta.env.BASE_URL + "carousel/night.svg",
     alt: "آسمان پرستاره و جنگل کاج زیر نور ماه",
     title: "شب‌های شمال",
     caption: "پشت درختان کاج، آسمان به رنگ شفق درمی‌آید",
   },
   {
     id: "sea",
-    src: "carousel/sea.svg",
+    src: import.meta.env.BASE_URL + "carousel/sea.svg",
     alt: "فانوس دریایی در ساحل صخره‌ای و آب فیروزه‌ای",
     title: "لبهٔ اقیانوس",
     caption: "فانوس سفید و صدای موج‌های ساحل",
@@ -151,6 +152,10 @@ function GalleryContent() {
             { label: "کتابخانهٔ رابط کاربری" },
           ]}
         />
+        <a className="text-(--accent)" href={hrefFor("comments")}>دموی نظرات چندسطحی ←</a>
+        <a className="text-(--accent)" href={hrefFor("views")}>نماها · فید و استوری ←</a>
+        <a className="text-(--accent)" href={hrefFor("shop")}>دموی فروشگاه آنلاین ←</a>
+        <MediaExample />
         <ChartExample />
         <NativeModalExample />
         <CarouselDemo />

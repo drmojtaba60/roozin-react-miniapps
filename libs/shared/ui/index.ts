@@ -52,3 +52,4 @@ export {
 export { NativeModalServiceHost } from "./NativeModalServiceHost";
 export * from "./Chart";
 export * from "./PieChart";
+export * from "./ImageViewer";

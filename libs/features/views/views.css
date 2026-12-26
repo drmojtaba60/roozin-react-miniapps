@@ -1,0 +1,387 @@
+.nv {
+  max-width: 990px;
+  margin: auto;
+  --nv-ring: linear-gradient(35deg, #ffbf40, #fa315f 48%, #ab31de 85%);
+  overflow-wrap: anywhere;
+}
+.nvTop,
+.nvBetween,
+.nvTabs,
+.nvActions,
+.nvFilters,
+.nvStories,
+.nvProfile,
+.nvSearch,
+.nv h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nvTop,
+.nvBetween {
+  justify-content: space-between;
+}
+.nvTop {
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.nv h1 {
+  font-size: 28px;
+  font-weight: 900;
+}
+.nv h1 svg,
+.nvPrimary {
+  background: var(--nv-ring);
+  color: white;
+  border-radius: 14px;
+}
+.nv h1 svg {
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+}
+.nvTabs,
+.nvCard,
+.nvStories,
+.nvProfile,
+.nvSearch {
+  background: var(--surface);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  box-shadow: 0 5px 22px #25145508;
+}
+.nvTabs {
+  padding: 6px;
+  gap: 5px;
+}
+.nvTabs button {
+  border-radius: 16px;
+  padding: 11px 17px;
+}
+.nvTabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.nvLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 620px) minmax(280px, 1fr);
+  gap: 32px;
+}
+.nvStories {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 17px 12px;
+  gap: 2px;
+}
+.nvStories button {
+  flex-direction: column;
+  font-size: 12px;
+  padding: 4px;
+  flex: 1;
+}
+.nvStories button > span {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  background: var(--nv-ring);
+  border-radius: 50%;
+}
+.nvStories .seen > span {
+  background: var(--line);
+}
+.nvStories button:first-child span {
+  background: var(--tint);
+  color: var(--accent);
+}
+.nvStories button:first-child svg {
+  width: 26px;
+  height: 26px;
+}
+.nvAvatar,
+.nvSelf {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+}
+.nvStories .nvAvatar {
+  width: 62px;
+  height: 62px;
+  border: 3px solid var(--surface);
+}
+.nvSelf {
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--accent);
+}
+.nvFilters {
+  margin: 10px 0;
+}
+.nvFilters button {
+  color: var(--muted);
+  border-radius: 0;
+}
+.nvFilters button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom: 3px solid #f83878;
+}
+.nvCard {
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+.nvCard > .nvBetween {
+  padding: 10px 15px;
+}
+.nvPerson {
+  text-align: right;
+  padding: 4px;
+}
+.nvPerson small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+.nvFollow {
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--tint);
+  white-space: nowrap;
+}
+.nvFollow[aria-pressed="true"] {
+  color: var(--muted);
+  background: var(--soft);
+}
+.nvPhoto {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #16141c;
+  touch-action: manipulation;
+  user-select: none;
+}
+.nvActions {
+  padding: 7px 10px 0;
+  gap: 1px;
+}
+.nvActions svg {
+  width: 25px;
+  height: 25px;
+}
+.nvActions button:first-child[aria-pressed="true"] {
+  color: #f02558;
+  animation: nvPop 0.28s;
+}
+@keyframes nvPop {
+  50% {
+    transform: scale(1.25);
+  }
+}
+.nvCaption {
+  padding: 6px 20px 15px;
+  font-size: 14px;
+  line-height: 2;
+}
+.nvCaption p {
+  white-space: pre-wrap;
+  color: var(--ink);
+}
+.nvCaption p strong {
+  margin-left: 6px;
+}
+.nvCaption button,
+.nvCaption time,
+.nvSide p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.nvSide {
+  align-self: start;
+  position: sticky;
+  top: 15px;
+  padding: 8px;
+}
+.nvSide h2 {
+  font-size: 15px;
+  margin: 24px 0 12px;
+}
+.nvSide > .nvBetween {
+  margin-bottom: 13px;
+}
+.nvSide > .nvBetween > svg {
+  color: #3983ed;
+}
+.nvSide p {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  line-height: 2;
+}
+.nvGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 14px 0;
+}
+.nvGrid button {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  aspect-ratio: 1;
+}
+.nvGrid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.nvGrid span {
+  position: absolute;
+  inset: 0;
+  background: #13121f66;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+}
+.nvGrid button:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+.nvGrid button:hover img {
+  transform: scale(1.06);
+}
+.nvProfile,
+.nvSearch {
+  padding: 18px;
+  flex-wrap: wrap;
+}
+.nvProfile > button {
+  margin-inline-start: auto;
+}
+.nvProfile .nvAvatar,
+.nvProfile .nvSelf {
+  width: 80px;
+  height: 80px;
+}
+.nvSearch input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+}
+.nvStory {
+  background-color: #181623;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  height: min(66dvh, 600px);
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+  border-radius: 20px;
+  padding: 14px;
+  color: white;
+}
+.nvStory:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0007, transparent 35%, transparent 60%, #000c);
+  z-index: -1;
+  border-radius: inherit;
+}
+.nvStory progress {
+  width: 100%;
+  height: 5px;
+  accent-color: white;
+  position: absolute;
+  top: 5px;
+  right: 0;
+}
+.nvStory div {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+.nvStory button {
+  color: white;
+  background: #14142480;
+  border-radius: 50%;
+}
+.nvUpload {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 20px;
+  border: 2px dashed var(--line);
+  border-radius: 20px;
+}
+.nvUpload input {
+  max-width: 100%;
+}
+.nvUpload img {
+  max-height: 35vh;
+}
+@media (max-width: 930px) {
+  .nvLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nv {
+    max-width: 620px;
+  }
+  .nvSide {
+    position: static;
+  }
+  .nvTabs {
+    width: 100%;
+    justify-content: space-evenly;
+  }
+  .nvTabs button {
+    padding: 10px;
+  }
+  .nvTop {
+    justify-content: center;
+  }
+}
+@media (max-width: 620px) {
+  .nvTabs span {
+    display: none;
+  }
+  .nvTabs {
+    position: fixed;
+    bottom: 10px;
+    left: 5%;
+    width: 90%;
+    z-index: 15;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+  .nv {
+    padding-bottom: 70px;
+  }
+  .nvStories {
+    padding: 10px;
+  }
+  .nvTop {
+    margin-bottom: 12px;
+  }
+  .nvGrid {
+    gap: 3px;
+  }
+  .nvProfile .nvAvatar,
+  .nvProfile .nvSelf {
+    width: 55px;
+    height: 55px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

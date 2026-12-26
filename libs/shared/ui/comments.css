@@ -1,0 +1,180 @@
+.discussionHero {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 26px;
+  color: white;
+  background:
+    radial-gradient(ellipse at left bottom, #087d78, transparent 65%),
+    linear-gradient(125deg, #282250, #623bc4);
+  border-radius: 26px;
+  margin-bottom: 16px;
+}
+.discussionHero svg {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  padding: 12px;
+  background: #ffffff21;
+  border: 1px solid #ffffff45;
+  border-radius: 19px;
+}
+.discussionHero h1 {
+  font-size: 23px;
+}
+.discussionHero p {
+  font-size: 14px;
+  margin-top: 6px;
+  color: #eeeaff !important;
+}
+.discussion {
+  --step: 40px;
+  overflow-wrap: anywhere;
+}
+.discussionForm,
+.discussionRow {
+  background: var(--surface);
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 6px 20px #24164108;
+}
+.discussionForm label {
+  display: block;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 14px;
+}
+.discussionForm textarea {
+  display: block;
+  width: 100%;
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 14px;
+  margin: 10px 0;
+  padding: 14px;
+  resize: vertical;
+  line-height: 1.9;
+  font-weight: 400;
+}
+.discussionForm textarea:focus {
+  outline: 2px solid var(--accent);
+}
+.discussion .postComment,
+.discussionSort button[aria-pressed="true"] {
+  background: #6541d7;
+  color: white;
+  box-shadow: 0 4px 14px #5343cf24;
+}
+.discussion .postComment {
+  padding: 10px 17px;
+}
+.discussionSort,
+.discussionActions,
+.replyContext {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.discussionSort {
+  background: var(--surface);
+  padding: 4px;
+  border-radius: 14px;
+}
+.discussionSort button,
+.discussionActions button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.discussionRow {
+  margin-top: 12px;
+  position: relative;
+  margin-inline-start: calc(var(--level) * var(--step));
+}
+.discussionRow.nested:before {
+  content: "";
+  position: absolute;
+  right: calc(var(--step) * -0.6);
+  top: -13px;
+  width: calc(var(--step) * 0.6);
+  height: 52px;
+  border: 2px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 15px;
+}
+.discussionAvatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 16px;
+  color: white;
+  font-weight: 750;
+}
+.discussionBadge {
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 20px;
+  font-size: 11px;
+  padding: 3px 9px;
+}
+.discussionRow p {
+  white-space: pre-wrap;
+  line-height: 2;
+  margin: 13px 0;
+  color: var(--ink);
+  font-size: 15px;
+}
+.replyContext {
+  font-size: 12px;
+  color: var(--accent);
+  margin-top: 10px;
+}
+.discussionActions,
+.discussionSort {
+  color: var(--muted);
+}
+.discussionActions svg,
+.replyContext svg {
+  width: 16px;
+  height: 16px;
+}
+.discussionActions button[aria-pressed="true"] {
+  color: #db3866;
+  background: #ec47791c;
+}
+.discussionActions button[aria-expanded] {
+  color: var(--accent);
+}
+.discussionRow .discussionForm {
+  margin-top: 12px;
+  box-shadow: none;
+  padding: 12px;
+}
+@media (max-width: 620px) {
+  .discussion {
+    --step: 12px;
+  }
+  .discussionRow,
+  .discussionForm,
+  .discussionHero {
+    padding: 14px;
+  }
+  .discussionRow time {
+    width: 100%;
+  }
+  .discussionActions button {
+    padding: 6px;
+  }
+  .discussionHero svg {
+    display: none;
+  }
+  .discussionSort button {
+    padding: 6px;
+  }
+  .discussionHero h1 {
+    font-size: 20px;
+  }
+}

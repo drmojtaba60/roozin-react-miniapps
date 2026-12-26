@@ -12,6 +12,9 @@ test("پیوندهای مستقیم برای تمام صفحه‌ها", () => {
     "expenses",
     "karbon",
     "team",
+    "shop",
+    "views",
+    "comments",
     "ui",
   ];
   for (const name of expected) {

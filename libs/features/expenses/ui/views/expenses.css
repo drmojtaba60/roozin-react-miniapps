@@ -1,0 +1,239 @@
+.mini.costs {
+  max-width: 1240px;
+}
+.costTools,
+.costDate,
+.costTabs,
+.costStats span,
+.costPreview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.costTools,
+.costPreview {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.costPreview {
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: var(--tint);
+  font-size: 14px;
+}
+.costPreview button,
+.costNow {
+  color: var(--accent);
+  font-weight: 700;
+}
+.costDate {
+  font-size: 15px;
+  text-align: center;
+}
+.costDate button,
+.costNow,
+.costTabs {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 9px;
+}
+.costTabs {
+  padding: 4px;
+  gap: 3px;
+  background: var(--soft);
+}
+.costTabs button {
+  font-size: 13px;
+  padding: 7px 15px;
+  border-radius: 11px;
+}
+.costTabs button[aria-pressed="true"] {
+  background: #6846d9;
+  color: white;
+  box-shadow: 0 3px 8px #5335c52b;
+}
+.costStats,
+.costGraphs {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 16px;
+}
+.costStats > div,
+.costs section {
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 22px;
+  box-shadow: 0 5px 24px #30207107;
+  min-width: 0;
+}
+.costStats span,
+.costHint,
+.costEmpty,
+.costList p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.costStats strong {
+  display: block;
+  font-size: 24px;
+  margin: 12px 0 6px;
+}
+.costStats svg {
+  background: var(--tint);
+  color: var(--accent);
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+.costStats > div:first-child {
+  background:
+    radial-gradient(ellipse at left bottom, #147e83, transparent 65%),
+    linear-gradient(120deg, #31326e, #623ccd);
+  color: white;
+}
+.costStats > div:first-child span,
+.costStats > div:first-child small {
+  color: #f1eeff;
+}
+.costStats small {
+  display: inline;
+  font-size: 14px;
+}
+.costGraphs {
+  grid-template-columns: minmax(0, 1.65fr) minmax(330px, 1fr);
+}
+.costs h2 {
+  font-size: 17px;
+}
+.costGraphs figure {
+  margin-top: 14px;
+}
+.costHint,
+.costList p {
+  margin-top: 16px;
+  line-height: 2;
+}
+.costGraphs details {
+  max-height: 270px;
+  overflow: auto;
+}
+.costGraphs summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.costShare figcaption {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.costShare figure > div > div {
+  background: transparent;
+  padding: 0;
+}
+.costShare .aspect-square {
+  max-width: 172px;
+}
+.costShare figure .grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.costShare figure button {
+  padding: 5px 8px;
+  font-size: 13px;
+}
+.costShare figure button[aria-pressed="true"] {
+  background: var(--soft) !important;
+}
+.costEmpty {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  height: 90%;
+  min-height: 260px;
+}
+.costEmpty span {
+  width: 135px;
+  height: 135px;
+  border: 20px solid var(--soft);
+  border-radius: 50%;
+}
+.costRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  font-size: 14px;
+}
+.costRow:first-of-type {
+  margin-top: 16px;
+}
+.costRow > div:first-child {
+  flex: 1;
+  border-inline-start: 4px solid var(--accent);
+  padding-inline-start: 12px;
+}
+.costRow small {
+  display: block;
+  margin-top: 5px;
+}
+@media (max-width: 900px) {
+  .costGraphs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .costStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .costStats > div:first-child {
+    grid-column: 1/-1;
+  }
+  .costDate {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 600px) {
+  .costStats > div,
+  .costs section {
+    padding: 14px;
+  }
+  .costStats strong {
+    font-size: 19px;
+  }
+  .costStats span {
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .costTabs button {
+    padding: 6px 9px;
+  }
+  .costRow {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .costRow > div:first-child {
+    flex-basis: 100%;
+  }
+  .costRow > strong {
+    margin-left: auto;
+  }
+  .costGraphs figure button span {
+    font-size: 11px;
+  }
+  .costGraphs > section:first-child figure {
+    overflow-x: auto;
+  }
+  .costGraphs > section:first-child figure > div {
+    min-width: 360px;
+  }
+}

@@ -5,6 +5,7 @@ import { hrefFor, resolveRoute, routeNames } from "../routes.ts";
 test("پیوندهای مستقیم برای تمام صفحه‌ها", () => {
   const expected = [
     "dashboard",
+    "builder",
     "calendar",
     "tasks",
     "notes",

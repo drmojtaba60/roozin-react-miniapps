@@ -20,6 +20,7 @@ const routes = [
   "libs/features/doctor/index.tsx",
   "libs/features/chat/index.tsx",
   "libs/features/forum/index.tsx",
+  "libs/features/builder/index.tsx",
   "libs/features/Flows.tsx",
   "libs/features/Market.tsx",
   "libs/features/pomodoro/index.tsx",

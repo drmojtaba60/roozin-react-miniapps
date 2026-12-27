@@ -29,6 +29,7 @@ import {
   Repeat2,
   Wallet,
   LayoutDashboard,
+  PanelsTopLeft,
   Blocks,
   ShoppingBag,
   Stethoscope,
@@ -58,6 +59,7 @@ import {
 const Dashboard = lazy(() =>
   import("../../libs/features/dashboard").then((m) => ({ default: m.Dashboard })),
 );
+const Builder = lazy(() => import("../../libs/features/builder"));
 const Calendar = lazy(() =>
   import("../../libs/features/calendar/ui/views/Calendar").then((m) => ({
     default: m.Calendar,
@@ -98,6 +100,7 @@ const Comments = lazy(() => import("../../libs/features/comments"));
 const Gallery = lazy(() => import("../../libs/shared/gallery"));
 const pages = {
   dashboard: [LayoutDashboard, Dashboard],
+  builder: [PanelsTopLeft, Builder],
   calendar: [CalendarDays, Calendar],
   tasks: [ListChecks, Tasks],
   notes: [NotebookPen, Notes],

@@ -1,0 +1,272 @@
+.db {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.dbHero,
+.dbTools,
+.dbFlex {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dbHero {
+  background:
+    radial-gradient(ellipse at 12% 130%, #9061f7, transparent 58%),
+    linear-gradient(115deg, #5431bb, #211e51);
+  color: white;
+  justify-content: space-between;
+  border-radius: 22px;
+  padding: 24px 28px;
+  flex-wrap: wrap;
+}
+.dbHero small,
+.dbHero h1 {
+  color: white;
+}
+.dbHero > button {
+  background: white;
+  color: #5136bd;
+  padding: 11px 16px;
+}
+.dbTools,
+.dbShelf,
+.dbTile {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 6px 18px #24166306;
+}
+.dbTools {
+  padding: 6px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.dbTools button,
+.dbShelf button {
+  font-size: 13px;
+  gap: 6px;
+}
+.dbTools button:nth-child(4) {
+  margin-inline-start: auto;
+}
+.db button:disabled,
+.dbForm button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.dbShelf {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+.dbShelf button {
+  background: var(--soft);
+  padding: 11px 5px;
+}
+.dbShelf button:hover,
+.dbTools button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.dbShelf button svg:last-child {
+  width: 13px;
+  color: var(--muted);
+}
+.dbCanvas {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 72px;
+  gap: 12px;
+  min-width: 0;
+}
+.dbEditing {
+  background: radial-gradient(var(--line) 1.4px, transparent 1.5px) 0 0/14px
+    14px;
+}
+.dbTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.dbTile header {
+  padding: 8px 12px;
+  gap: 7px;
+  min-height: 48px;
+  justify-content: start;
+}
+.dbTile header b {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.dbTile header > svg {
+  color: var(--widget-color);
+  flex: none;
+}
+.dbTile header button,
+.dbResize {
+  padding: 6px;
+  color: var(--muted);
+}
+.dbGrip,
+.dbResize {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.dbGrip:active {
+  cursor: grabbing;
+}
+.dbResize {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+  background: var(--surface);
+}
+.dbContent {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0 16px 18px;
+  font-size: 14px;
+  scrollbar-width: thin;
+}
+.dbContent figure .h-60 {
+  height: 165px;
+}
+.dbContent a {
+  color: var(--accent);
+}
+.dbMetric,
+.dbClock {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.dbClock {
+  flex-direction: column;
+  justify-content: center;
+  min-height: 84px;
+}
+.dbClock strong,
+.dbMetric strong {
+  font-size: clamp(23px, 2.4vw, 36px);
+  color: var(--widget-color);
+  font-variant-numeric: tabular-nums;
+}
+.dbClock button,
+.dbForm button {
+  background: var(--soft);
+}
+.dbClock button:first-child,
+.dbForm button[type="submit"],
+.dbForm button:not([type]) {
+  color: white;
+  background: #6342d6;
+  padding-inline: 16px;
+}
+.dbDonut,
+.dbDonut b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 70px;
+  aspect-ratio: 1;
+  flex: none;
+}
+.dbDonut b {
+  width: 56px;
+  background: var(--surface);
+  font-size: 12px;
+}
+.dbDates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+  margin-top: 8px;
+}
+.dbDates > * {
+  padding-block: 6px;
+  border-radius: 9px;
+}
+.dbDates b {
+  color: var(--muted);
+}
+.dbDates [aria-current] {
+  background: var(--widget-color);
+  color: white;
+}
+.dbList label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.dbList input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--widget-color);
+}
+.dbList a {
+  display: block;
+  margin-top: 12px;
+}
+.db table {
+  width: 100%;
+  text-align: right;
+}
+.db :is(th, td) {
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.dbTarget {
+  outline: 2px dashed var(--accent);
+  outline-offset: -3px;
+  background: var(--tint);
+}
+.dbTarget .dbContent {
+  opacity: 0.45;
+}
+.dbGhost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 90;
+  background: #5334be;
+  color: white;
+  border-radius: 14px;
+  padding: 13px;
+  max-width: 210px;
+  box-shadow: 0 12px 30px #2223;
+}
+.dbEmpty {
+  grid-column: 1/-1;
+  border: 2px dashed var(--line);
+  color: var(--accent);
+}
+.dbForm,
+.dbForm label {
+  display: grid;
+  gap: 14px;
+}
+.dbForm :is(input, textarea, select) {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--soft);
+}
+.dbForm button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  color: white;
+}

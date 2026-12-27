@@ -163,6 +163,8 @@ function GalleryContent() {
         <a className="text-(--accent)" href={hrefFor("flows")}>دموی مدیریت فرایندها ←</a>
         <a className="text-(--accent)" href={hrefFor("market")}>دموی طلا و ارز ←</a>
         <a className="text-(--accent)" href={hrefFor("builder")}>دموی داشبوردساز ←</a>
+        <a className="text-(--accent)" href={hrefFor("crm")}>دموی مدیریت مشتریان ←</a>
+        <a className="text-(--accent)" href={hrefFor("gantt")}>دموی گانت چارت ←</a>
         <MediaExample />
         <ChartExample />
         <NativeModalExample />

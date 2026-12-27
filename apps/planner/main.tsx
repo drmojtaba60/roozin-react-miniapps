@@ -60,6 +60,8 @@ const Dashboard = lazy(() =>
   import("../../libs/features/dashboard").then((m) => ({ default: m.Dashboard })),
 );
 const Builder = lazy(() => import("../../libs/features/builder"));
+const CRM = lazy(() => import("../../libs/features/crm"));
+const Gantt = lazy(() => import("../../libs/features/Gantt"));
 const Calendar = lazy(() =>
   import("../../libs/features/calendar/ui/views/Calendar").then((m) => ({
     default: m.Calendar,
@@ -101,6 +103,8 @@ const Gallery = lazy(() => import("../../libs/shared/gallery"));
 const pages = {
   dashboard: [LayoutDashboard, Dashboard],
   builder: [PanelsTopLeft, Builder],
+  crm: [Users, CRM],
+  gantt: [Columns3, Gantt],
   calendar: [CalendarDays, Calendar],
   tasks: [ListChecks, Tasks],
   notes: [NotebookPen, Notes],

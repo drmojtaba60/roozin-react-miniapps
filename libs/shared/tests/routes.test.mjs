@@ -6,6 +6,8 @@ test("پیوندهای مستقیم برای تمام صفحه‌ها", () => {
   const expected = [
     "dashboard",
     "builder",
+    "crm",
+    "gantt",
     "calendar",
     "tasks",
     "notes",

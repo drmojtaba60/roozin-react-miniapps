@@ -2,6 +2,8 @@
 export const routes = {
   dashboard: "داشبورد",
   builder: "داشبوردساز",
+  crm: "مدیریت مشتریان",
+  gantt: "گانت چارت",
   calendar: "تقویم ماهانه",
   tasks: "کارهای من",
   notes: "یادداشت‌ها",

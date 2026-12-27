@@ -1,0 +1,380 @@
+.gt {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.gtHero,
+.gtTools,
+.gtNav,
+.gtNav > div,
+.gtLegend,
+.gtCorner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gtHero {
+  background:
+    radial-gradient(ellipse at 18% 150%, #7d59ed, transparent 58%),
+    linear-gradient(112deg, #413293, #1a2348);
+  color: white;
+  border-radius: 22px;
+  padding: 24px 30px;
+  gap: 22px;
+}
+.gtHero > div:first-child {
+  margin-inline-end: auto;
+}
+.gtHero h1 {
+  margin: 6px 0;
+  font-size: 25px;
+  color: white;
+}
+.gtHero small {
+  color: #ececff;
+}
+.gtProgress,
+.gtProgress strong {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+}
+.gtProgress strong {
+  width: 66px;
+  height: 66px;
+  background: #352e79;
+  font-size: 21px;
+}
+.gtTools,
+.gtBox {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 6px 18px #13193805;
+}
+.gtTools {
+  padding: 10px;
+}
+.gtTools select {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 10px;
+  max-width: min(100%, 290px);
+  font-size: 14px;
+}
+.gtPrimary {
+  background: #6545d3;
+  color: white;
+  padding: 11px 18px;
+  margin-inline-start: auto;
+}
+.gtPrimary:hover {
+  background: #5435b8;
+  color: white;
+}
+.gt button:disabled {
+  opacity: 0.45;
+}
+.gtNav {
+  padding: 14px;
+  font-size: 14px;
+}
+.gtNav > div {
+  background: var(--soft);
+  margin-inline-start: auto;
+  padding: 4px;
+  border-radius: 12px;
+  gap: 3px;
+}
+.gtNav button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 5px #1112;
+}
+.gtNav button,
+.gtTools button {
+  font-size: 13px;
+}
+.gtPane {
+  overflow: auto;
+  position: relative;
+}
+.gtGrid {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-width: calc(230px + var(--days) * 23px);
+  border-block: 1px solid var(--line);
+}
+.gtCorner,
+.gtDates {
+  background: var(--soft);
+  height: 56px;
+  font-size: 13px;
+}
+.gtCorner {
+  padding: 0 16px;
+  justify-content: space-between;
+  font-weight: bold;
+}
+.gtCorner span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.gtDates {
+  display: grid;
+  text-align: center;
+}
+.gtDates > div {
+  display: grid;
+  place-content: center;
+  color: var(--muted);
+  gap: 2px;
+}
+.gtDates strong {
+  color: var(--ink);
+}
+.gtDates .gtToday,
+.gtDates .gtToday strong {
+  background: #6041ce;
+  color: white;
+}
+.gtName {
+  height: 68px;
+  width: 100%;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+  text-align: right;
+  font-size: 13px;
+  padding: 10px 15px;
+}
+.gtName span {
+  min-width: 0;
+}
+.gtName strong,
+.gtName small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gtName small {
+  font-size: 11px;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.gtName svg {
+  width: 15px;
+  flex: none;
+}
+.gtPlot {
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    transparent 0 67px,
+    var(--line) 67px 68px
+  );
+}
+.gtColumn {
+  position: absolute;
+  inset-block: 0;
+  border-right: 1px solid var(--line);
+  pointer-events: none;
+}
+.gtFri {
+  background: #8888ae0e;
+}
+.gtNow {
+  background: #8062f212;
+  border-right: 2px dashed #8469e6;
+}
+.gtPlot .gtLines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: #9798b8;
+}
+.gt .done {
+  --bar: #098978;
+}
+.gt .activeTask {
+  --bar: #6948d3;
+}
+.gt .planned {
+  --bar: #5278c6;
+}
+.gt .late {
+  --bar: #db5068;
+}
+.gt .milestone {
+  --bar: #d78915;
+}
+.gtBar {
+  position: absolute;
+  height: 34px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bar) 20%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bar) 55%, transparent);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.gtFill {
+  position: absolute;
+  inset-block: 0;
+  background: var(--bar);
+  pointer-events: none;
+}
+.gtBar .gtHandle {
+  position: absolute;
+  inset-block: 0;
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+  background: transparent;
+  color: white;
+  font-size: 12px;
+  text-shadow: 0 1px 3px #162251;
+  border-radius: 6px;
+}
+.gtHandle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.gtBar .gt-move {
+  inset-inline: 0;
+  cursor: grab;
+}
+.gtBar .gt-move:active {
+  cursor: grabbing;
+}
+.gt-start,
+.gt-finish {
+  width: min(12px, 25%);
+  cursor: ew-resize;
+}
+.gt-start {
+  right: 0;
+}
+.gt-finish {
+  left: 0;
+}
+.gt-start:before,
+.gt-finish:before {
+  content: "";
+  height: 13px;
+  width: 3px;
+  border-radius: 9px;
+  background: #fff9;
+}
+.gtBar.milestone {
+  background: transparent;
+  box-shadow: none;
+}
+.gtBar.milestone .gtFill {
+  display: none;
+}
+.gtBar.milestone svg {
+  color: var(--bar);
+  width: 24px;
+  height: 24px;
+}
+@container (max-width:54px) {
+  .gtBar .gt-move {
+    font-size: 0;
+  }
+}
+.gtOff {
+  position: absolute;
+  font-size: 12px;
+  color: var(--accent);
+}
+.gtLegend {
+  gap: 20px;
+  padding: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.gtLegend span:before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 4px;
+  background: var(--bar);
+  margin-left: 7px;
+}
+.gtTip {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #292549;
+  padding: 10px 16px;
+  color: white;
+  z-index: 20;
+  border-radius: 14px;
+  pointer-events: none;
+}
+.gtForm {
+  display: grid;
+  gap: 16px;
+  font-size: 14px;
+}
+.gtForm input:not([type="checkbox"]) {
+  background: var(--soft);
+  margin-top: 5px;
+  border-radius: 10px;
+  padding: 9px;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.gtForm fieldset {
+  border: 1px solid var(--line);
+  padding: 10px;
+  border-radius: 12px;
+}
+.gtForm [role="alert"] {
+  color: #ce425c;
+}
+@media (max-width: 720px) {
+  .gtHero {
+    padding: 18px;
+    gap: 12px;
+  }
+  .gtHero h1 {
+    font-size: 21px;
+  }
+  .gtNav {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .gtGrid {
+    grid-template-columns: 146px minmax(0, 1fr);
+    min-width: calc(146px + var(--days) * 26px);
+  }
+  .gtName {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .gtName svg,
+  .gtCorner span {
+    display: none;
+  }
+  .gtCorner,
+  .gtCorner + div + div {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background: var(--surface);
+  }
+  .gtTools {
+    gap: 3px;
+  }
+  .gtNav > div {
+    margin: 0;
+  }
+}

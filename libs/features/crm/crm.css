@@ -1,0 +1,300 @@
+.crGhost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 90;
+  transform: translate(-50%, -115%);
+  padding: 10px 20px;
+  color: white;
+  background: #143d52;
+  border-radius: 12px;
+}
+.crm {
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.crHero,
+.crNav,
+.crHead,
+.crIdentity,
+.crDue,
+.crNav label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.crHero,
+.crNav {
+  flex-wrap: wrap;
+}
+.crHero,
+.crHead {
+  justify-content: space-between;
+}
+.crHero {
+  color: white;
+  border-radius: 24px;
+  padding: 24px 28px;
+  background:
+    radial-gradient(
+      circle at 23% 170%,
+      transparent 23%,
+      #ffffff15 23.2%,
+      transparent 23.5%,
+      transparent 28%,
+      #ffffff15 28.2%,
+      transparent 28.5%
+    ),
+    linear-gradient(112deg, #057d80, #153758 60%, #191e41);
+}
+.crHero small,
+.crHero h1 {
+  color: white;
+}
+.crHero h1 {
+  margin-top: 8px;
+  font-size: 30px;
+}
+.crHero button {
+  background: #ffffff1a;
+  padding: 11px 16px;
+  color: white;
+}
+.crHero button:last-child {
+  background: white;
+  color: #115e63;
+}
+.crHero button:hover {
+  box-shadow: 0 0 0 3px #ffffff42;
+}
+.crHint {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: -6px;
+}
+.crStat,
+.crNav,
+.crRow,
+.crCard,
+.crBlank {
+  border-radius: 17px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 15px #16193905;
+}
+.crStat {
+  padding: 16px;
+}
+.crStat small {
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.crStat svg,
+.crIdentity > span:first-child,
+.crHead span {
+  background: color-mix(in srgb, var(--tone) 13%, var(--surface));
+  color: var(--tone);
+  border-radius: 12px;
+}
+.crStat svg {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  flex: none;
+}
+.crStat strong {
+  font-size: clamp(18px, 2vw, 26px);
+}
+.crStat > span,
+.crIdentity small,
+.crLane small,
+.crDue,
+.crCard > span:nth-child(2) {
+  font-size: 12px;
+  color: var(--muted);
+}
+.crNav {
+  padding: 8px;
+  gap: 4px;
+}
+.crNav button[aria-pressed="true"],
+.crSoft {
+  background: var(--tint);
+  color: var(--accent);
+}
+.crNav label {
+  margin-inline-start: auto;
+  background: var(--soft);
+  border-radius: 12px;
+  padding-inline: 12px;
+}
+.crNav input[type="search"] {
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  min-width: 0;
+}
+.crBoard {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.crLane {
+  border-radius: 18px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: color-mix(in srgb, var(--tone) 6%, var(--soft));
+  min-height: 240px;
+}
+.crHead {
+  font-size: 14px;
+  gap: 6px;
+}
+.crHead:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+.crHead span {
+  margin-inline-start: auto;
+  padding: 2px 9px;
+}
+.crCard {
+  touch-action: pan-y;
+  user-select: none;
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  padding: 15px;
+  cursor: grab;
+}
+.crCard:hover,
+.crRow:hover {
+  background: var(--surface);
+  box-shadow: 0 6px 16px #11192f0e;
+  border-color: var(--tone);
+  color: var(--ink);
+}
+.crIdentity {
+  text-align: right;
+}
+.crIdentity > span:first-child {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-weight: 800;
+}
+.crIdentity small {
+  margin-top: 3px;
+}
+.crCard > span:nth-child(2) {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.crDue {
+  gap: 5px;
+}
+.crDue svg {
+  width: 15px;
+  height: 15px;
+}
+.crLate,
+.crForm [role="alert"] {
+  color: #db4561;
+}
+.crOver {
+  background: color-mix(in srgb, var(--tone) 15%, var(--surface));
+  outline: 2px dashed var(--tone);
+  outline-offset: -3px;
+}
+.crBlank {
+  overflow-wrap: anywhere;
+  text-align: center;
+  padding: 24px 10px;
+  border-style: dashed;
+  font-size: 13px;
+}
+.crRow {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr auto;
+  padding: 15px;
+  gap: 10px;
+  text-align: right;
+}
+.crForm {
+  display: grid;
+  gap: 18px;
+  font-size: 14px;
+}
+.crForm label {
+  display: grid;
+  gap: 6px;
+}
+.crForm select,
+.crForm input:not([type="checkbox"]),
+.crForm textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 12px;
+}
+.crForm .crPrimary {
+  background: #126e73;
+  color: white;
+  padding: 12px;
+}
+.crLog {
+  border-inline-start: 3px solid var(--tone);
+  padding-inline-start: 12px;
+  white-space: pre-wrap;
+}
+.crLog small {
+  margin-bottom: 5px;
+}
+@media (max-width: 1050px) {
+  .crBoard {
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  }
+  .crLane {
+    min-height: 0;
+  }
+}
+@media (max-width: 760px) {
+  .crRow {
+    grid-template-columns: 1fr 1fr;
+    font-size: 12px;
+  }
+  .crNav label {
+    width: 100%;
+  }
+  .crNav button {
+    flex: 1;
+    font-size: 12px;
+    gap: 4px;
+    padding: 9px 3px;
+  }
+  .crHero {
+    padding: 18px;
+  }
+  .crStat {
+    padding: 10px;
+  }
+  .crStat small {
+    font-size: 12px;
+  }
+  .crStat > span {
+    display: block;
+  }
+  .crNav button svg {
+    display: none;
+  }
+}

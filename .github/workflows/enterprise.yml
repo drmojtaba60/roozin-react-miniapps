@@ -39,52 +39,7 @@ jobs:
           dotnet publish server/Api -c Release --no-restore -o "$RUNNER_TEMP/release/app"
           cp -R dist/enterprise "$RUNNER_TEMP/release/app/wwwroot"
           echo "$GITHUB_SHA" > "$RUNNER_TEMP/release/app/wwwroot/revision.txt"
-          cp tools/enterprise/Dockerfile "$RUNNER_TEMP/release/"
           (cd "$RUNNER_TEMP/release/app" && exec env DataDirectory="$RUNNER_TEMP/smoke-data" ASPNETCORE_URLS=http://127.0.0.1:5278 dotnet Api.dll) &
           pid=$!
           trap 'kill "$pid" || true' EXIT
           node tools/enterprise/smoke.mjs http://127.0.0.1:5278 "$GITHUB_SHA"
-      - uses: actions/upload-artifact@v7
-        if: github.ref == 'refs/heads/enterprise/three-panels' && github.event_name != 'pull_request'
-        with:
-          name: madar
-          path: ${{ runner.temp }}/release
-          retention-days: 3
-          if-no-files-found: error
-  deploy:
-    needs: verify
-    if: github.ref == 'refs/heads/enterprise/three-panels' && github.event_name != 'pull_request' && vars.RAILWAY_SERVICE != '' && vars.MADAR_URL != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    concurrency: madar-railway
-    environment:
-      name: railway
-      url: ${{ vars.MADAR_URL }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-      - uses: actions/download-artifact@v8
-        with:
-          name: madar
-          path: ${{ runner.temp }}/release
-      - run: npm install --global @railway/cli@5.91.2
-      - name: Deploy verified package
-        working-directory: ${{ runner.temp }}/release
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-          SERVICE: ${{ vars.RAILWAY_SERVICE }}
-        run: |
-          test -n "$RAILWAY_TOKEN" || { echo "::error::Missing Railway project token"; exit 1; }
-          railway up --service "$SERVICE" --detach --message "$GITHUB_SHA"
-      - name: Verify live revision and publish links
-        env:
-          URL: ${{ vars.MADAR_URL }}
-        run: |
-          node tools/enterprise/smoke.mjs "$URL" "$GITHUB_SHA"
-          for route in customer/profile admin/users pwa; do
-            echo "- [${route}](${URL%/}/${route}/)" >> "$GITHUB_STEP_SUMMARY"
-          done

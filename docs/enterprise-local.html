@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ذخیره‌سازی محلی | مدار</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css"><script defer src="enterprise-assets/guide.js"></script></head>
+<body><nav><strong>◈ مدار / مستندات</strong><a href="enterprise-mobile.html">همراه تحویل</a><a href="enterprise-api.html">سرور</a><a href="enterprise-profile.html">پروفایل</a></nav>
+<header><small>MADAR · SQLITE</small><h1>ذخیره‌سازی محلی</h1><p>پروفایل و تصویر کاربر روی رایانهٔ میزبان ذخیره می‌شوند. هر سه پنل نسخهٔ مشترک را از API محلی می‌خوانند.</p></header>
+<main><section><h2><span>۰۱</span>راه‌اندازی و نگهداری</h2><p>پس از نصب وابستگی‌ها، هر فرمان را در یک ترمینال جداگانه از ریشهٔ مخزن اجرا کنید.</p>
+<pre>npm run api:enterprise
+npm run dev:enterprise</pre>
+<p>پنل‌ها روی پورت ۴۳۱۰ به سرویس محلی پورت ۵۱۸۴ متصل می‌شوند. تصویر برش‌خورده و مشخصات حساب در SQLite ذخیره می‌شوند. فایل اول برای دموی محلی و فایل دوم برای محیط عملیاتی با تنظیمات پیش‌فرض است.</p>
+<pre>server/Api/App_Data/demo.sqlite
+server/Api/App_Data/madar.sqlite</pre>
+<p>برای پشتیبان‌گیری ابتدا سرویس را متوقف و پوشهٔ App_Data را در محلی امن کپی کنید. این پوشه وارد Git نمی‌شود. اطلاعات سفارش‌های آزمایشی به مرورگر وابسته است.</p></section>
+<section><h2><span>۰۲</span>آزمون پذیرش</h2><p>عکس را تغییر دهید. سرویس را ببندید و دوباره اجرا کنید. پس از ورود، عکس ذخیره‌شده را در وب، مدیریت کاربران و همراه بررسی کنید. بدون اجرای API، پروفایل در دسترس نیست.</p></section>
+<section><div class="row"><h2><span>۰۳</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div><blockquote>Railway با فضای ذخیره‌سازی دائمی نباشه
+محلی میخوام ذخیره بشه</blockquote></section></main></body></html>

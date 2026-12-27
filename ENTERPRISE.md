@@ -18,11 +18,11 @@ npm run preview:enterprise
 
 ## پروفایل و کاربران
 
-[استقرار Railway](docs/enterprise-railway.html) · [طراحی همراه](docs/enterprise-mobile.html) · [Axios](docs/enterprise-axios.html)
+[ذخیره‌سازی محلی](docs/enterprise-local.html) · [طراحی همراه](docs/enterprise-mobile.html) · [Axios](docs/enterprise-axios.html)
 
 با SDK دات‌نت ۱۰ در یک ترمینال `npm run api:enterprise` و در دیگری `npm run dev:enterprise` را اجرا کنید. در پورت 4310 مسیرهای /customer/profile/ و /pwa/profile/ حساب مشترک و /admin/users/ نشست مدیر دارد. ورود نمونه فقط برای توسعه محلی است. داده‌های نمونه در App_Data مستقل از داده‌های واقعی ذخیره می‌شوند.
 
-برای استقرار، API را با محیط Production و HTTPS در همان مبدأ زیر /api قرار دهید. برای حساب آغازین متغیرهای Bootstrap__0__Email، Bootstrap__0__Name، Bootstrap__0__Role (admin یا customer) و Bootstrap__0__Password (حداقل ۱۴ نویسه از مخزن اسرار) را تنظیم کنید. برای حساب بعدی شماره را افزایش دهید. برای SQLite فضای پایدار و پشتیبان‌گیری در نظر بگیرید. پروفایل به اتصال آنلاین نیاز دارد.
+برای استقرار، API را با محیط Production و HTTPS در همان مبدأ زیر /api قرار دهید. برای حساب آغازین متغیرهای Bootstrap__0__Email، Bootstrap__0__Name، Bootstrap__0__Role (admin یا customer) و Bootstrap__0__Password (حداقل ۱۴ نویسه از مخزن اسرار) را تنظیم کنید. برای حساب بعدی شماره را افزایش دهید. برای SQLite فضای پایدار و پشتیبان‌گیری در نظر بگیرید. برای مشاهده و تغییر پروفایل، API محلی باید در حال اجرا باشد. اینترنت لازم نیست. اطلاعات پروفایل و تصاویر در `server/Api/App_Data/demo.sqlite` ذخیره می‌شوند.
 
 [پروفایل](docs/enterprise-profile.html) · [برش و ارسال](docs/enterprise-image-upload.html) · [کاربران](docs/enterprise-directory.html) · [سرور](docs/enterprise-api.html)
 

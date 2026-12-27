@@ -8,8 +8,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
-if (int.TryParse(Environment.GetEnvironmentVariable("PORT"), out var port) && port is > 0 and <= 65535)
-    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 bool demo = builder.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("DemoAccounts");
 var directory = builder.Configuration["DataDirectory"] ?? Path.Combine(builder.Environment.ContentRootPath, "App_Data");
 Directory.CreateDirectory(directory);

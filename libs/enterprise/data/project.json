@@ -1,0 +1,5 @@
+{
+  "name": "commerce-data",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:data"]
+}

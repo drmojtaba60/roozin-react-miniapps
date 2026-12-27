@@ -1,0 +1,65 @@
+:root {
+  --ink: #1f2946;
+  --muted: #606d89;
+  --paper: #f3f5fb;
+  --rail: #141c35;
+  --railText: #dfe4ff;
+  --accent: #425ad3;
+  --selected: #4055cc;
+  --selectedText: white;
+  --brand: #91a2ff;
+  --soft: #eef0fc;
+  --radius: 10px;
+}
+.admin .menu {
+  background: linear-gradient(170deg, #202c52, #10172d 65%);
+}
+.kpi {
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 3px solid #6f80f2;
+}
+.kpi:nth-child(2) {
+  border-color: #f5b04a;
+}
+.kpi:last-child {
+  border-color: #14b8a6;
+}
+.kpi strong {
+  font-size: clamp(18px, 2vw, 26px);
+  color: var(--ink);
+}
+button.meter {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 110px 1fr 30px;
+  align-items: center;
+  text-align: right;
+  background: none;
+  font-size: 13px;
+  padding: 12px 0;
+}
+.meter:hover {
+  background: #f8f9ff;
+}
+.meter > span:nth-child(2),
+.meter span span {
+  display: block;
+  background: var(--paper);
+  height: 12px;
+  border-radius: 4px;
+}
+.admin .ticket {
+  border-inline-start: 4px solid #cad3fa;
+}
+@media (min-width: 1180px) {
+  .admin .ticket {
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+  }
+  .admin .ticket > div:last-child {
+    grid-column: 1/-1;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "pwa",
+  "projectType": "application",
+  "tags": ["scope:pwa", "type:app"],
+  "implicitDependencies": ["commerce-field"],
+  "targets": {
+    "build": {
+      "command": "vite build --config tools/enterprise/vite.config.mjs --mode pwa",
+      "outputs": ["{workspaceRoot}/dist/enterprise/pwa"],
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/tools/enterprise/**/*",
+        "{workspaceRoot}/libs/enterprise/**/*",
+        "{workspaceRoot}/package-lock.json"
+      ]
+    },
+    "serve": { "command": "npm run dev:enterprise -- --open /pwa/" }
+  }
+}

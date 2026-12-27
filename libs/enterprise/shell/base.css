@@ -1,0 +1,233 @@
+@import "tailwindcss" source(none);
+@source '../';
+@import "@fontsource-variable/vazirmatn";
+body {
+  font-family: "Vazirmatn Variable", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+button,
+a,
+summary {
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+button:hover,
+a:hover {
+  transform: translateY(-1px);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button,
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: var(--radius);
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 14px;
+}
+.primary {
+  background: var(--accent);
+  color: white;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+aside,
+.menu,
+dialog {
+  background: var(--rail);
+  color: var(--railText);
+}
+aside {
+  border-left: 1px solid #83849b22;
+}
+.menu {
+  padding: 28px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: auto;
+}
+.brand,
+.menu a,
+header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.brand {
+  font-size: 26px;
+  padding-inline: 8px;
+}
+.brand svg {
+  height: 34px;
+  width: 34px;
+  color: var(--brand);
+}
+.brand small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.menu a {
+  padding: 13px 15px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+.menu a:hover {
+  background: #82829922;
+}
+.menu a[aria-current] {
+  background: var(--selected);
+  color: var(--selectedText);
+  font-weight: 700;
+}
+.switch {
+  margin-top: auto;
+  font-size: 12px;
+}
+.switch a {
+  justify-content: space-between;
+}
+.switch small,
+.switch p {
+  opacity: 0.7;
+  padding: 8px;
+  font-size: 12px;
+}
+main {
+  width: min(100%, 1380px);
+  padding: 24px clamp(16px, 3vw, 54px);
+  margin-inline: auto;
+  min-width: 0;
+}
+header {
+  margin-bottom: 26px;
+  font-size: 14px;
+}
+header small {
+  margin-inline-start: auto;
+}
+header span,
+header small,
+.ticket p {
+  color: var(--muted);
+}
+.hamburger {
+  display: none;
+}
+dialog {
+  inset: 0 0 0 auto;
+  max-height: 100dvh;
+  width: min(86vw, 310px);
+}
+dialog > button {
+  position: absolute;
+  top: 12px;
+  left: 8px;
+  z-index: 2;
+  padding: 6px;
+}
+dialog::backdrop {
+  background: #1215287a;
+  backdrop-filter: blur(4px);
+}
+.card {
+  background: white;
+  border: 1px solid #8991a526;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 5px 16px #22265304;
+}
+.ticket {
+  display: grid;
+  gap: 13px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.ticket > div:last-child:empty {
+  display: none;
+}
+.badge {
+  background: #fff0d6;
+  color: #894908;
+  padding: 5px 10px;
+  border-radius: 22px;
+  font-size: 12px;
+}
+.s1,
+.s2 {
+  background: #e8ecff;
+  color: #364bbb;
+}
+.s3 {
+  background: #d6faec;
+  color: #106247;
+}
+.s4,
+[role="alert"] {
+  background: #ffe5ec;
+  color: #ad1844;
+}
+input,
+select {
+  padding: 11px 15px;
+  border-radius: var(--radius);
+  background: white;
+  border: 1px solid #8991a550;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 14px;
+}
+h1 {
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 850;
+}
+h2 {
+  font-weight: 750;
+  font-size: 19px;
+}
+@media (max-width: 850px) {
+  .shell {
+    display: block;
+  }
+  aside {
+    display: none;
+  }
+  .hamburger {
+    display: inline-flex;
+    padding: 8px;
+  }
+  header span {
+    display: none;
+  }
+  main {
+    padding-top: 16px;
+  }
+  header {
+    margin-bottom: 16px;
+  }
+  .card {
+    padding: 15px;
+  }
+}

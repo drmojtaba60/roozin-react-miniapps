@@ -1,0 +1,6 @@
+{
+  "name": "commerce-catalog",
+  "projectType": "library",
+  "tags": ["scope:customer", "type:feature"],
+  "implicitDependencies": ["commerce-data", "commerce-shell"]
+}

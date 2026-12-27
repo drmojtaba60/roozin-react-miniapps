@@ -1,0 +1,78 @@
+:root {
+  --ink: #271849;
+  --muted: #695d7c;
+  --paper: #f6f4fd;
+  --rail: #271849;
+  --railText: #fcf9ff;
+  --accent: #5736ac;
+  --selected: #adf76f;
+  --selectedText: #271849;
+  --brand: #adf76f;
+  --soft: #ede7ff;
+  --radius: 22px;
+}
+.pwa main {
+  max-width: 1080px;
+  padding-bottom: 110px;
+}
+.dispatch {
+  background: linear-gradient(120deg, #6840cb, #271849);
+  color: white;
+  position: relative;
+  padding: 28px;
+  border-radius: 32px;
+  overflow: hidden;
+}
+.dispatch h1 {
+  margin: 12px 0;
+}
+.dispatch strong {
+  font-size: 24px;
+  color: var(--brand);
+}
+.dispatch > svg {
+  position: absolute;
+  width: 37%;
+  height: 90%;
+  left: 0;
+  top: 6%;
+  color: var(--brand);
+  opacity: 0.28;
+  stroke-width: 1.3;
+}
+.pwa footer {
+  display: none;
+}
+.pwa .ticket {
+  border-radius: 26px;
+  padding: 22px;
+}
+.pwa .primary {
+  padding: 14px;
+  background: #adf76f;
+  color: #221344;
+}
+@media (max-width: 850px) {
+  .pwa footer {
+    display: flex;
+    position: fixed;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    inset-inline: 10px;
+    background: var(--rail);
+    padding: 8px;
+    border-radius: 28px;
+    box-shadow: 0 12px 26px #27184930;
+  }
+  .pwa footer button {
+    flex: 1;
+    background: none;
+    color: white;
+    flex-direction: column;
+    padding: 8px;
+    font-size: 12px;
+  }
+  .pwa footer button[aria-pressed="true"] {
+    color: var(--brand);
+    background: #ffffff19;
+  }
+}

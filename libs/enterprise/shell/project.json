@@ -1,0 +1,6 @@
+{
+  "name": "commerce-shell",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:ui"],
+  "implicitDependencies": ["commerce-data"]
+}

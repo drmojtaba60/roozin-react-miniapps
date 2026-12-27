@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev:enterprise": "vite --config tools/enterprise/vite.config.mjs --port 4310 --strictPort",
+    "build:enterprise": "tsc -p tools/enterprise/tsconfig.json && nx run-many -t build -p customer admin pwa",
+    "test:enterprise": "node --test tools/enterprise/*.test.mjs",
+    "preview:enterprise": "vite preview --config tools/enterprise/vite.config.mjs --port 4311 --strictPort",
     "test": "node --test \"libs/features/*/tests/*.test.mjs\" \"libs/shared/tests/*.test.mjs\"",
     "test:bundle": "node --test apps/planner/tests/bundle.test.mjs",
     "dev": "nx serve planner",

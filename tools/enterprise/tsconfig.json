@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": [
+    "../../apps/customer",
+    "../../apps/admin",
+    "../../apps/pwa",
+    "../../libs/enterprise"
+  ],
+  "compilerOptions": { "types": ["vite/client"] }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "commerce-operations",
+  "projectType": "library",
+  "tags": ["scope:admin", "type:feature"],
+  "implicitDependencies": ["commerce-data", "commerce-shell"]
+}

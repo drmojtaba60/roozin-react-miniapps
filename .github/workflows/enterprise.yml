@@ -1,0 +1,29 @@
+name: Enterprise panels
+on:
+  push:
+    branches: [enterprise/three-panels]
+  pull_request:
+    paths:
+      - "apps/customer/**"
+      - "apps/admin/**"
+      - "apps/pwa/**"
+      - "libs/enterprise/**"
+      - "tools/enterprise/**"
+      - "package*.json"
+      - ".github/workflows/enterprise.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:enterprise
+      - run: npm run test:enterprise

@@ -1,0 +1,127 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>مدار | معماری و مسیریابی</title
+  ><style>
+    body {
+      background: #f3f5fa;
+      color: #192239;
+      font:
+        15px/2 Tahoma,
+        sans-serif;
+      max-width: 980px;
+      margin: auto;
+      padding: 20px;
+    }
+    header {
+      background: linear-gradient(115deg, #175f64, #181d40);
+      border-radius: 24px;
+      padding: 32px;
+      color: white;
+    }
+    header small {
+      color: #acf3d8;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    a {
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: white;
+      text-decoration: none;
+      color: #354584;
+    }
+    a[aria-current] {
+      background: #414fb5;
+      color: white;
+    }
+    section {
+      border-radius: 18px;
+      padding: 20px 26px;
+      background: white;
+      margin: 14px 0;
+    }
+    h2 {
+      font-size: 18px;
+      color: #28576c;
+      margin: 0;
+    }
+    code {
+      display: block;
+      direction: ltr;
+      overflow-wrap: anywhere;
+      background: #18223c;
+      color: #b8f5de;
+      padding: 12px;
+      border-radius: 10px;
+    }
+    blockquote {
+      margin: 0;
+      border-right: 4px solid #6c64e4;
+      padding: 12px;
+      background: #f6f5ff;
+    }
+  </style>
+  <header>
+    <small>مدار · مستندات توسعه · مرحلهٔ 1 از ۶</small>
+    <h1>معماری و مسیریابی</h1>
+    تیم‌های فروش، عملیات و تحویل باید بتوانند پوسته و انتشار پنل خود را مستقل
+    تغییر دهند. نمونهٔ مدار یک مرورگر مشترک را برای نمایش چرخهٔ سفارش در نظر
+    می‌گیرد.
+  </header>
+  <nav>
+    <a aria-current="page" href="enterprise-architecture.html"
+      >معماری و مسیریابی</a
+    ><a href="enterprise-state.html">قرارداد سفارش و داده</a
+    ><a href="enterprise-customer.html">فروشگاه مشتری</a
+    ><a href="enterprise-admin.html">مرکز عملیات</a
+    ><a href="enterprise-pwa.html">همراه تحویل</a
+    ><a href="enterprise-quality.html">تضمین کیفیت و انتشار</a>
+  </nav>
+  <section>
+    <h2>قرارداد فنی</h2>
+    <p>
+      هر اپ در apps نقطهٔ ورود، پوستهٔ رنگ و هدف Nx دارد. هر فیچر فقط از shell و
+      data استفاده می‌کند. مسیریابی History API، پیوند مستقیم، عقب و جلو و صفحهٔ
+      مسیر ناشناخته را پوشش می‌دهد. در سرور مقصد هر مسیر تو در تو باید به
+      index.html همان پنل هدایت شود.
+    </p>
+    <code
+      >apps/{customer,admin,pwa} · libs/enterprise/shell ·
+      tools/enterprise/vite.config.mjs</code
+    >
+  </section>
+  <section>
+    <h2>پرامپت بازتولید مرحله</h2>
+    <blockquote>
+      روی شاخه‌ای مستقل در همین مخزن Nx سه اپ React 19.3.1، TypeScript، Tailwind
+      CSS و Zustand بساز. هر اپ قالب، سایدبار واکنش‌گرا و مسیرهای مستقل بدون هش
+      داشته باشد. منطق تجاری را از پوسته جدا کن.
+    </blockquote>
+  </section>
+  <section>
+    <h2>معیار پذیرش</h2>
+    مسیرهای /customer/cart/ و /admin/orders/ و /pwa/travel/ را مستقیم باز و
+    تازه‌سازی کنید. منوی موبایل را با Escape ببندید.
+  </section>
+  <section>
+    <h2>اجرا از ریشهٔ مخزن با Node.js 24</h2>
+    <code>npm ci<br />npm run dev:enterprise</code>
+    <p>برای بررسی خروجی نهایی و PWA از دستورات زیر استفاده کنید.</p>
+    <code
+      >npm run build:enterprise<br />npm run test:enterprise<br />npm run
+      preview:enterprise</code
+    >
+    <nav>
+      <a href="http://localhost:4311/customer/">مشتری</a
+      ><a href="http://localhost:4311/admin/">ادمین</a
+      ><a href="http://localhost:4311/pwa/">همراه</a>
+    </nav>
+  </section>
+</html>

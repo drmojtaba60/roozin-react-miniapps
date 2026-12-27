@@ -1,0 +1,20 @@
+{
+  "name": "customer",
+  "projectType": "application",
+  "tags": ["scope:customer", "type:app"],
+  "implicitDependencies": ["commerce-catalog"],
+  "targets": {
+    "build": {
+      "command": "vite build --config tools/enterprise/vite.config.mjs --mode customer",
+      "outputs": ["{workspaceRoot}/dist/enterprise/customer"],
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/tools/enterprise/**/*",
+        "{workspaceRoot}/libs/enterprise/**/*",
+        "{workspaceRoot}/package-lock.json"
+      ]
+    },
+    "serve": { "command": "npm run dev:enterprise -- --open /customer/" }
+  }
+}

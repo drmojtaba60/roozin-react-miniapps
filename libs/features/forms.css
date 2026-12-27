@@ -1,0 +1,293 @@
+.fb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  overflow-wrap: anywhere;
+  --fbt: color-mix(in srgb, var(--fb) 9%, var(--surface));
+}
+.fbTop,
+.fbTools,
+.fbActions,
+.fbField label,
+.fbSettings label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fbTop {
+  background:
+    radial-gradient(ellipse at 18% 150%, #ffffff38, transparent 58%),
+    linear-gradient(116deg, var(--fb), #191d42);
+  border-radius: 24px;
+  padding: 24px;
+  color: white;
+}
+.fbTop > div {
+  margin-inline-end: auto;
+}
+.fbTop h1 {
+  font-size: 23px;
+  margin-top: 8px;
+  color: white;
+}
+.fbTop small {
+  color: white;
+}
+.fbTop button {
+  background: #ffffff1a;
+  padding: 11px 15px;
+  color: white;
+}
+.fbTop button:last-child {
+  background: white;
+  color: var(--fb);
+}
+.fbTools,
+.fbPanel,
+.fbSheet {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  box-shadow: 0 6px 21px #1d234007;
+}
+.fbTools {
+  padding: 8px;
+  gap: 4px;
+}
+.fbTools button,
+.fbSettings,
+.fbField,
+.fbLibrary button {
+  font-size: 13px;
+}
+.fbTools small {
+  margin-inline-start: auto;
+  padding: 8px;
+}
+.fb small {
+  font-size: 12px;
+}
+.fb button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.fbLayout {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr) 248px;
+  align-items: start;
+  gap: 14px;
+  background: radial-gradient(var(--line) 1.4px, transparent 1.4px) 0 0/14px
+    14px;
+}
+.fbPanel {
+  padding: 17px;
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: 10px;
+  max-height: calc(100dvh - 25px);
+  overflow: auto;
+}
+.fbPanel strong {
+  font-size: 15px;
+}
+.fbLibrary > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.fbDrag {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.fbLibrary button {
+  flex-direction: column;
+  background: var(--soft);
+  border: 1px solid transparent;
+  padding: 12px 3px;
+  gap: 5px;
+  font-size: 12px;
+}
+.fbLibrary svg,
+.fbActions > svg {
+  color: var(--accent);
+}
+.fbLibrary button:hover,
+.fbItem:hover {
+  border-color: var(--accent);
+}
+.fbSheet {
+  border-top: 5px solid var(--fb);
+  padding: 20px;
+  align-self: start;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fbTitle {
+  font-size: 19px;
+  font-weight: 800;
+  text-align: right;
+  justify-content: start;
+  padding: 0;
+}
+.fbTitle svg {
+  width: 15px;
+  color: var(--muted);
+}
+.fbRows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  container-type: inline-size;
+}
+.fbFull {
+  grid-column: 1/-1;
+}
+.fbItem {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  position: relative;
+  padding: 10px 12px 15px;
+  min-width: 0;
+}
+.fbSelected {
+  background: var(--fbt);
+  border-color: var(--fb);
+}
+.fbActions {
+  gap: 1px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.fbActions button {
+  padding: 5px;
+}
+.fbActions svg {
+  width: 15px;
+  height: 15px;
+}
+.fbActions .fbDrag {
+  margin-inline-end: auto;
+}
+.fbActions .fbDrag svg {
+  width: 19px;
+  height: 19px;
+}
+.fbField,
+.fbSettings label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.fb [role="alert"] {
+  color: #db4166;
+}
+.fb :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  min-width: 0;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+}
+.fb input[type="checkbox"],
+.fb input[type="radio"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--fb);
+}
+.fb .fbMain {
+  justify-self: start;
+  background: var(--fb);
+  color: white;
+  padding: 11px 24px;
+}
+.fbBefore:before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--fb);
+}
+.fbDrop {
+  padding: 24px;
+  text-align: center;
+  border-radius: 12px;
+  border: 2px dashed var(--fb);
+  background: var(--fbt);
+}
+.fbGhost {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  transform: translate(-50%, -115%);
+  padding: 13px 22px;
+  max-width: 225px;
+  border-radius: 14px;
+  background: var(--fb);
+  color: white;
+  box-shadow: 0 8px 26px #201d5255;
+}
+.fbPreview {
+  width: min(720px, 100%);
+  margin: auto;
+  padding: 28px;
+  gap: 22px;
+}
+.fbPreview .fbRows {
+  gap: 22px;
+}
+.fbPreview .fbField {
+  font-size: 15px;
+}
+@container (max-width:440px) {
+  .fbRows > div {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 1120px) {
+  .fbLayout {
+    grid-template-columns: 175px minmax(0, 1fr) 210px;
+    gap: 9px;
+  }
+  .fbPanel,
+  .fbSheet {
+    padding: 12px;
+  }
+}
+@media (max-width: 920px) {
+  .fbLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fbPanel {
+    position: static;
+    max-height: none;
+  }
+  .fbLibrary > div {
+    grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  }
+  .fbSettings {
+    order: 1;
+  }
+  .fbTop {
+    padding: 16px;
+  }
+  .fbTop button {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .fbTop h1 {
+    font-size: 19px;
+  }
+  .fbTop > div {
+    width: 100%;
+  }
+}

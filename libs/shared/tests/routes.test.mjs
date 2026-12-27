@@ -8,6 +8,7 @@ test("پیوندهای مستقیم برای تمام صفحه‌ها", () => {
     "builder",
     "crm",
     "gantt",
+    "forms",
     "calendar",
     "tasks",
     "notes",

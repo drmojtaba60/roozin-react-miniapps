@@ -13,6 +13,9 @@ var directory = builder.Configuration["DataDirectory"] ?? Path.Combine(builder.E
 Directory.CreateDirectory(directory);
 var store = new SqliteMembers(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
 store.Initialize();
+var gallery = new SqliteGallery(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
+gallery.Initialize(demo ? Path.Combine(builder.Environment.ContentRootPath, "../../public/views") : null);
+builder.Services.AddSingleton<IGallery>(gallery);
 var hasher = new PasswordHasher<string>();
 if (demo)
 {
@@ -73,10 +76,10 @@ app.Use(async (ctx, next) =>
         ctx.Response.StatusCode = 403; return;
     }
     try { await next(); }
-    catch (Exception e) when (e is InvalidInput or StaleProfile or KeyNotFoundException or InvalidDataException or BadHttpRequestException)
+    catch (Exception e) when (e is InvalidInput or StaleProfile or GalleryConflict or KeyNotFoundException or InvalidDataException or BadHttpRequestException)
     {
-        var status = e switch { StaleProfile => 409, KeyNotFoundException => 404, BadHttpRequestException bad => bad.StatusCode, _ => 400 };
-        await Results.Problem(statusCode: status, detail: e is InvalidInput or StaleProfile ? e.Message : "درخواست معتبر نیست.").ExecuteAsync(ctx);
+        var status = e switch { StaleProfile or GalleryConflict => 409, KeyNotFoundException => 404, BadHttpRequestException bad => bad.StatusCode, _ => 400 };
+        await Results.Problem(statusCode: status, detail: e is InvalidInput or StaleProfile or GalleryConflict ? e.Message : "درخواست معتبر نیست.").ExecuteAsync(ctx);
     }
 });
 app.UseRateLimiter();
@@ -87,6 +90,25 @@ api.MapGet("/health", () => Results.Ok(new { status = "ok", demo }));
 foreach (var role in roles)
 {
     var group = api.MapGroup("/" + role);
+    var pictures = group.MapGroup("/gallery").RequireAuthorization(role);
+    pictures.MapGet("", ([AsParameters] GalleryQuery query, IGallery db) => db.Search(query));
+    pictures.MapGet("/{id:long}", (long id, bool? thumb, IGallery db) =>
+        db.File(id, thumb == true) is byte[] data ? Results.File(data, "image/webp") : Results.NotFound());
+    if (role == "admin")
+    {
+        pictures.MapPost("", async (HttpRequest request, IGallery db, CancellationToken ct) =>
+        {
+            if (!request.HasFormContentType) return Results.StatusCode(415);
+            var form = await request.ReadFormAsync(ct);
+            if (form.Files.Count != 1 || form.Files["image"] is not IFormFile image) return Results.BadRequest();
+            if (image.Length > Profiles.Limit) return Results.StatusCode(413);
+            using var stream = new MemoryStream();
+            await image.CopyToAsync(stream, ct);
+            return Results.Ok(db.Add(new Caption(form["name"].ToString(), form["category"].ToString(), form["description"].ToString()), stream.ToArray()));
+        });
+        pictures.MapPut("/{id:long}", (long id, int version, Caption input, IGallery db) => db.Edit(id, version, input));
+        pictures.MapDelete("/{id:long}", (long id, int version, IGallery db) => { db.Delete(id, version); return Results.NoContent(); });
+    }
     group.MapPost("/login", async (HttpContext ctx, Login request) =>
     {
         var local = demo && request.Demo && ctx.Connection.RemoteIpAddress is { } ip && System.Net.IPAddress.IsLoopback(ip);

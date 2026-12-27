@@ -8,9 +8,15 @@ import {
 import { Shell, Ticket, useRoute } from "../../shell";
 import { useShop } from "../../data/store";
 import { products, states, total, money } from "../../data/model";
-import { UserRound } from "lucide-react";
-const pages = ["overview", "orders", "reports", "users"] as const;
-export default function Operations({ account }: { account: React.ReactNode }) {
+import { UserRound, Images } from "lucide-react";
+const pages = ["overview", "orders", "reports", "users", "gallery"] as const;
+export default function Operations({
+  account,
+  gallery,
+}: {
+  account: React.ReactNode;
+  gallery: React.ReactNode;
+}) {
   const {
     data: { orders },
     run,
@@ -38,10 +44,13 @@ export default function Operations({ account }: { account: React.ReactNode }) {
         [pages[0], "نمای کلی", ChartColumn],
         ["orders", "مدیریت سفارش‌ها", ClipboardList],
         ["reports", "گزارش فروش", PackageCheck],
+        ["gallery", "گالری تصاویر", Images],
         ["users", "کاربران", UserRound],
       ]}
     >
-      {path === "users" ? (
+      {path === "gallery" ? (
+        gallery
+      ) : path === "users" ? (
         account
       ) : (
         <>

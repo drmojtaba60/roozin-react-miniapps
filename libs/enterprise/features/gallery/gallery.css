@@ -1,0 +1,279 @@
+.photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.photoBanner,
+.photoTools,
+.photoPages,
+.photoActions,
+.dateTools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.photoBanner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(18px, 3vw, 34px);
+  color: white;
+  background: linear-gradient(115deg, var(--accent), var(--rail));
+  border-radius: 24px;
+  gap: 16px;
+}
+.photoBanner:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 20%;
+  top: -90px;
+  width: 210px;
+  height: 210px;
+  border-radius: 52px;
+  transform: rotate(38deg);
+  box-shadow:
+    0 0 0 1px #fff3,
+    0 0 0 28px #ffffff0d,
+    0 0 0 58px #ffffff0d;
+}
+.photoBanner > svg {
+  width: 53px;
+  height: 53px;
+  padding: 13px;
+  border-radius: 18px;
+  background: #ffffff25;
+}
+.photoBanner button {
+  margin-inline-start: auto;
+  background: white;
+  color: #243452;
+}
+.photoBanner p {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-top: 6px;
+}
+.photoTools,
+.photoItems article {
+  background: white;
+  border: 1px solid #8794b029;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px #17225407;
+}
+.photoTools {
+  padding: 12px;
+  gap: 8px;
+}
+.photoTools input[type="search"] {
+  flex: 1 1 152px;
+}
+.photoTools select,
+.photoTools input {
+  font-size: 14px;
+  padding: 10px;
+}
+.photoTools button,
+.photoActions button,
+.photoPages button {
+  padding: 10px;
+  border-radius: 13px;
+}
+.photoTools [aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+.dateTools {
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+.photoItems {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+}
+.photoItems.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 10px;
+}
+.photoItems article {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 9px;
+  gap: 12px;
+}
+.photos .photoShot {
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.photoShot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+.photoShot:hover img {
+  transform: scale(1.05);
+}
+.photoTitle {
+  padding: 0 6px 6px;
+  min-width: 0;
+}
+.photoTitle small,
+.photoDialog small {
+  display: inline-block;
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.photoTitle h2,
+.photoTitle p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  margin-top: 6px;
+  font-size: 16px;
+}
+.photoTitle p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.photoDates {
+  font-size: 12px;
+  line-height: 2;
+  color: var(--muted);
+  padding: 0 6px;
+  margin-top: auto;
+}
+.photoActions {
+  gap: 6px;
+}
+.photoActions button {
+  flex: 1;
+}
+.photoActions button:last-child {
+  background: #fff0f2;
+  color: #b72144;
+}
+.photoItems.rows {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.rows article {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto auto;
+  align-items: center;
+  padding: 12px;
+}
+.rows .photoDates {
+  margin: auto;
+}
+.photoPages {
+  justify-content: center;
+}
+.photos dialog.photoDialog {
+  inset: 0;
+  margin: auto;
+  background: white;
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 22px;
+  width: min(92vw, 510px);
+  max-height: 88dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.photos .photoDialog:has(.full) {
+  width: min(94vw, 850px);
+}
+.photoDialog img {
+  width: 100%;
+  object-fit: contain;
+  max-height: 155px;
+  border-radius: 15px;
+  background: #f5f6fa;
+}
+.photoDialog img.full {
+  max-height: 60dvh;
+}
+.photos .photoDialog label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.photoDialog textarea {
+  border: 1px solid #abb5c7;
+  border-radius: 12px;
+  padding: 10px;
+}
+.photoDialog .danger {
+  background: #ba2244;
+  color: white;
+}
+.photoDialog input::file-selector-button {
+  background: var(--soft);
+  padding: 5px 12px;
+  border-radius: 10px;
+  margin-left: 12px;
+  cursor: pointer;
+}
+.photos [role="status"] {
+  color: var(--accent);
+}
+@media (max-width: 820px) {
+  .rows article {
+    grid-template-columns: 82px minmax(0, 1fr);
+  }
+  .rows .photoActions {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .rows .photoDates {
+    margin: 0;
+  }
+  .photoItems:not(.rows) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .photoItems:not(.rows) article {
+    padding: 6px;
+    gap: 7px;
+  }
+  .photoTitle h2 {
+    font-size: 14px;
+  }
+  .photoItems.grid .photoShot,
+  .pwa .photoShot {
+    aspect-ratio: 4/5;
+  }
+  .pwa .photoTools select {
+    flex: 1;
+  }
+  .pwa footer button {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .photoPages {
+    gap: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .pwa footer button {
+    font-size: 10px;
+  }
+  .photoTools select {
+    max-width: 100%;
+  }
+}

@@ -2,7 +2,7 @@
   "name": "admin",
   "projectType": "application",
   "tags": ["scope:admin", "type:app"],
-  "implicitDependencies": ["commerce-operations", "commerce-profile"],
+  "implicitDependencies": ["commerce-operations", "commerce-profile", "commerce-gallery"],
   "targets": {
     "build": {
       "command": "vite build --config tools/enterprise/vite.config.mjs --mode admin",

@@ -18,6 +18,9 @@ npm run preview:enterprise
 
 ## پروفایل و کاربران
 
+[مدیریت گالری و نمایش تصاویر در PWA](docs/enterprise-gallery.html)
+
+
 [ذخیره‌سازی محلی](docs/enterprise-local.html) · [طراحی همراه](docs/enterprise-mobile.html) · [Axios](docs/enterprise-axios.html)
 
 با SDK دات‌نت ۱۰ در یک ترمینال `npm run api:enterprise` و در دیگری `npm run dev:enterprise` را اجرا کنید. در پورت 4310 مسیرهای /customer/profile/ و /pwa/profile/ حساب مشترک و /admin/users/ نشست مدیر دارد. ورود نمونه فقط برای توسعه محلی است. داده‌های نمونه در App_Data مستقل از داده‌های واقعی ذخیره می‌شوند.

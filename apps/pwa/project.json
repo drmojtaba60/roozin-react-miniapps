@@ -2,7 +2,7 @@
   "name": "pwa",
   "projectType": "application",
   "tags": ["scope:pwa", "type:app"],
-  "implicitDependencies": ["commerce-field", "commerce-profile"],
+  "implicitDependencies": ["commerce-field", "commerce-profile", "commerce-gallery"],
   "targets": {
     "build": {
       "command": "vite build --config tools/enterprise/vite.config.mjs --mode pwa",

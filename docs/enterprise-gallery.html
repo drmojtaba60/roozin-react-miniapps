@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>گالری تصاویر | راهنمای مدار</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+<style>main section:first-child{grid-row:span 3}main section:last-child{grid-column:1/-1;border-top:4px solid #6255cb}li{margin-block:8px}ol{padding-right:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<body>
+<nav><strong>◈ مدار / راهنمای گالری</strong>
+<a href="enterprise-local.html">ذخیره‌سازی محلی</a><a href="enterprise-axios.html">Axios</a>
+<a href="http://localhost:4311/admin/gallery/">دموی مدیریت</a><a href="http://localhost:4311/pwa/gallery/">دموی همراه</a></nav>
+<header><small dir="ltr">MADAR · IMAGE GALLERY</small><h1>از بارگذاری تا نمایش</h1>
+<p>مدیر تصویر و توضیح آن را یک‌بار ثبت می‌کند. کاربر در گالری همراه، تصاویر را بر اساس نام و دسته پیدا می‌کند و با لمس هر تصویر، نسخهٔ کامل را می‌بیند.</p></header>
+<main><section><h2><span>۰۱</span>قرارداد فنی</h2>
+<p>فیچر مشترک در libs/enterprise/features/gallery به‌صورت جداگانه هنگام ورود به مسیر بارگیری می‌شود. کلاینت تایپ‌شده در libs/enterprise/data/gallery.ts از Axios استفاده می‌کند. تغییر فیلتر، درخواست قبلی را لغو می‌کند و صفحه را به ابتدا برمی‌گرداند.</p>
+<pre>GET /api/v1/admin/gallery
+GET /api/v1/customer/gallery
+GET /api/v1/{role}/gallery/{id}?thumb=true</pre>
+<p>نقش را با admin یا customer جایگزین کنید. هر درخواست به نشست همان نقش نیاز دارد. پاسخ فهرست شامل items، total و categories است. دریافت تصویر بدون thumb نسخهٔ کامل را برمی‌گرداند.</p>
+<pre>const page = await galleryApi.list("admin", {
+  ...initial, category: "طبیعت",
+  sort: "updated", asc: false, size: 6
+}, controller.signal);</pre>
+<p>جست‌وجوی q روی نام انجام می‌شود. sort یکی از name، category، created و updated است. در API مقدار from شامل ابتدای بازه و until ابتدای روز پس از پایان بازه است. زمان‌ها برحسب میلی‌ثانیهٔ یونیکس‌اند. modified=true بازه را روی ویرایش اعمال می‌کند. اندازهٔ صفحه حداکثر ۴۸ است.</p>
+<pre>POST /api/v1/admin/gallery
+PUT /api/v1/admin/gallery/{id}?version=1
+DELETE /api/v1/admin/gallery/{id}?version=2</pre>
+<p>برای تغییرات هدر X-Madar با مقدار 1 لازم است. درخواست POST از نوع multipart با image، name، category و description است. PUT سه فیلد متنی را در JSON دریافت می‌کند. شمارهٔ نسخه را از آخرین پاسخ بخوانید. در خطای ۴۰۹ فهرست را دوباره بخوانید.</p>
+</section>
+<section><h2><span>۰۲</span>کار با پنل مدیر</h2><ol>
+<li>افزودن تصویر را بزنید و پیش‌نمایش را بررسی کنید.</li>
+<li>نام، دستهٔ جدید یا موجود و توضیح اختیاری را وارد کنید. با انتشار، تصویر برای همهٔ کاربران واردشده قابل مشاهده است.</li>
+<li>با نمای فهرست، کارت یا گرید کار کنید. دکمهٔ تاریخ بازهٔ ایجاد یا ویرایش را نشان می‌دهد.</li>
+<li>ویرایش فقط اطلاعات متنی را تغییر می‌دهد. حذف پس از تأیید، هر دو اندازه را پاک می‌کند.</li></ol></section>
+<section><h2><span>۰۳</span>ذخیره و پردازش</h2>
+<p>SQLite در جدول Gallery نسخهٔ WebP و تصویر بندانگشتی حداکثر ۴۸۰ پیکسلی را نگه می‌دارد. JPG، PNG یا WebP تا ۲ مگابایت، حداکثر ۱۲ مگاپیکسل و ضلع ۴۰۹۶ پذیرفته می‌شود. فایل اولیه جداگانه ذخیره نمی‌شود. گالری همراه به API محلی نیاز دارد.</p></section>
+<section><h2><span>۰۴</span>آزمون پذیرش</h2><p>تصویر آزمایشی را ثبت کنید. با حساب کاربر دسته را جست‌وجو کنید، نام را در مدیریت تغییر دهید و به همراه برگردید. پس از حذف، تصویر نباید در فهرست باقی بماند.</p>
+<pre>npm run test:enterprise
+dotnet test server/Madar.slnx</pre></section>
+<section><div class="row"><h2><span>۰۵</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div>
+<blockquote>تسک بعدی : توسعه فیچر مدیریت گالری تصاویر
+در پنل ادمین تصاویر مدیریت (آپلود ، حذف و ویرایش اطلاعات آن) تصاویر بصورت لیست صفحه بندی شده باشه با فیلتر و سورت ( نام ، دسته بندی ، تاریخ ایجاد،تاریخ ویرایش و ...) ، استفاده از نمای نمایشی ( کادری و گرید)
+در پنل کاربر pwa : نمایش بصورت لیستی از کارد های زیبا و قشنگ کنار هم
+
+برای هر توسعه : راهنما (مستندات فنی و ارائه پرامیت در آخر راهنما)</blockquote></section>
+</main></body></html>

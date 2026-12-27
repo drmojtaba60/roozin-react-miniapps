@@ -6,8 +6,14 @@ import { lazy, Suspense } from "react";
 const Account = lazy(
   () => import("../../libs/enterprise/features/profile/Profile"),
 );
+const Gallery = lazy(() => import("../../libs/enterprise/features/gallery"));
 createRoot(document.getElementById("root")!).render(
   <App
+    gallery={
+      <Suspense fallback={<p>در حال دریافت گالری…</p>}>
+        <Gallery scope="customer" />
+      </Suspense>
+    }
     account={
       <Suspense fallback={<p>در حال بارگذاری…</p>}>
         <Account />

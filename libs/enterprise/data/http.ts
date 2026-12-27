@@ -67,6 +67,7 @@ type RequestOptions<D> = {
   method?: "GET" | "PUT" | "POST" | "DELETE";
   params?: Record<string, string | number>;
   data?: D;
+  onUploadProgress?: import("axios").AxiosRequestConfig<D>["onUploadProgress"];
   signal?: AbortSignal;
 };
 export async function request<T, D = never>(

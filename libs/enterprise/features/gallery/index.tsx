@@ -13,6 +13,11 @@ import {
   SlidersHorizontal,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  FolderOpen,
+  CalendarDays,
+  ListFilter,
+  Layers,
 } from "lucide-react";
 import { Session } from "../../ui/Session";
 import { useRefresh, signalChange, type Scope } from "../../data/profiles";
@@ -24,6 +29,9 @@ import {
   type Picture,
 } from "../../data/gallery";
 import "./gallery.css";
+import { BatchUpload } from "./BatchUpload";
+import { Viewer } from "./Viewer";
+import "./media.css";
 const date = (n: number) =>
   new Date(n).toLocaleString("fa-IR", {
     dateStyle: "short",
@@ -41,6 +49,12 @@ export default function Gallery({ scope }: { scope: Scope }) {
 }
 function Collection({ scope, refresh }: { scope: Scope; refresh: () => void }) {
   const admin = scope === "admin";
+  const [batch, setBatch] = useState(false);
+  const [viewer, setViewer] = useState<{
+    items: Picture[];
+    index: number;
+    total: number;
+  }>();
   const [mode, open] = useState<Mode>(),
     [view, switchView] = useState(admin ? "rows" : "cards"),
     [filters, setFilters] = useState(initial),
@@ -105,10 +119,16 @@ function Collection({ scope, refresh }: { scope: Scope; refresh: () => void }) {
           </p>
         </div>
         {admin && (
-          <button onClick={() => open({ kind: "add" })}>
-            <ImagePlus />
-            افزودن تصویر
-          </button>
+          <div className="flex flex-wrap gap-2 ms-auto">
+            <button onClick={() => setBatch(true)}>
+              <Images />
+              آپلود گروهی
+            </button>
+            <button onClick={() => open({ kind: "add" })}>
+              <ImagePlus />
+              افزودن تصویر
+            </button>
+          </div>
         )}
       </div>
       <div className="photoTools">
@@ -120,30 +140,38 @@ function Collection({ scope, refresh }: { scope: Scope; refresh: () => void }) {
           value={filters.q}
           onChange={(e) => filter({ q: e.target.value })}
         />
-        <select
-          aria-label="دسته‌بندی"
-          value={filters.category}
-          onChange={(e) => filter({ category: e.target.value })}
-        >
-          <option value="">همهٔ دسته‌ها</option>
-          {[...new Set([...cats, filters.category])]
-            .filter(Boolean)
-            .map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-        </select>
+        <div className="gallerySelect">
+          <FolderOpen />
+          <select
+            aria-label="دسته‌بندی"
+            value={filters.category}
+            onChange={(e) => filter({ category: e.target.value })}
+          >
+            <option value="">همهٔ دسته‌ها</option>
+            {[...new Set([...cats, filters.category])]
+              .filter(Boolean)
+              .map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+          </select>
+          <ChevronDown />
+        </div>
         {admin && (
           <>
-            <select
-              aria-label="مرتب‌سازی"
-              value={filters.sort}
-              onChange={(e) => filter({ sort: e.target.value })}
-            >
-              <option value="created">تاریخ ایجاد</option>
-              <option value="updated">تاریخ ویرایش</option>
-              <option value="name">نام تصویر</option>
-              <option value="category">دسته‌بندی</option>
-            </select>
+            <div className="gallerySelect">
+              <ListFilter />
+              <select
+                aria-label="مرتب‌سازی"
+                value={filters.sort}
+                onChange={(e) => filter({ sort: e.target.value })}
+              >
+                <option value="created">تاریخ ایجاد</option>
+                <option value="updated">تاریخ ویرایش</option>
+                <option value="name">نام تصویر</option>
+                <option value="category">دسته‌بندی</option>
+              </select>
+              <ChevronDown />
+            </div>
             <button
               aria-label={filters.asc ? "صعودی" : "نزولی"}
               onClick={() => filter({ asc: !filters.asc })}
@@ -177,14 +205,18 @@ function Collection({ scope, refresh }: { scope: Scope; refresh: () => void }) {
         )}
         {admin && expanded && (
           <div className="dateTools">
-            <select
-              aria-label="نوع تاریخ"
-              value={Number(filters.modified)}
-              onChange={(e) => filter({ modified: e.target.value === "1" })}
-            >
-              <option value="0">ایجاد</option>
-              <option value="1">ویرایش</option>
-            </select>
+            <div className="gallerySelect">
+              <CalendarDays />
+              <select
+                aria-label="نوع تاریخ"
+                value={Number(filters.modified)}
+                onChange={(e) => filter({ modified: e.target.value === "1" })}
+              >
+                <option value="0">ایجاد</option>
+                <option value="1">ویرایش</option>
+              </select>
+              <ChevronDown />
+            </div>
             <label>
               از{" "}
               <input
@@ -219,11 +251,19 @@ function Collection({ scope, refresh }: { scope: Scope; refresh: () => void }) {
       ) : (
         <>
           <div className={"photoItems " + view}>
-            {data.items.map((p) => (
+            {data.items.map((p, index) => (
               <article key={p.id}>
                 <button
                   className="photoShot"
-                  onClick={() => open({ kind: "view", picture: p })}
+                  onClick={() =>
+                    admin
+                      ? open({ kind: "view", picture: p })
+                      : setViewer({
+                          items: data.items,
+                          index,
+                          total: data.total,
+                        })
+                  }
                 >
                   <img
                     loading="lazy"
@@ -279,20 +319,42 @@ function Collection({ scope, refresh }: { scope: Scope; refresh: () => void }) {
               <ChevronLeft />
             </button>
             {admin && (
-              <select
-                aria-label="تعداد در صفحه"
-                value={filters.size}
-                onChange={(e) => filter({ size: Number(e.target.value) })}
-              >
-                {[6, 12, 24, 48].map((n) => (
-                  <option value={n} key={n}>
-                    {fa(n)} تصویر
-                  </option>
-                ))}
-              </select>
+              <div className="gallerySelect">
+                <Layers />
+                <select
+                  aria-label="تعداد در صفحه"
+                  value={filters.size}
+                  onChange={(e) => filter({ size: Number(e.target.value) })}
+                >
+                  {[6, 12, 24, 48].map((n) => (
+                    <option value={n} key={n}>
+                      {fa(n)} تصویر
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown />
+              </div>
             )}
           </div>
         </>
+      )}
+      {batch && (
+        <BatchUpload
+          categories={cats}
+          close={() => setBatch(false)}
+          saved={() => {
+            setFilters({ ...initial });
+            signalChange();
+            reload();
+          }}
+        />
+      )}
+      {viewer && (
+        <Viewer
+          {...viewer}
+          filters={filters}
+          close={() => setViewer(undefined)}
+        />
       )}
       {mode && (
         <Editor

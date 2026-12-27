@@ -75,11 +75,28 @@ export const galleryApi = {
       mapGallery,
     );
   },
-  async add(input: Caption, file: File) {
+  async add(
+    input: Caption,
+    file: File,
+    progress?: (percent: number) => void,
+    signal?: AbortSignal,
+  ) {
     const data = new FormData();
     for (const [key, value] of Object.entries(input)) data.append(key, value);
     data.append("image", file);
-    return await request({ url, method: "POST", data }, mapPicture);
+    return await request(
+      {
+        url,
+        method: "POST",
+        data,
+        signal,
+        onUploadProgress: ({ loaded, total }) => {
+          if (total)
+            progress?.(Math.min(99, Math.floor((100 * loaded) / total)));
+        },
+      },
+      mapPicture,
+    );
   },
   async edit(p: Picture, data: Caption) {
     return await request(

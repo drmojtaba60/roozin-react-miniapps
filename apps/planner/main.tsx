@@ -31,6 +31,11 @@ import {
   LayoutDashboard,
   Blocks,
   ShoppingBag,
+  Stethoscope,
+  Bot,
+  MessageCircleQuestion,
+  Workflow,
+  Coins,
   Timer,
   Dumbbell,
   Camera,
@@ -38,7 +43,6 @@ import {
   Columns3,
   Users,
 } from "lucide-react";
-import { Dashboard } from "../../libs/features/dashboard";
 import "./mini.css";
 import { ThemeSwitch } from "./ThemeSwitch";
 import "./theme.css";
@@ -51,6 +55,9 @@ import {
 } from "../../libs/shared/routes";
 
 // داشبورد برای نمایش آمار به مخزن‌ها نیاز دارد. نمای هر بخش فقط با باز شدن همان مسیر دریافت می‌شود.
+const Dashboard = lazy(() =>
+  import("../../libs/features/dashboard").then((m) => ({ default: m.Dashboard })),
+);
 const Calendar = lazy(() =>
   import("../../libs/features/calendar/ui/views/Calendar").then((m) => ({
     default: m.Calendar,
@@ -79,6 +86,11 @@ const Expenses = lazy(() =>
 const Karbon = lazy(() => import("../../libs/features/karbon"));
 const TeamPage = lazy(() => import("./TeamPage"));
 const Shop = lazy(() => import("../../libs/features/shop"));
+const Doctor = lazy(() => import("../../libs/features/doctor"));
+const Chat = lazy(() => import("../../libs/features/chat"));
+const Forum = lazy(() => import("../../libs/features/forum"));
+const Flows = lazy(() => import("../../libs/features/Flows"));
+const Market = lazy(() => import("../../libs/features/Market"));
 const Pomodoro = lazy(() => import("../../libs/features/pomodoro"));
 const Fitness = lazy(() => import("../../libs/features/fitness"));
 const Views = lazy(() => import("../../libs/features/views"));
@@ -94,6 +106,11 @@ const pages = {
   karbon: [Columns3, Karbon],
   team: [Users, TeamPage],
   shop: [ShoppingBag, Shop],
+  doctor: [Stethoscope, Doctor],
+  chat: [Bot, Chat],
+  forum: [MessageCircleQuestion, Forum],
+  flows: [Workflow, Flows],
+  market: [Coins, Market],
   pomodoro: [Timer, Pomodoro],
   fitness: [Dumbbell, Fitness],
   views: [Camera, Views],

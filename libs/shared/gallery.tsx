@@ -155,8 +155,13 @@ function GalleryContent() {
         <a className="text-(--accent)" href={hrefFor("comments")}>دموی نظرات چندسطحی ←</a>
         <a className="text-(--accent)" href={hrefFor("views")}>نماها · فید و استوری ←</a>
         <a className="text-(--accent)" href={hrefFor("shop")}>دموی فروشگاه آنلاین ←</a>
+        <a className="text-(--accent)" href={hrefFor("doctor")}>دموی وقت دکتر ←</a>
+        <a className="text-(--accent)" href={hrefFor("chat")}>دموی دستیار روزین ←</a>
+        <a className="text-(--accent)" href={hrefFor("forum")}>دموی انجمن برنامه‌نویسی ←</a>
         <a className="text-(--accent)" href={hrefFor("fitness")}>دموی مدیریت ورزش ←</a>
         <a className="text-(--accent)" href={hrefFor("pomodoro")}>دموی پومودورو ←</a>
+        <a className="text-(--accent)" href={hrefFor("flows")}>دموی مدیریت فرایندها ←</a>
+        <a className="text-(--accent)" href={hrefFor("market")}>دموی طلا و ارز ←</a>
         <MediaExample />
         <ChartExample />
         <NativeModalExample />

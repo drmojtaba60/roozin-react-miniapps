@@ -1,0 +1,208 @@
+.wf {
+  max-width: 1160px;
+  margin: auto;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.wf header,
+.wf h1,
+.wf button,
+.wfLine,
+.wfBar,
+.wfStats > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wf header,
+.wfBar,
+.wfLine {
+  flex-wrap: wrap;
+}
+.wf header {
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 25% 140%, #736cf3, transparent 44%),
+    linear-gradient(120deg, #313076, #181834);
+  color: white;
+  padding: 30px;
+  border-radius: 24px;
+}
+.wf h1 {
+  color: white;
+  font-size: 25px;
+  font-weight: 900;
+}
+.wf header p {
+  color: #d8ddff !important;
+  margin-top: 8px;
+}
+.wf button,
+.wf select,
+.wf input:not([type="checkbox"]),
+.wf textarea {
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  color: inherit;
+  max-width: 100%;
+}
+.wf button {
+  justify-content: center;
+  font-weight: 700;
+}
+.wf button svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.wf button:enabled:hover,
+.wf button[aria-pressed="true"] {
+  border-color: #8374fb;
+  box-shadow: 0 0 0 3px #8066fb19;
+}
+.wf button:disabled {
+  opacity: 0.42;
+}
+.wf header button {
+  background: #a6ffdf;
+  color: #123c43;
+  border: none;
+}
+.wf button.wfAction {
+  background: #5e49df;
+  color: white;
+  border: none;
+}
+.wf button.wfDanger {
+  color: #d3435f;
+}
+.wfBar span {
+  margin-inline-end: auto;
+}
+.wfStats,
+.wfLayout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.wfStats > div,
+.wf section,
+.wfMap {
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  padding: 20px;
+  background: var(--surface);
+}
+.wfStats svg {
+  color: #7957e3;
+}
+.wfStats > div:nth-child(2) svg {
+  color: #ee930b;
+}
+.wfStats > div:last-child svg {
+  color: #0baf89;
+}
+.wfStats b {
+  margin-inline-start: auto;
+  font-size: 23px;
+}
+.wfLayout {
+  grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
+  align-items: start;
+}
+.wfMap,
+.wfMap > div {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.wfMap {
+  background-image: radial-gradient(#8886ac40 1px, transparent 1px);
+  background-size: 16px 16px;
+  padding: 26px 10px;
+  max-height: 68vh;
+  overflow: auto;
+}
+.wfMap strong {
+  padding: 6px 22px;
+  color: #08705c;
+  background: #ccfaec;
+  border-radius: 40px;
+}
+.wfMap > div {
+  width: 100%;
+}
+.wfMap button {
+  width: min(100%, 320px);
+  justify-content: start;
+  text-align: start;
+  box-shadow: 0 4px 12px #18183f0a;
+}
+.wfMap button svg {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 10px;
+  color: #6653dc;
+  background: #8462ff19;
+}
+.wfMap button:has(.lucide-git-branch) svg {
+  color: #d2870b;
+  background: #ffb52120;
+}
+.wf small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.wf section,
+.wfEvent {
+  display: grid;
+  gap: 14px;
+}
+.wf label :is(input:not([type="checkbox"]), select),
+.wf progress {
+  width: 100%;
+  margin-top: 5px;
+  accent-color: #6b51e6;
+}
+.wf .wfRun {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.wfRun strong,
+.wfExecution b {
+  color: var(--accent);
+}
+.wfEvent {
+  border-inline-start: 3px solid #8767ed;
+  padding-inline-start: 14px;
+  gap: 5px;
+}
+@media (max-width: 730px) {
+  .wfLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wfStats {
+    gap: 6px;
+  }
+  .wfStats > div {
+    flex-direction: column;
+    padding: 10px 2px;
+    font-size: 12px;
+  }
+  .wfStats b {
+    margin: auto;
+  }
+  .wfMap {
+    max-height: 360px;
+  }
+  .wf header {
+    padding: 18px;
+  }
+}

@@ -12,6 +12,7 @@ import { threadRows, type CommentItem } from "./thread";
 import "./comments.css";
 export type { CommentItem };
 export type CommentThreadProps = {
+  question?: { accepted?: string; accept?: (id: string) => void };
   items: readonly CommentItem[];
   onPost: (body: string, parent: string | null) => void;
   onLike: (item: CommentItem) => void;
@@ -26,12 +27,14 @@ const date = new Intl.DateTimeFormat("fa-IR", {
   minute: "2-digit",
 });
 function Composer({
+  answer = false,
   label,
   initial = "",
   cancel,
   submit,
 }: {
   label: string;
+  answer?: boolean;
   initial?: string;
   cancel?: () => void;
   submit: (body: string) => void;
@@ -61,7 +64,9 @@ function Composer({
             if (e.key === "Enter" && (e.ctrlKey || e.metaKey))
               e.currentTarget.form?.requestSubmit();
           }}
-          placeholder="دیدگاهتان را بنویسید…"
+          placeholder={
+            answer ? "راه‌حل خود را توضیح دهید…" : "دیدگاهتان را بنویسید…"
+          }
         />
       </label>
       <div className="flex items-center gap-2 flex-wrap">
@@ -75,13 +80,18 @@ function Composer({
         )}
         <button className="postComment" disabled={!text.trim()}>
           <Send />
-          {initial ? "ذخیرهٔ تغییرات" : cancel ? "ارسال پاسخ" : "ارسال نظر"}
+          {initial
+            ? "ذخیرهٔ تغییرات"
+            : cancel || answer
+              ? "ارسال پاسخ"
+              : "ارسال نظر"}
         </button>
       </div>
     </form>
   );
 }
 export function CommentThread({
+  question,
   items,
   onPost,
   onLike,
@@ -101,10 +111,15 @@ export function CommentThread({
   }
   return (
     <div className="discussion" dir="rtl">
-      <Composer label="نظر شما" submit={(body) => onPost(body, null)} />
+      <Composer
+        answer={!!question}
+        label={question ? "پاسخ شما" : "نظر شما"}
+        submit={(body) => onPost(body, null)}
+      />
       <div className="flex items-center justify-between gap-2 flex-wrap my-5">
         <h2 aria-live="polite">
-          {num(items.filter((c) => !c.deleted).length)} دیدگاه
+          {num(items.filter((c) => !c.deleted).length)}{" "}
+          {question ? "پاسخ و گفتگو" : "دیدگاه"}
         </h2>
         <div className="discussionSort">
           {(["new", "old", "popular"] as const).map((k) => (
@@ -114,7 +129,13 @@ export function CommentThread({
           ))}
         </div>
       </div>
-      {!items.length && <p>اولین نفری باشید که نظر می‌دهد.</p>}
+      {!items.length && (
+        <p>
+          {question
+            ? "اولین پاسخ را شما بنویسید."
+            : "اولین نفری باشید که نظر می‌دهد."}
+        </p>
+      )}
       {rows.map(({ item: c, depth, children }) => {
         const parent = c.parent ? byId.get(c.parent) : null;
         const active = target?.id === c.id;
@@ -169,6 +190,9 @@ export function CommentThread({
               </div>
             )}
             {!c.deleted && <p dir="auto">{c.body}</p>}
+            {!c.deleted && question?.accepted === c.id && (
+              <strong className="text-emerald-600">✓ پاسخ پذیرفته‌شده</strong>
+            )}
             <div className="discussionActions">
               {!c.deleted && (
                 <>
@@ -184,6 +208,11 @@ export function CommentThread({
                     <Reply />
                     پاسخ
                   </button>
+                  {!depth && question?.accept && (
+                    <button onClick={() => question.accept?.(c.id)}>
+                      {question.accepted === c.id ? "لغو پذیرش" : "پذیرش پاسخ"}
+                    </button>
+                  )}
                   {c.mine && (
                     <>
                       <button onClick={() => focus({ id: c.id, edit: true })}>

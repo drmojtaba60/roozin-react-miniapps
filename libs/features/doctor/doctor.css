@@ -1,0 +1,274 @@
+.vd {
+  display: grid;
+  gap: 20px;
+  max-width: 1180px;
+  margin: auto;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 14px;
+}
+.vdHero {
+  padding: 24px clamp(18px, 4vw, 48px) 32px;
+  border-radius: 26px;
+  background:
+    radial-gradient(
+      circle at 16% 105%,
+      #ffffff18 0 16%,
+      transparent 16% 21%,
+      #ffffff12 21% 28%,
+      transparent 28%
+    ),
+    linear-gradient(115deg, #089d99, #075267 82%);
+  color: white;
+}
+.vdHero h1 {
+  font-size: clamp(23px, 3vw, 36px);
+  font-weight: 900;
+  color: white;
+  margin: 20px 0 6px;
+}
+.vdHero p {
+  color: #dcfffa !important;
+  font-size: 13px;
+}
+.vdFoot,
+.vdIdentity,
+.vdMeta,
+.vdMeta span,
+.vdIdentity b,
+.vdHero label,
+.vdNext,
+.vd button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vdFoot,
+.vdMeta {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.vd button {
+  justify-content: center;
+  font-weight: 650;
+  transition: background 0.2s;
+}
+.vdHero button:first-child {
+  font-size: 18px;
+}
+.vdHero button:last-child {
+  border: 1px solid #ffffff50;
+  background: #ffffff16;
+  padding: 10px 14px;
+  border-radius: 15px;
+}
+.vdHero label {
+  background: white;
+  color: #087c78;
+  max-width: 610px;
+  padding: 0 16px;
+  border-radius: 16px;
+  margin-top: 22px;
+  box-shadow: 0 8px 18px #00364629;
+}
+.vdHero label:focus-within {
+  outline: 3px solid #87ede3;
+}
+.vdHero input {
+  flex: 1;
+  min-width: 0;
+  background: white;
+  color: #18323a;
+  border: none;
+  outline: none;
+  padding: 15px 4px;
+}
+.vdFilters,
+.vdChoices,
+.vdDays,
+.vdTimes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.vdFilters button,
+.vdPicker button:not(.vdPrimary) {
+  flex: 1;
+  white-space: nowrap;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.vdFilters svg,
+.vdIdentity span,
+.vdMeta svg {
+  color: #099c97;
+}
+.vd button[aria-pressed="true"],
+.vd button.vdPrimary {
+  background: #087974;
+  color: white;
+  border-color: #087974;
+}
+.vd button[aria-pressed="true"] svg {
+  color: white;
+}
+.vd button.vdPrimary {
+  padding: 12px 16px;
+  border-radius: 14px;
+}
+.vd button.vdPrimary:hover {
+  background: #055856;
+}
+.vd button:disabled {
+  opacity: 0.45;
+}
+.vdGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 302px), 1fr));
+  gap: 16px;
+}
+.vdGrid article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 19px;
+  display: grid;
+  gap: 17px;
+  box-shadow: 0 6px 20px #103d4908;
+}
+.vdGrid article:hover {
+  border-color: #13b6aa;
+}
+.vdIdentity {
+  gap: 12px;
+}
+.vdIdentity img {
+  width: 62px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 22px;
+  outline: 3px solid #1bb7a523;
+}
+.vd h3 {
+  font-weight: 850;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.vdIdentity b {
+  margin-inline-start: auto;
+  background: #fff2ce;
+  color: #995000;
+  border-radius: 12px;
+  padding: 5px 8px;
+  gap: 4px;
+}
+.vdMeta,
+.vd small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.vdNext {
+  background: #16bdb214;
+  border-radius: 12px;
+  padding: 11px;
+  font-weight: 650;
+}
+.vdNext svg {
+  color: #099c97;
+}
+.vdFoot strong {
+  display: block;
+}
+.vd button.vdBook {
+  min-height: 44px;
+  padding: 8px 15px 8px 9px;
+  gap: 12px;
+  border: 1px solid #00686455;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #006561, #087e78);
+  color: white;
+  font-size: 14px;
+  font-weight: 720;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 #ffffff30, 0 3px 8px #00605c22;
+}
+.vdBook span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: #ffffff24;
+}
+.vdBook:focus-visible {
+  outline: 3px solid #12aaa2;
+  outline-offset: 3px;
+}
+.vd button.vdBook:disabled {
+  background: var(--line);
+  color: var(--muted);
+  opacity: 1;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .vdBook:enabled:hover {
+    box-shadow: inset 0 1px 0 #ffffff40, 0 5px 13px #00605c40;
+  }
+  .vdBook:enabled:hover span {
+    background: #ffffff38;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vd button.vdBook, .vdBook span {
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+  .vdBook:enabled:hover span {
+    transform: translateX(-2px);
+  }
+  .vdBook:enabled:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 340px) {
+  .vdBook {
+    width: 100%;
+  }
+}
+.vdDays button {
+  flex-direction: column;
+  font-size: 12px;
+}
+.vdTimes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.vdPicker {
+  gap: 14px;
+}
+@media (max-width: 620px) {
+  .vdFilters,
+  .vdDays {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .vdFilters button {
+    flex-direction: column;
+    font-size: 12px;
+    padding: 9px 3px;
+  }
+  .vdDays {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .vdPicker .vdDays button:not(.vdPrimary) {
+    padding: 8px 2px;
+  }
+  .vdHero button:last-child {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .vdGrid article {
+    padding: 14px;
+  }
+}

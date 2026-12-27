@@ -36,6 +36,11 @@
 30. [اسکلتون](30-skeleton.html)
 31. [گالری زوم‌دار](31-image-viewer.html)
 32. [ویترین و مقایسهٔ فروشگاه](32-shop-showroom.html)
+33. [وقت دکتر](33-doctor.html)
+34. [دستیار روزین](34-chat.html)
+35. [انجمن برنامه‌نویسی](35-forum.html)
+36. [مدیریت فرایندها](36-flows.html)
+37. [بازار طلا و ارز](37-market.html) · [دموی مستقل](37-market-demo.html)
 38. [مدیریت ورزش](38-fitness.html)
 39. [پومودورو](39-pomodoro.html)
 

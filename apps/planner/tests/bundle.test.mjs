@@ -12,10 +12,16 @@ const team = manifest[entry].dynamicImports.find(
 );
 assert.ok(team, "Missing dynamic TeamPage entry");
 const routes = [
+  "libs/features/dashboard/index.ts",
   ...["Calendar", "Tasks", "Notes", "Habits", "Expenses"].map(
     (name) => `libs/features/${name.toLowerCase()}/ui/views/${name}.tsx`,
   ),
   "libs/features/shop/index.tsx",
+  "libs/features/doctor/index.tsx",
+  "libs/features/chat/index.tsx",
+  "libs/features/forum/index.tsx",
+  "libs/features/Flows.tsx",
+  "libs/features/Market.tsx",
   "libs/features/pomodoro/index.tsx",
   "libs/features/fitness/index.tsx",
   "libs/features/views/index.tsx",

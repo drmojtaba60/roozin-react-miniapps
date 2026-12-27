@@ -60,7 +60,7 @@ test("panels do not import siblings or planner", () => {
     "apps/admin",
     "apps/customer",
     "apps/pwa",
-    ...["operations", "catalog", "field"].map(
+    ...["operations", "catalog", "field", "profile"].map(
       (f) => "libs/enterprise/features/" + f,
     ),
     "libs/enterprise/data",
@@ -79,7 +79,7 @@ test("panels do not import siblings or planner", () => {
               ],
           );
         else if (dir.includes("/features/"))
-          assert.match(path, /^\.\.\/\.\.\/(shell|data)(\/|$)/);
+          assert.match(path, /^\.\.\/\.\.\/(shell|data|ui)(\/|$)/);
         else if (dir.endsWith("/data")) assert.ok(path.startsWith("./"));
         else assert.ok(path.startsWith("../data/"));
       }

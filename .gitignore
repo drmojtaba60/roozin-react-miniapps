@@ -1,4 +1,8 @@
 node_modules
 dist
 .nx
+server/**/bin/
+server/**/obj/
+server/**/App_Data/
+server/**/TestResults/
 

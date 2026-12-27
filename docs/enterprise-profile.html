@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پروفایل کاربر | راهنمای مدار</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+</head>
+<body>
+<nav aria-label="راهنمای توسعه"><strong>◈ مدار ‌ / ‌ مستندات</strong>
+<a href="enterprise-profile.html" aria-current="page">پروفایل کاربر</a>
+<a href="enterprise-image-upload.html">ویرایش تصویر</a>
+<a href="enterprise-directory.html">مدیریت کاربران</a>
+<a href="enterprise-api.html">بک‌اند دات‌نت ۱۰</a>
+<a href="enterprise-axios.html">درخواست‌های Axios</a>
+</nav>
+<header><small dir="ltr">01 / 05 · PROFILE</small>
+<h1>پروفایل کاربر</h1><p>کاربر در وب و همراه می‌تواند نام، شهر و عکس خود را تغییر دهد. برای حذف عکس تأیید لازم است.</p></header>
+<main>
+<section><h2><span>۰۱</span>مستندات فنی</h2>
+<p>مسیرهای /customer/profile/ و /pwa/profile/ از یک فیچر React و نشست مشتری استفاده می‌کنند. GET و PUT روی /api/v1/customer/me انجام می‌شوند. نسخهٔ رکورد همراه تغییر ارسال می‌شود. دسترسی به اطلاعات حساب به اتصال سرور نیاز دارد.</p>
+<code>libs/enterprise/features/profile/Profile.tsx</code>
+<pre>const me = await memberApi.me("customer");
+const updated = await memberApi.save({
+  name: "سارا نوری", city: "تهران",
+  version: me.version
+});
+change(updated);</pre>
+<p>نام باید ۲ تا ۷۰ نویسه و شهر حداکثر ۶۰ نویسه باشد. پس از ذخیره، نسخهٔ تازه در Zustand قرار می‌گیرد. خطای ۴۰۹ یعنی تغییر هم‌زمان رخ داده و باید پروفایل دوباره خوانده شود.</p></section>
+<section><h2><span>۰۲</span>آزمون پذیرش</h2><p>نام را تغییر دهید و صفحه همراه را دوباره باز کنید. نام و تصویر باید مطابق دادهٔ سرور باشند.</p></section>
+<section><div class="row"><h2><span>۰۳</span>پرامپت توسعه</h2>
+<button aria-live="polite">کپی پرامپت</button></div>
+<blockquote dir="auto">یک پروفایل کاربر توسعه بده (فیچر ) بعد در داخل این فیچر بشه از کامپوننت شیر شده (آپلود فایل به همراه برش و تغییر سایز) استفاده بکن و بعد از دریافت سمت بک اند تصویر برش داده شده در پروفایل کاربر قرار بگیره در نسخه pwa هم که کاربر میبینه</blockquote></section>
+</main>
+<footer>مدار · راهنمای تیم توسعه<a href="enterprise-image-upload.html">ویرایش تصویر ←</a></footer>
+</body></html>

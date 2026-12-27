@@ -9,8 +9,9 @@ import {
 } from "lucide-react";
 import { useShop } from "../../data/store";
 import { Shell, Ticket, useRoute } from "../../shell";
-const pages = ["dispatch", "travel", "history"] as const;
-export default function Field() {
+import { UserRound } from "lucide-react";
+const pages = ["dispatch", "travel", "history", "profile"] as const;
+export default function Field({ account }: { account: React.ReactNode }) {
   const { path, go } = useRoute("pwa", pages);
   const {
     data: { orders },
@@ -36,56 +37,63 @@ export default function Field() {
     ["dispatch", "مأموریت‌ها", MapPin],
     ["travel", "در مسیر", Truck],
     ["history", "تاریخچه", History],
+    ["profile", "پروفایل من", UserRound],
   ] as const;
   return (
     <Shell panel="pwa" path={path} go={go} links={links}>
-      <div className="dispatch">
-        <small className="flex items-center gap-2">
-          {online ? <Wifi /> : <WifiOff />}
-          {online ? "آنلاین" : "آفلاین"} ·{" "}
-          {ready ? "نسخهٔ آفلاین آماده است" : "ذخیره روی دستگاه"}
-        </small>
-        <h1>{labels[stage - 1]}</h1>
-        <strong>{rows.length.toLocaleString("fa")} بسته</strong>
-        <Truck />
-      </div>
-      <div className="grid gap-4 md:grid-cols-2 my-5">
-        {rows.map((o) => (
-          <Ticket key={o.id} order={o}>
-            {stage < 3 ? (
-              <button
-                className="primary w-full"
-                onClick={async () => {
-                  if (
-                    await run({
-                      type: "transition",
-                      id: o.id,
-                      stage: stage + 1,
-                      panel: "pwa",
-                    })
-                  )
-                    go(stage === 1 ? "travel" : "history");
-                }}
-              >
-                {stage === 1 ? (
-                  <>
-                    <Truck />
-                    شروع مسیر
-                  </>
+      {path === "profile" ? (
+        account
+      ) : (
+        <>
+          <div className="dispatch">
+            <small className="flex items-center gap-2">
+              {online ? <Wifi /> : <WifiOff />}
+              {online ? "آنلاین" : "آفلاین"} ·{" "}
+              {ready ? "نسخهٔ آفلاین آماده است" : "ذخیره روی دستگاه"}
+            </small>
+            <h1>{labels[stage - 1]}</h1>
+            <strong>{rows.length.toLocaleString("fa")} بسته</strong>
+            <Truck />
+          </div>
+          <div className="grid gap-4 md:grid-cols-2 my-5">
+            {rows.map((o) => (
+              <Ticket key={o.id} order={o}>
+                {stage < 3 ? (
+                  <button
+                    className="primary w-full"
+                    onClick={async () => {
+                      if (
+                        await run({
+                          type: "transition",
+                          id: o.id,
+                          stage: stage + 1,
+                          panel: "pwa",
+                        })
+                      )
+                        go(stage === 1 ? "travel" : "history");
+                    }}
+                  >
+                    {stage === 1 ? (
+                      <>
+                        <Truck />
+                        شروع مسیر
+                      </>
+                    ) : (
+                      <>
+                        <CheckCircle2 />
+                        ثبت تحویل
+                      </>
+                    )}
+                  </button>
                 ) : (
-                  <>
-                    <CheckCircle2 />
-                    ثبت تحویل
-                  </>
+                  <span className="text-green-700">تحویل ثبت شد</span>
                 )}
-              </button>
-            ) : (
-              <span className="text-green-700">تحویل ثبت شد</span>
-            )}
-          </Ticket>
-        ))}
-        {!rows.length && <p>بسته‌ای در این بخش ندارید.</p>}
-      </div>
+              </Ticket>
+            ))}
+            {!rows.length && <p>بسته‌ای در این بخش ندارید.</p>}
+          </div>
+        </>
+      )}
       <footer>
         {links.map(([key, title, Icon]) => (
           <button key={key} aria-pressed={path === key} onClick={() => go(key)}>

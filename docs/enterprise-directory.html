@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدیریت کاربران | راهنمای مدار</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+</head>
+<body>
+<nav aria-label="راهنمای توسعه"><strong>◈ مدار ‌ / ‌ مستندات</strong>
+<a href="enterprise-profile.html">پروفایل کاربر</a>
+<a href="enterprise-image-upload.html">ویرایش تصویر</a>
+<a href="enterprise-directory.html" aria-current="page">مدیریت کاربران</a>
+<a href="enterprise-api.html">بک‌اند دات‌نت ۱۰</a>
+<a href="enterprise-axios.html">درخواست‌های Axios</a>
+</nav>
+<header><small dir="ltr">03 / 05 · DIRECTORY</small>
+<h1>مدیریت کاربران</h1><p>مدیر با جست‌وجو و جابه‌جایی میان کارت و فهرست، مشخصات و عکس کاربران را کنار هم بررسی می‌کند.</p></header>
+<main>
+<section><h2><span>۰۱</span>مستندات فنی</h2>
+<p>مسیر /admin/users/ داده‌ها را از GET /api/v1/admin/users?q=&amp;page=1&amp;size=9 می‌گیرد. تصویر از /api/v1/admin/avatars/{id} با نشست مدیر خوانده می‌شود. کاربران فاقد عکس با حروف نام نمایش داده می‌شوند.</p>
+<code>libs/enterprise/features/profile/Directory.tsx</code>
+<pre>const controller = new AbortController();
+const page = await memberApi.users(
+  { q: "سارا", page: 1, size: 9 },
+  controller.signal
+);</pre>
+<p>پس از ۲۲۰ میلی‌ثانیه توقف تایپ، جست‌وجو آغاز می‌شود. تابع پاک‌سازی useEffect درخواست قبلی را لغو می‌کند. پاسخ شامل items برای صفحهٔ جاری و total برای تعداد کل نتایج است.</p></section>
+<section><h2><span>۰۲</span>آزمون پذیرش</h2><p>با مدیر نمونه وارد شوید. جست‌وجو کنید و نمای فهرست را انتخاب کنید. نتیجه باید یکسان بماند. نشست مشتری به این فهرست دسترسی ندارد.</p></section>
+<section><div class="row"><h2><span>۰۳</span>پرامپت توسعه</h2>
+<button aria-live="polite">کپی پرامپت</button></div>
+<blockquote dir="auto">کاربر ادمین هم یک صفحه و روت داشته باشه که لیست کاربران موجود در سامانه رو ببینه و در یک گرید زیبا که قابلیت انتخاب نمای لیست و کارد لیست رو داره رو با مشخصات کاربران و تصاویر پروفایل رو مشاهده بکنه</blockquote></section>
+</main>
+<footer>مدار · راهنمای تیم توسعه<a href="enterprise-api.html">بک‌اند دات‌نت ۱۰ ←</a></footer>
+</body></html>

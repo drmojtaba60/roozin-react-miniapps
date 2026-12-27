@@ -35,6 +35,11 @@ export default defineConfig(({ command, mode }) => {
     base: build ? "/" + mode + "/" : "/",
     publicDir: build ? "public" : false,
     appType: "mpa",
+    server: {
+      fs: {deny:[".env",".env.*","*.{crt,pem}","**/.git/**","**/server/**","**/App_Data/**","**/*.sqlite*"]},
+      proxy: { "/api": "http://127.0.0.1:5184" }
+    },
+    preview: { proxy: { "/api": "http://127.0.0.1:5184" } },
     cacheDir: "node_modules/.vite/enterprise-" + mode,
     esbuild: { jsx: "automatic" },
     build: {

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ویرایش تصویر | راهنمای مدار</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+</head>
+<body>
+<nav aria-label="راهنمای توسعه"><strong>◈ مدار ‌ / ‌ مستندات</strong>
+<a href="enterprise-profile.html">پروفایل کاربر</a>
+<a href="enterprise-image-upload.html" aria-current="page">ویرایش تصویر</a>
+<a href="enterprise-directory.html">مدیریت کاربران</a>
+<a href="enterprise-api.html">بک‌اند دات‌نت ۱۰</a>
+<a href="enterprise-axios.html">درخواست‌های Axios</a>
+</nav>
+<header><small dir="ltr">02 / 05 · IMAGE UPLOAD</small>
+<h1>ویرایش تصویر</h1><p>کاربر کادر را جابه‌جا می‌کند، بزرگ‌نمایی و ابعاد را انتخاب می‌کند و پیش از ارسال نتیجه را می‌بیند. تصویر اصلی روی دستگاه می‌ماند.</p></header>
+<main>
+<section><h2><span>۰۱</span>مستندات فنی</h2>
+<p>ImageUploader در libs/enterprise/ui با Canvas خروجی JPEG مربعی می‌سازد. ورودی PNG، JPEG یا WebP تا ۱۰ مگابایت است. اندازه‌های ۲۵۶ تا ۱۰۲۴ پیکسل قابل انتخاب‌اند. هر فیچر با onUpload مقصد را تعیین می‌کند. پروفایل فایل avatar را با POST به /api/v1/customer/me/avatar?version=1 می‌فرستد. عدد نسخه را از حساب جاری بگیرید.</p>
+<code>libs/enterprise/ui/ImageUploader.tsx</code>
+<pre>&lt;ImageUploader
+  onUpload={async (blob) => {
+    const saved = await memberApi.upload(
+      user.version, blob
+    );
+    change(saved);
+  }}
+/></pre>
+<p>مرورگر با FormData مرز multipart را تعیین می‌کند. سرور فرمت نامعتبر را با ۴۱۵ و فایل بیش از حد مجاز را با ۴۱۳ رد می‌کند. برای حذف، متد remove را با نسخهٔ فعلی صدا بزنید.</p></section>
+<section><h2><span>۰۲</span>آزمون پذیرش</h2><p>یک عکس افقی انتخاب کنید. پس از برش به پیش‌نمایش بروید و لغو کنید. عکس قبلی باید باقی بماند. بار دوم ارسال را تأیید کنید و صفحه را تازه کنید.</p></section>
+<section><div class="row"><h2><span>۰۳</span>پرامپت توسعه</h2>
+<button aria-live="polite">کپی پرامپت</button></div>
+<blockquote dir="auto">مدیریت آپلود تصویر +تغییر سایز + تائید و ارسال آن به سرور جهت بارگذاری در جاهای مختلف</blockquote></section>
+</main>
+<footer>مدار · راهنمای تیم توسعه<a href="enterprise-directory.html">مدیریت کاربران ←</a></footer>
+</body></html>

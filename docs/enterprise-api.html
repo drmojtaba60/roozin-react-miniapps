@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بک‌اند دات‌نت ۱۰ | راهنمای مدار</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+</head>
+<body>
+<nav aria-label="راهنمای توسعه"><strong>◈ مدار ‌ / ‌ مستندات</strong>
+<a href="enterprise-profile.html">پروفایل کاربر</a>
+<a href="enterprise-image-upload.html">ویرایش تصویر</a>
+<a href="enterprise-directory.html">مدیریت کاربران</a>
+<a href="enterprise-api.html" aria-current="page">بک‌اند دات‌نت ۱۰</a>
+<a href="enterprise-axios.html">درخواست‌های Axios</a>
+</nav>
+<header><small dir="ltr">04 / 05 · SERVER</small>
+<h1>بک‌اند دات‌نت ۱۰</h1><p>هر حساب فقط پروفایل خود را ویرایش می‌کند. مدیر به فهرست کاربران دسترسی خواندن دارد. تغییر هم‌زمان با خطای ۴۰۹ متوقف می‌شود.</p></header>
+<main>
+<section><h2><span>۰۱</span>مستندات فنی</h2>
+<p>در server/Madar.slnx منطق دامنه در Domain، عملیات در Application، ذخیره SQLite و پردازش SkiaSharp در Infrastructure و مسیرها در Api قرار دارند. فایل JPEG مربعی ۱۲۸ تا ۱۰۲۴ پیکسل و حداکثر ۲ مگابایت دوباره رمزگذاری می‌شود. درخواست‌های تغییر باید هدر X-Madar با مقدار 1 داشته باشند. ورود و خروج در /api/v1/{customer|admin}/login و logout انجام می‌شود.</p>
+<code>server/Madar.slnx</code>
+<pre>npm run api:enterprise
+dotnet test server/Madar.slnx
+
+GET    /api/v1/customer/me
+PUT    /api/v1/customer/me
+POST   /api/v1/customer/me/avatar?version=1
+DELETE /api/v1/customer/me/avatar?version=2
+GET    /api/v1/admin/users?page=1&amp;size=9</pre>
+<p>اعداد نسخه در نمونه فرضی‌اند. نشست‌های مدیر و مشتری مستقل هستند. حساب‌های نمونه فقط برای توسعهٔ محلی‌اند. در محیط عملیاتی HTTPS و تنظیمات Bootstrap را مطابق ENTERPRISE.md پیکربندی کنید.</p></section>
+<section><h2><span>۰۲</span>آزمون پذیرش</h2><p>با npm run api:enterprise سرور را راه بیندازید. GET /api/v1/health وضعیت را نشان می‌دهد. با dotnet test server/Madar.slnx آزمون‌ها را اجرا کنید.</p></section>
+<section><div class="row"><h2><span>۰۳</span>پرامپت توسعه</h2>
+<button aria-live="polite">کپی پرامپت</button></div>
+<blockquote dir="auto">جهت پوشش سمت سرور یک پروژه با معماری کلین دات نت 10 ایجاد بکن توی همین برنچ با اکشنهای مختلف جهت پوشش نیاز توسعه های فرانت اند بصورت حرفه ای و تجاری</blockquote></section>
+</main>
+<footer>مدار · راهنمای تیم توسعه<a href="enterprise-axios.html">درخواست‌های Axios ←</a></footer>
+</body></html>

@@ -9,6 +9,7 @@ on:
       - "apps/pwa/**"
       - "libs/enterprise/**"
       - "tools/enterprise/**"
+      - "server/**"
       - "package*.json"
       - ".github/workflows/enterprise.yml"
 permissions:
@@ -27,3 +28,8 @@ jobs:
       - run: npm ci
       - run: npm run build:enterprise
       - run: npm run test:enterprise
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet build server/Madar.slnx -c Release
+      - run: dotnet test server/Madar.slnx -c Release --no-build

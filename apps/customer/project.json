@@ -2,7 +2,7 @@
   "name": "customer",
   "projectType": "application",
   "tags": ["scope:customer", "type:app"],
-  "implicitDependencies": ["commerce-catalog"],
+  "implicitDependencies": ["commerce-catalog", "commerce-profile"],
   "targets": {
     "build": {
       "command": "vite build --config tools/enterprise/vite.config.mjs --mode customer",

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+<ItemGroup>
+<ProjectReference Include="../Application/Application.csproj" />
+<PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+<PackageReference Include="SkiaSharp" Version="3.119.2" />
+<PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.119.2" />
+</ItemGroup></Project>

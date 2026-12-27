@@ -1,0 +1,5 @@
+{
+  "name": "commerce-ui",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:ui"]
+}

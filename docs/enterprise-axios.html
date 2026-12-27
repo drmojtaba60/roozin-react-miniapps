@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درخواست‌های Axios | راهنمای مدار</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+</head>
+<body>
+<nav aria-label="راهنمای توسعه"><strong>◈ مدار ‌ / ‌ مستندات</strong>
+<a href="enterprise-profile.html">پروفایل کاربر</a>
+<a href="enterprise-image-upload.html">ویرایش تصویر</a>
+<a href="enterprise-directory.html">مدیریت کاربران</a>
+<a href="enterprise-api.html">بک‌اند دات‌نت ۱۰</a>
+<a href="enterprise-axios.html" aria-current="page">درخواست‌های Axios</a>
+</nav>
+<header><small dir="ltr">05 / 05 · API CLIENT</small>
+<h1>درخواست‌های Axios</h1><p>هنگام قطع ارتباط، کاربر در هر سه پنل پیام یکسان می‌بیند. پاسخ‌های ناقص پیش از نمایش رد می‌شوند و نتیجهٔ جست‌وجوی قبلی جای دادهٔ تازه را نمی‌گیرد.</p></header>
+<main>
+<section><h2><span>۰۱</span>مستندات فنی</h2>
+<p>در React 19.3، فراخوانی‌ها با async و await انجام می‌شوند. نمونهٔ مشترک Axios از مسیر پایهٔ /api/v1/، هدر X-Madar و مهلت ۲۵ ثانیه استفاده می‌کند. برای افزودن عملیات، ورودی تایپ‌شده و تابع نگاشت از unknown به مدل خروجی تعریف کنید.</p>
+<code>libs/enterprise/data/http.ts · libs/enterprise/data/memberApi.ts</code>
+<pre>try {
+  const page = await memberApi.users(
+    { q, page: 1, size: 9 }, signal
+  );
+  if (!signal.aborted) set(page);
+} catch (error) {
+  const failure = apiError(error);
+  if (failure.kind !== "cancelled")
+    warn(failure.message);
+}</pre>
+<p>تابع mapMember شناسه، نسخه، نقش و نوع فیلدها را بررسی و فقط داده‌های مجاز را برمی‌گرداند. mapPage هر عضو را جداگانه بررسی می‌کند. نوع خطا یکی از http، network، timeout، cancelled، invalid یا unexpected است. برای خطای HTTP از status استفاده کنید.</p></section>
+<section><h2><span>۰۲</span>آزمون پذیرش</h2><p>با npm run test:enterprise سناریوهای لغو، خطای شبکه و پاسخ ناقص را اجرا کنید. در صفحهٔ مدیریت، دو جست‌وجوی سریع انجام دهید و نتیجهٔ آخر را بررسی کنید.</p></section>
+<section><div class="row"><h2><span>۰۳</span>پرامپت توسعه</h2>
+<button aria-live="polite">کپی پرامپت</button></div>
+<blockquote dir="auto">Axios Api Request in React 19.3 With Type-Safe TypeScript with Management Error and Mapping Data
+using async + await in calling api axios</blockquote></section>
+</main>
+<footer>مدار · راهنمای تیم توسعه<a href="enterprise-profile.html">پروفایل کاربر ←</a></footer>
+</body></html>

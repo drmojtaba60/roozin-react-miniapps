@@ -155,6 +155,8 @@ function GalleryContent() {
         <a className="text-(--accent)" href={hrefFor("comments")}>دموی نظرات چندسطحی ←</a>
         <a className="text-(--accent)" href={hrefFor("views")}>نماها · فید و استوری ←</a>
         <a className="text-(--accent)" href={hrefFor("shop")}>دموی فروشگاه آنلاین ←</a>
+        <a className="text-(--accent)" href={hrefFor("fitness")}>دموی مدیریت ورزش ←</a>
+        <a className="text-(--accent)" href={hrefFor("pomodoro")}>دموی پومودورو ←</a>
         <MediaExample />
         <ChartExample />
         <NativeModalExample />

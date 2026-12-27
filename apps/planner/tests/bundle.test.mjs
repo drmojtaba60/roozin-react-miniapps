@@ -16,6 +16,8 @@ const routes = [
     (name) => `libs/features/${name.toLowerCase()}/ui/views/${name}.tsx`,
   ),
   "libs/features/shop/index.tsx",
+  "libs/features/pomodoro/index.tsx",
+  "libs/features/fitness/index.tsx",
   "libs/features/views/index.tsx",
   "libs/features/comments/index.tsx",
   "libs/features/karbon/index.tsx",

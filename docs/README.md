@@ -36,6 +36,8 @@
 30. [اسکلتون](30-skeleton.html)
 31. [گالری زوم‌دار](31-image-viewer.html)
 32. [ویترین و مقایسهٔ فروشگاه](32-shop-showroom.html)
+38. [مدیریت ورزش](38-fitness.html)
+39. [پومودورو](39-pomodoro.html)
 
 برای اجرای محلی با Node.js 24 در ریشهٔ پروژه، ابتدا `npm ci` و سپس `npm run dev` را اجرا کنید. آدرس را از خروجی Vite بخوانید. برای بررسی TypeScript و ساخت نسخهٔ تولیدی از `npm run build` استفاده کنید.
 

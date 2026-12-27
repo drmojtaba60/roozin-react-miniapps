@@ -1,0 +1,251 @@
+.ft {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  max-width: 1150px;
+  margin: auto;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.ft header,
+.ft header b,
+.ft .ftRow,
+.ft button,
+.ft article,
+.ft h2,
+.ft h3,
+.ftAlert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ft header,
+.ftRow,
+.ftTime,
+.ftAlert {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ft header {
+  padding: 30px 4%;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at left bottom, #21655a, transparent 65%),
+    repeating-linear-gradient(125deg, #ffffff04 0 2px, transparent 2px 24px),
+    #132336;
+  color: white;
+}
+.ft header b {
+  color: #b4ff75;
+}
+.ft header h1 {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 900;
+  color: white;
+  margin: 10px 0;
+}
+.ft header p {
+  color: #d6e6ee !important;
+}
+.ftRing,
+.ftRing strong {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.ftRing {
+  width: 104px;
+  height: 104px;
+}
+.ftRing strong {
+  width: 86%;
+  height: 86%;
+  background: #15333a;
+  font-size: 24px;
+}
+.ftDays,
+.ftLayout,
+.ftPair {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+.ft button,
+.ft input:not([type="checkbox"]),
+.ft select {
+  border: 1px solid var(--line);
+  padding: 10px;
+  border-radius: 13px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ft button {
+  justify-content: center;
+  font-weight: 650;
+}
+.ft button:hover:enabled {
+  border-color: #0b9981;
+}
+.ft button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ft button svg {
+  width: 17px;
+  height: 17px;
+}
+.ft .ftDays button {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+}
+.ft .ftDays span {
+  font-size: 12px;
+}
+.ft button[aria-pressed="true"],
+.ft button.ftMain {
+  background: #096d5b;
+  color: white;
+  border-color: #096d5b;
+}
+.ft .ftDays button[aria-pressed="true"] {
+  background: #183836;
+  color: #c0fa97;
+  box-shadow: 0 5px 16px #103e3924;
+}
+.ft button[aria-pressed="true"] small {
+  color: white;
+}
+.ftLayout {
+  grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.ft section,
+.ft aside,
+.ft form {
+  display: grid;
+  gap: 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+.ft h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+.ft h3 {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-weight: bold;
+}
+.ft article {
+  padding: 14px 10px;
+  background: #7194940e;
+  border-radius: 15px;
+  flex-wrap: wrap;
+}
+.ft article > div {
+  flex: 1;
+  min-width: 90px;
+}
+.ft article[data-done="true"] {
+  background: #0bc78814;
+}
+.ft small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+.ft .ftTime {
+  justify-content: space-between;
+}
+.ftAlert {
+  background: #caf9d6;
+  color: #143735;
+  padding: 14px;
+  border-radius: 16px;
+}
+.ftAlert button {
+  background: white;
+}
+.ftBar {
+  display: grid;
+  grid-template-columns: 72px 1fr 55px;
+  align-items: center;
+  gap: 10px;
+}
+.ft progress {
+  width: 100%;
+  height: 11px;
+  accent-color: #05947a;
+}
+.ft input:not([type="checkbox"]),
+.ft select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.ft input[type="checkbox"] {
+  accent-color: #098876;
+}
+.ft dialog {
+  margin: auto;
+  width: min(440px, 94%);
+  padding: 0;
+  border: none;
+  background: var(--surface);
+  color: inherit;
+  border-radius: 22px;
+}
+.ft dialog::backdrop {
+  background: #061a2b99;
+  backdrop-filter: blur(4px);
+}
+.ftPair {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 820px) {
+  .ftLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ftDays {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ftRing {
+    width: 70px;
+    height: 70px;
+  }
+  .ftRing strong {
+    font-size: 16px;
+  }
+  .ft header > div:first-child {
+    flex: 1;
+  }
+  .ft header {
+    padding: 18px;
+  }
+  .ftDays {
+    gap: 5px;
+  }
+  .ft .ftDays button {
+    padding: 8px 2px;
+    font-size: 12px;
+  }
+  .ft section,
+  .ft aside {
+    padding: 12px;
+  }
+  .ft article {
+    gap: 6px;
+  }
+  .ft article button {
+    padding: 8px;
+  }
+}

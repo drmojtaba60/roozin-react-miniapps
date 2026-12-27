@@ -13,6 +13,8 @@ test("پیوندهای مستقیم برای تمام صفحه‌ها", () => {
     "karbon",
     "team",
     "shop",
+    "pomodoro",
+    "fitness",
     "views",
     "comments",
     "ui",

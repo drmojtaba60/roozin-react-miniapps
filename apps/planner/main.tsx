@@ -31,6 +31,8 @@ import {
   LayoutDashboard,
   Blocks,
   ShoppingBag,
+  Timer,
+  Dumbbell,
   Camera,
   MessagesSquare,
   Columns3,
@@ -77,6 +79,8 @@ const Expenses = lazy(() =>
 const Karbon = lazy(() => import("../../libs/features/karbon"));
 const TeamPage = lazy(() => import("./TeamPage"));
 const Shop = lazy(() => import("../../libs/features/shop"));
+const Pomodoro = lazy(() => import("../../libs/features/pomodoro"));
+const Fitness = lazy(() => import("../../libs/features/fitness"));
 const Views = lazy(() => import("../../libs/features/views"));
 const Comments = lazy(() => import("../../libs/features/comments"));
 const Gallery = lazy(() => import("../../libs/shared/gallery"));
@@ -90,6 +94,8 @@ const pages = {
   karbon: [Columns3, Karbon],
   team: [Users, TeamPage],
   shop: [ShoppingBag, Shop],
+  pomodoro: [Timer, Pomodoro],
+  fitness: [Dumbbell, Fitness],
   views: [Camera, Views],
   comments: [MessagesSquare, Comments],
   ui: [Blocks, Gallery],

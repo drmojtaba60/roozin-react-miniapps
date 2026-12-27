@@ -9,6 +9,8 @@ export const routes = {
   karbon: "کاربن",
   team: "تیم و محصولات",
   shop: "فروشگاه",
+  pomodoro: "پومودورو",
+  fitness: "مدیریت ورزش",
   views: "نماها",
   comments: "نظرات",
   ui: "دموی کامپوننت‌ها",

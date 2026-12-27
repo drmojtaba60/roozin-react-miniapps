@@ -1,0 +1,216 @@
+.pm {
+  max-width: 1080px;
+  margin: auto;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pm header,
+.pm h1,
+.pm h2,
+.pm button,
+.pm aside p,
+.pmControls,
+.pmModes,
+.pmDots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pm header > div {
+  margin-inline-end: auto;
+}
+.pm h1 {
+  font-size: 25px;
+  font-weight: 900;
+}
+.pm header p,
+.pm small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.pm button,
+.pmSettings button {
+  padding: 12px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  font-weight: bold;
+}
+.pm button:hover {
+  border-color: #8973fa;
+}
+.pm button:disabled {
+  opacity: 0.45;
+}
+.pm header button[aria-pressed="true"] {
+  color: #7954e5;
+  background: #7752ed14;
+}
+.pmBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.pmDial {
+  --pm: #ffad87;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding: 30px 14px;
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 90% 0%, #713b59, transparent 55%),
+    linear-gradient(135deg, #252443, #17172f);
+  color: white;
+  text-align: center;
+}
+.pmDial:not([data-phase="focus"]) {
+  --pm: #7cf2d9;
+  background:
+    radial-gradient(ellipse at 90% 0%, #26586c, transparent 60%), #132f36;
+}
+.pmModes,
+.pmControls,
+.pmDots {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pmModes {
+  background: #100f244f;
+  border-radius: 18px;
+  gap: 3px;
+  padding: 5px;
+}
+.pmModes button {
+  font-size: 13px;
+  border: none;
+  padding: 10px;
+}
+.pmModes button[aria-pressed="true"] {
+  background: #ffffff28;
+}
+.pmDial input {
+  width: min(100%, 390px);
+  background: transparent;
+  text-align: center;
+  outline: none;
+  color: white;
+  border-bottom: 1px solid #ffffff30;
+  padding: 8px;
+}
+.pmDial input:focus {
+  border-color: var(--pm);
+}
+.pmDial input::placeholder,
+.pmDial small {
+  color: #e0deef;
+}
+.pmCircle {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: min(88%, 304px);
+  aspect-ratio: 1;
+  box-shadow:
+    0 0 0 12px #ffffff06,
+    0 0 0 24px #ffffff03;
+  margin: 10px auto;
+}
+.pmCircle > div {
+  width: 94%;
+  height: 94%;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: #201f36;
+}
+.pmCircle strong {
+  font: 700 clamp(43px, 7vw, 77px)/1.45 system-ui;
+  letter-spacing: -2px;
+  font-variant-numeric: tabular-nums;
+}
+.pmCircle span {
+  font-size: 14px;
+  color: var(--pm);
+}
+.pmDots i {
+  height: 8px;
+  width: 24px;
+  border-radius: 10px;
+  background: #ffffff26;
+}
+.pmDots i[data-filled="true"] {
+  background: var(--pm);
+}
+.pmControls button {
+  border-color: #ffffff35;
+}
+.pmControls .pmGo {
+  background: var(--pm);
+  color: #231e36;
+  justify-content: center;
+  min-width: 128px;
+  font-size: 18px;
+}
+.pm aside,
+.pm aside section,
+.pmSettings {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.pm aside section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+}
+.pm aside h2 svg,
+.pm h1 svg {
+  color: #8267ed;
+}
+.pm aside p {
+  font-size: 14px;
+}
+.pm aside article {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  overflow-wrap: anywhere;
+}
+.pm progress {
+  width: 100%;
+  accent-color: #7953ea;
+}
+.pmSettings input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: block;
+  padding: 10px;
+  border-radius: 12px;
+  width: 100%;
+}
+.pmSettings button {
+  background: #6544cd;
+  color: white;
+}
+@media (max-width: 750px) {
+  .pmBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pmModes button {
+    padding: 9px 6px;
+    font-size: 12px;
+  }
+  .pm header button {
+    padding: 8px;
+  }
+  .pmDial {
+    gap: 16px;
+  }
+  .pmCircle {
+    width: min(86%, 254px);
+  }
+}

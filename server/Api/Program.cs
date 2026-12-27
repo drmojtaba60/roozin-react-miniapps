@@ -8,6 +8,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
+if (int.TryParse(Environment.GetEnvironmentVariable("PORT"), out var port) && port is > 0 and <= 65535)
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 bool demo = builder.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("DemoAccounts");
 var directory = builder.Configuration["DataDirectory"] ?? Path.Combine(builder.Environment.ContentRootPath, "App_Data");
 Directory.CreateDirectory(directory);
@@ -120,6 +122,16 @@ me.MapPost("/avatar", async (int version, HttpRequest request, ClaimsPrincipal u
 var admin = api.MapGroup("/admin/users").RequireAuthorization("admin");
 admin.MapGet("", (string? q, int? page, int? size, Profiles service) => service.Search(q, page ?? 1, size ?? 12));
 admin.MapGet("/{id:long}", (long id, Profiles service) => service.Get(id));
+if (app.Environment.WebRootFileProvider.GetFileInfo("customer/index.html").Exists)
+{
+    app.UseStaticFiles();
+    app.MapGet("/", () => Results.Redirect("/customer/"));
+    foreach (var panel in new[] { "customer", "admin", "pwa" })
+    {
+        app.MapGet("/" + panel, () => Results.File(Path.Combine(app.Environment.WebRootPath, panel, "index.html"), "text/html"));
+        app.MapFallbackToFile("/" + panel + "/{*path:nonfile}", panel + "/index.html");
+    }
+}
 app.Run();
 static long Id(ClaimsPrincipal p) => long.Parse(p.FindFirstValue(ClaimTypes.NameIdentifier)!);
 record Login(string? Email, string? Password, bool Demo = false);

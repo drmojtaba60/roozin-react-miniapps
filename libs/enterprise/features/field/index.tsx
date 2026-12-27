@@ -33,6 +33,11 @@ export default function Field({ account }: { account: React.ReactNode }) {
   const stage = pages.indexOf(path as (typeof pages)[number]) + 1;
   const labels = ["آمادهٔ دریافت", "در مسیر تحویل", "تحویل‌های انجام‌شده"];
   const rows = orders.filter((o) => o.stage === stage);
+  const counts = [1, 2, 3].map(
+    (step) => orders.filter((o) => o.stage === step).length,
+  );
+  const total = counts.reduce((sum, n) => sum + n, 0);
+  const progress = total ? Math.round((100 * counts[2]) / total) : 0;
   const links = [
     ["dispatch", "مأموریت‌ها", MapPin],
     ["travel", "در مسیر", Truck],
@@ -48,13 +53,44 @@ export default function Field({ account }: { account: React.ReactNode }) {
           <div className="dispatch">
             <small className="flex items-center gap-2">
               {online ? <Wifi /> : <WifiOff />}
-              {online ? "آنلاین" : "آفلاین"} ·{" "}
-              {ready ? "نسخهٔ آفلاین آماده است" : "ذخیره روی دستگاه"}
+              {online ? "آنلاین" : "آفلاین"}
+              {ready && " · آمادهٔ کار آفلاین"}
             </small>
-            <h1>{labels[stage - 1]}</h1>
-            <strong>{rows.length.toLocaleString("fa")} بسته</strong>
-            <Truck />
+            <h1>گزارش تحویل</h1>
+            <strong>
+              {counts[2].toLocaleString("fa")} از {total.toLocaleString("fa")}{" "}
+              بسته
+            </strong>
+            <div
+              className="deliveryRing"
+              role="progressbar"
+              aria-label="درصد تحویل"
+              aria-valuenow={progress}
+              style={{
+                background: `conic-gradient(#adf76f ${progress}%, #ffffff26 0)`,
+              }}
+            >
+              <span>{progress.toLocaleString("fa")}٪</span>
+            </div>
           </div>
+          <div className="quickStages">
+            {links.slice(0, 3).map(([key, title, Icon], index) => (
+              <button
+                key={key}
+                aria-pressed={path === key}
+                onClick={() => go(key)}
+              >
+                <Icon />
+                <strong>{counts[index].toLocaleString("fa")}</strong>
+                <span>
+                  {index === 0 ? "آماده" : index === 2 ? "تحویل شده" : title}
+                </span>
+              </button>
+            ))}
+          </div>
+          <h2>
+            {labels[stage - 1]} · {rows.length.toLocaleString("fa")}
+          </h2>
           <div className="grid gap-4 md:grid-cols-2 my-5">
             {rows.map((o) => (
               <Ticket key={o.id} order={o}>
@@ -90,7 +126,12 @@ export default function Field({ account }: { account: React.ReactNode }) {
                 )}
               </Ticket>
             ))}
-            {!rows.length && <p>بسته‌ای در این بخش ندارید.</p>}
+            {!rows.length && (
+              <div className="card emptyStage">
+                <Truck />
+                بسته‌ای در این بخش ندارید.
+              </div>
+            )}
           </div>
         </>
       )}

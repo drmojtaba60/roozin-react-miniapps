@@ -26,6 +26,13 @@ export const routes = {
 } as const;
 export type Route = keyof typeof routes;
 export const routeNames = Object.keys(routes) as Route[];
+export const groups: Record<string, Route[]> = {
+  "فضای شخصی": ["dashboard","calendar","tasks","notes","habits","pomodoro","fitness"],
+  "پروژه و کسب‌وکار": ["karbon","gantt","crm","flows","team"],
+  "ابزارهای طراحی": ["forms","builder","ui"],
+  "پول و خدمات": ["expenses","market","shop","doctor"],
+  "ارتباطات": ["chat","forum","comments","views"],
+};
 
 
 const appBase = import.meta.env?.BASE_URL ?? "/";

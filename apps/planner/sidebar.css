@@ -1,0 +1,183 @@
+.rzSide,
+.rzMobile {
+  background: var(--surface);
+  color: var(--ink);
+  border-inline-end: 1px solid var(--line);
+  display: flex;
+}
+.rzSide {
+  position: fixed;
+  inset-block: 0;
+  right: 0;
+  width: 246px;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 12px 14px;
+  z-index: 25;
+  box-shadow: -5px 0 30px #12143605;
+}
+#root:has(> .rzSide) {
+  padding-right: 246px;
+}
+#root:has(> .rzSlim) {
+  padding-right: 76px;
+}
+#root > .rzSide + main {
+  width: 95%;
+  margin-block: 24px;
+}
+.rzBrand,
+.rzMobile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent);
+  padding-inline: 6px;
+}
+.rzBrand button,
+.rzMobile button {
+  font-size: 21px;
+  width: 34px;
+  height: 34px;
+  background: var(--soft);
+  color: var(--muted);
+}
+.rzSide input.rzSearch {
+  background: var(--soft);
+  border: 1px solid transparent;
+  padding: 10px 38px 10px 8px;
+  border-radius: 13px;
+  font-size: 13px;
+  background-image:
+    radial-gradient(
+      circle at calc(100% - 19px) 46%,
+      transparent 5px,
+      var(--muted) 5px 6px,
+      transparent 6.5px
+    ),
+    linear-gradient(
+      45deg,
+      transparent 40%,
+      var(--muted) 40% 58%,
+      transparent 58%
+    );
+  background-size:
+    100% 100%,
+    6px 6px;
+  background-position:
+    center,
+    right 10px top 64%;
+  background-repeat: no-repeat;
+}
+.rzLinks {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding-inline: 3px;
+}
+.rzLinks > div + div {
+  margin-top: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.rzLinks span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  margin: 4px 11px 8px;
+}
+.rzLinks a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin: 3px 0;
+  font-weight: 550;
+  font-size: 14px;
+  border-radius: 12px;
+}
+.rzLinks svg {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+.rzLinks a:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+.rzLinks a[aria-current] {
+  background: linear-gradient(115deg, #7856e8, #5634cc);
+  color: white;
+  box-shadow: 0 4px 10px #6441d62a;
+}
+.rzLinks a[aria-current] svg {
+  color: white;
+}
+.rzLinks a[aria-current]:after {
+  content: "";
+  margin-inline-start: auto;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+}
+.rzSide .theme-switch {
+  order: 0;
+  margin: 0;
+  width: 100%;
+  padding: 5px;
+}
+.rzSide .theme-switch button {
+  flex: 1;
+  font-size: 11px;
+  padding: 8px 3px;
+}
+.rzSide:not(.rzSlim) .theme-switch span {
+  display: inline;
+}
+.rzSlim {
+  width: 76px;
+  padding-inline: 9px;
+}
+.rzSlim .rzBrand,
+.rzSlim .theme-switch {
+  flex-direction: column;
+  gap: 7px;
+}
+.rzSlim .theme-switch span,
+.rzSlim .rzLinks a[aria-current]:after {
+  display: none;
+}
+.rzSlim .rzLinks a {
+  justify-content: center;
+  padding: 11px 0;
+}
+.rzSlim .theme-switch button {
+  width: 100%;
+}
+.rzMobile {
+  padding: 10px 4%;
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+}
+dialog.rzDrawer {
+  padding: 0;
+  margin: 0 0 0 auto;
+  width: min(86vw, 295px);
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 20px 0 0 20px;
+  border: 0;
+}
+.rzDrawer .rzSide {
+  position: static;
+  width: 100%;
+  height: 100%;
+}
+html:has(.rzDrawer[open]) {
+  overflow: hidden;
+}

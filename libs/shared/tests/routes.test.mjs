@@ -1,6 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hrefFor, resolveRoute, routeNames } from "../routes.ts";
+import { groups, hrefFor, resolveRoute, routeNames } from "../routes.ts";
+
+test("هر صفحه دقیقاً یک بار در سایدبار قرار دارد", () => {
+  assert.deepEqual(Object.values(groups).flat().sort(), [...routeNames].sort());
+});
 
 test("پیوندهای مستقیم برای تمام صفحه‌ها", () => {
   const expected = [

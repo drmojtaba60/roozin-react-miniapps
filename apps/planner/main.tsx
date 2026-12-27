@@ -12,7 +12,7 @@ import {
 } from "react";
 import { Spinner, Alert } from "../../libs/shared/ui/display";
 import { createRoot } from "react-dom/client";
-import { RoozinLogo } from "../../libs/shared/ui/brand";
+import { Sidebar } from "./Sidebar";
 import { canEdit, type StorageStatus } from "../../libs/shared/storage";
 import { useTasks } from "../../libs/features/tasks/stores";
 import { useMeetings } from "../../libs/features/calendar/stores";
@@ -24,7 +24,6 @@ import "./style.css";
 import {
   CalendarDays,
   ListChecks,
-  HardDrive,
   NotebookPen,
   Repeat2,
   Wallet,
@@ -45,7 +44,6 @@ import {
   Users,
 } from "lucide-react";
 import "./mini.css";
-import { ThemeSwitch } from "./ThemeSwitch";
 import "./theme.css";
 import {
   routes,
@@ -182,32 +180,7 @@ function App() {
   const blocked = own && !canEdit(own.phase);
   return (
     <>
-      <nav>
-        <strong>
-          <a href={hrefFor("dashboard")} aria-label="روزین، صفحهٔ اصلی">
-            <RoozinLogo />
-          </a>
-        </strong>
-        {routeNames.map((name) => {
-          const [Icon] = pages[name];
-          return (
-            <a
-              key={name}
-              href={hrefFor(name)}
-              aria-current={current === name ? "page" : undefined}
-              className={name === "ui" ? "demo-link" : "page-link"}
-            >
-              <Icon aria-hidden />
-              {routes[name]}
-            </a>
-          );
-        })}
-        <ThemeSwitch />
-        <small className="storage">
-          <HardDrive />
-          ذخیره روی دستگاه
-        </small>
-      </nav>
+      <Sidebar current={current} pages={pages} />
       <main>
         <ErrorBoundary key={current}>
           {stores.map(([path, label, { phase, retry }]) => {

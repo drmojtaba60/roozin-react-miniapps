@@ -18,6 +18,8 @@ npm run preview:enterprise
 
 ## تقویم شخصی
 
+[مدیریت محصولات و دسته‌بندی درختی](docs/enterprise-products.html) در مدیریت و همراه با مسیر `products/` و در ویترین کاربر
+
 [تماس با ما، سؤالات متداول و صندوق پشتیبانی](docs/enterprise-support.html) در مسیر `support/` هر سه پنل
 
 [مدیریت نظرات کاربران و دربارهٔ ما](docs/enterprise-community.html) در مسیر `/admin/community/`

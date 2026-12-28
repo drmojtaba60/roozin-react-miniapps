@@ -24,6 +24,7 @@ homeSlides.Initialize(demo);
 builder.Services.AddSingleton<IHomeSlides>(homeSlides);
 var community = new SqliteCommunity(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
 community.Initialize(demo);
+builder.Services.RegisterCatalog(directory, demo);
 builder.Services.RegisterSupport(directory, demo);
 builder.Services.AddSingleton<ICommunity>(community);
 var hasher = new PasswordHasher<string>();
@@ -175,6 +176,7 @@ me.MapPost("/avatar", async (int version, HttpRequest request, ClaimsPrincipal u
     await photo.CopyToAsync(stream, ct);
     return Results.Ok(service.SetPhoto(Id(user), version, stream.ToArray()));
 });
+api.MapCatalog();
 api.MapSupport();
 api.MapCommunity();
 var slidesAdmin = api.MapGroup("/admin/slides").RequireAuthorization("admin");

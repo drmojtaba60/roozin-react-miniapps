@@ -2,5 +2,5 @@
   "name": "commerce-field",
   "projectType": "library",
   "tags": ["scope:pwa", "type:feature"],
-  "implicitDependencies": ["commerce-data", "commerce-shell"]
+  "implicitDependencies": ["commerce-data", "commerce-shell", "commerce-ui"]
 }

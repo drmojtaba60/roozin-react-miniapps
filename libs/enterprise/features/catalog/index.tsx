@@ -1,23 +1,20 @@
 import { Community } from "../../ui/Community";
 import { HomeSlides } from "../../ui/HomeSlides";
+import { InventoryView, useInventory } from "../../ui/InventoryView";
+import { fetchCatalog } from "../../data/inventory";
+import { apiError } from "../../data/http";
 import { useState } from "react";
 import {
   Store,
   ShoppingBag,
   Package,
   Headphones,
-  Watch,
-  Keyboard,
-  Speaker,
-  LampDesk,
-  Camera,
   Plus,
   Minus,
 } from "lucide-react";
 import { Shell, Ticket, useRoute } from "../../shell";
 import { useShop } from "../../data/store";
-import { products, money, total } from "../../data/model";
-const art = [Headphones, Watch, Keyboard, Speaker, LampDesk, Camera];
+import { checkBasket, lineProduct, money, total } from "../../data/model";
 import {
   LifeBuoy,
   CloudUpload,
@@ -55,25 +52,21 @@ export default function Catalog({
     run,
   } = useShop();
   const { path, go } = useRoute("customer", pages);
-  const [q, query] = useState(""),
-    [category, filter] = useState("");
-  const rows = products
-    .map((p, i) => ({ ...p, i }))
-    .filter(
-      (p) =>
-        p.title.includes(q.trim()) && (!category || category === p.category),
-    );
+  const catalog = useInventory(false, path === "browse" || path === "cart");
+  const [warning, warn] = useState("");
   const count = basket.reduce((n, l) => n + l.qty, 0);
   function controls(i: number) {
+    const offer = catalog.data?.products.find((x) => x.id === i);
+    const title = offer?.title ?? "کالا";
     const qty = basket.find((l) => l.product === i)?.qty ?? 0;
     const step = (delta: number) =>
-      run({ type: "quantity", product: i, delta });
+      run({ type: "quantity", product: i, delta, offer });
     return (
       <div className="flex items-center gap-2">
         <button
           className="primary"
-          aria-label={"افزودن " + products[i].title}
-          disabled={qty === 99}
+          aria-label={"افزودن " + title}
+          disabled={!offer || qty >= Math.min(99, offer.stock)}
           onClick={() => step(1)}
         >
           <Plus />
@@ -81,10 +74,7 @@ export default function Catalog({
         {!!qty && (
           <>
             <span>{qty.toLocaleString("fa")}</span>
-            <button
-              aria-label={"کاهش " + products[i].title}
-              onClick={() => step(-1)}
-            >
+            <button aria-label={"کاهش " + title} onClick={() => step(-1)}>
               <Minus />
             </button>
           </>
@@ -144,44 +134,7 @@ export default function Catalog({
                   </button>
                 }
               />
-              <div className="flex flex-wrap gap-2 items-center my-6">
-                <input
-                  className="grow"
-                  type="search"
-                  aria-label="جست‌وجوی کالا"
-                  placeholder="جست‌وجوی کالا…"
-                  value={q}
-                  onChange={(e) => query(e.target.value)}
-                />
-                {["", ...new Set(products.map((p) => p.category))].map((c) => (
-                  <button
-                    key={c}
-                    aria-pressed={category === c}
-                    className={category === c ? "primary" : ""}
-                    onClick={() => filter(c)}
-                  >
-                    {c || "همه"}
-                  </button>
-                ))}
-              </div>
-              <div className="goods">
-                {rows.map((p) => {
-                  const Icon = art[p.i];
-                  return (
-                    <div key={p.i} className="card">
-                      <div className="poster" style={{ background: p.tint }}>
-                        <Icon />
-                      </div>
-                      <h2>{p.title}</h2>
-                      <div className="flex justify-between gap-2 flex-wrap items-center">
-                        <span>{money(p.price)}</span>
-                        {controls(p.i)}
-                      </div>
-                    </div>
-                  );
-                })}
-                {!rows.length && "کالایی پیدا نشد."}
-              </div>
+              <InventoryView catalog={catalog} controls={controls} />
               <Community />
               <button className="primary" onClick={() => go("support")}>
                 <LifeBuoy />
@@ -191,12 +144,21 @@ export default function Catalog({
           ) : path === "cart" ? (
             <div className="grid gap-4">
               <h1>سبد خرید</h1>
+              {(warning || catalog.error) && (
+                <p role="alert">{warning || catalog.error}</p>
+              )}
               {basket.map((l) => (
                 <div
                   key={l.product}
                   className="card flex flex-wrap items-center justify-between gap-3"
                 >
-                  <strong>{products[l.product].title}</strong>
+                  <strong>{lineProduct(l).title}</strong>
+                  {catalog.data && !checkBasket([l], catalog.data.products) && (
+                    <small role="alert">
+                      قیمت یا موجودی تغییر کرده است. تعداد را اصلاح یا کالا را
+                      حذف و دوباره اضافه کنید.
+                    </small>
+                  )}
                   {controls(l.product)}
                   {money(total([l]))}
                 </div>
@@ -209,7 +171,21 @@ export default function Catalog({
                     const zone = String(
                       new FormData(e.currentTarget).get("zone"),
                     );
-                    if (await run({ type: "checkout", zone })) go("orders");
+                    try {
+                      const fresh = await fetchCatalog();
+                      catalog.reload();
+                      warn("");
+                      if (
+                        await run({
+                          type: "checkout",
+                          zone,
+                          offers: fresh.products,
+                        })
+                      )
+                        go("orders");
+                    } catch (err) {
+                      warn(apiError(err).message);
+                    }
                   }}
                 >
                   <strong>مبلغ کل · {money(total(basket))}</strong>

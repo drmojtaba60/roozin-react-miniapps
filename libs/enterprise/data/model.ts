@@ -29,13 +29,15 @@ export const states = [
   "تحویل شده",
   "لغو شده",
 ];
-const line = z.object({
-  product: z
-    .int()
-    .min(0)
-    .max(products.length - 1),
-  qty: z.int().min(1).max(99),
-});
+const line = z
+  .object({
+    product: z.int().nonnegative(),
+    snapshot: z
+      .object({ title: z.string().min(1), price: z.int().positive() })
+      .optional(),
+    qty: z.int().min(1).max(99),
+  })
+  .refine((l) => !!l.snapshot || !!products[l.product]);
 export const schema = z.object({
   version: z.literal(1),
   basket: z.array(line),
@@ -52,8 +54,43 @@ export const schema = z.object({
 export type Data = z.infer<typeof schema>;
 export type Order = Data["orders"][number];
 export const money = (n: number) => n.toLocaleString("fa-IR") + " تومان";
+export type Offer = { id: number; title: string; price: number; stock: number };
+export function lineProduct(l: Data["basket"][number]) {
+  return l.snapshot ?? products[l.product];
+}
+export function checkBasket(lines: Data["basket"], offers: Offer[]) {
+  return lines.every((l) => {
+    const p = offers.find((p) => p.id === l.product);
+    return (
+      p &&
+      p.stock >= l.qty &&
+      p.price === lineProduct(l).price &&
+      p.title === lineProduct(l).title
+    );
+  });
+}
+export function salesByProduct(orders: Order[]) {
+  const sales = new Map<
+    number,
+    { title: string; qty: number; amount: number }
+  >();
+  for (const o of orders)
+    if (o.stage === 3)
+      for (const l of o.lines) {
+        const product = lineProduct(l),
+          row = sales.get(l.product) ?? {
+            title: product.title,
+            qty: 0,
+            amount: 0,
+          };
+        row.qty += l.qty;
+        row.amount += product.price * l.qty;
+        sales.set(l.product, row);
+      }
+  return [...sales];
+}
 export const total = (lines: Data["basket"]) =>
-  lines.reduce((sum, l) => sum + products[l.product].price * l.qty, 0);
+  lines.reduce((sum, l) => sum + lineProduct(l).price * l.qty, 0);
 export function seed(): Data {
   return {
     version: 1,
@@ -70,8 +107,8 @@ export function seed(): Data {
   };
 }
 export type Action =
-  | { type: "quantity"; product: number; delta: number }
-  | { type: "checkout"; zone: string }
+  | { type: "quantity"; product: number; delta: number; offer?: Offer }
+  | { type: "checkout"; zone: string; offers?: Offer[] }
   | {
       type: "transition";
       id: string;
@@ -83,13 +120,32 @@ export function reduce(data: Data, action: Action): Data {
     const { product, delta } = action;
     const qty =
       (data.basket.find((l) => l.product === product)?.qty ?? 0) + delta;
-    if (qty < 0 || qty > 99 || !products[product])
+    const previous = data.basket.find((l) => l.product === product);
+    const offer = action.offer;
+    if (offer && offer.id !== product) throw Error("شناسه محصول نادرست است.");
+    if (
+      qty < 0 ||
+      qty > 99 ||
+      (delta > 0 && offer && qty > offer.stock) ||
+      (!offer && !products[product] && !previous)
+    )
       throw Error("تعداد معتبر نیست.");
     const basket = data.basket.filter((l) => l.product !== product);
-    if (qty) basket.push({ product, qty });
+    if (qty)
+      basket.push({
+        product,
+        qty,
+        ...(offer
+          ? { snapshot: { title: offer.title, price: offer.price } }
+          : previous?.snapshot
+            ? { snapshot: previous.snapshot }
+            : {}),
+      });
     return { ...data, basket: basket.sort((a, b) => a.product - b.product) };
   }
   if (action.type === "checkout") {
+    if (action.offers && !checkBasket(data.basket, action.offers))
+      throw Error("قیمت یا موجودی تغییر کرده است. سبد را بررسی کنید.");
     const zone = action.zone.trim();
     if (!zone || zone.length > 70 || !data.basket.length)
       throw Error("سبد و منطقهٔ تحویل را بررسی کنید.");

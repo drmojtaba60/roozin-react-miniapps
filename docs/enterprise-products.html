@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدار | مدیریت محصولات و درخت دسته‌ها</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+<style>
+header{background:radial-gradient(ellipse at 18% 110%,#138776,transparent 58%),linear-gradient(120deg,#17596a,#15243c)}
+main section:last-child{grid-column:1/-1;border-top:4px solid #087968}
+li{margin-block:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere}ol{padding-right:20px}
+.branch{border-radius:16px;background:#e7f7f1;color:#0b6055;padding:16px;margin:12px auto}
+.branch div{margin-right:12px;padding:8px 15px 0 0;border-right:2px solid #a7dbce}
+</style>
+</head>
+<body>
+<nav><strong>◈ مدار / کاتالوگ</strong><a href="http://localhost:4311/admin/products/">مدیریت</a><a href="http://localhost:4311/customer/">ویترین</a><a href="http://localhost:4311/pwa/products/">همراه</a></nav>
+<header><small dir="ltr">MADAR · PRODUCT CATALOG</small><h1>محصولات و درخت دسته‌ها</h1><p>مدیر قیمت، تصویر و موجودی را یک‌بار ثبت می‌کند. وب و همراه همان کاتالوگ را با رعایت وضعیت انتشار هر شاخه نمایش می‌دهند.</p></header>
+<main><section><h2><span>۰۱</span>از ریشه تا محصول</h2>
+<ol><li>در بخش «محصولات و دسته‌ها» یک دسته بسازید. گزینهٔ «ریشهٔ درخت» برای بالاترین سطح است.</li><li>روی نام یک دسته بزنید و «افزودن زیردسته» را انتخاب کنید. از مداد کنار نام دسته برای تغییر نام، والد و وضعیت انتشار استفاده کنید.</li>
+<li>از «محصول جدید» عنوان، کد یکتا، قیمت به تومان، موجودی و توضیحات را ثبت کنید. اگر تصویر ندارید از پیوند آپلود وارد گالری شوید، سپس انتخابگر تصویر را دوباره باز کنید.</li>
+<li>محصول جدید ابتدا پنهان است. برای انتشار، «فعال در ویترین» را علامت بزنید و وضعیت شاخه‌های بالادست را بررسی کنید. تصویر منتشرشده عمومی است.</li></ol></section>
+<section><h2><span>۰۲</span>قواعد شاخه‌ها</h2>
+<div class="branch">کالای دیجیتال · ۴ محصول<div>صدا · ۲ محصول<div>هدفون</div><div>اسپیکر</div></div><div>پوشیدنی</div><div>تصویر</div></div>
+<p>انتخاب «صدا» هدفون و اسپیکر را هم نشان می‌دهد. غیرفعال‌کردن والد کل شاخه را بدون حذف اطلاعات پنهان می‌کند. برای حذف، ابتدا محصولات و فرزندان را منتقل کنید.</p>
+<p>حداکثر عمق هشت سطح است. نام تکراری میان فرزندان یک والد، کد تکراری کالا و انتقال دسته به زیرشاخهٔ خودش رد می‌شود.</p></section>
+<section><h2><span>۰۳</span>ویترین و سبد خرید</h2>
+<p>در وب و همراه نام، کد یا متن را جست‌وجو کنید. در موبایل، دکمهٔ «دسته‌ها» درخت کامل را باز می‌کند. ردیف شاخه‌ها و مسیر دسته با لمس و کشیدن ماوس قابل پیمایش‌اند.</p>
+<p>فیلترهای موجود و ناموجود در هر دو پنل فعال‌اند. موجودی یک تا پنج عدد در مدیریت «رو به اتمام» است. پنل همراه برای مرور و مشاهدهٔ جزئیات است.</p>
+<p>وب پیش از سفارش آزمایشی، قیمت و موجودی را با سرور بررسی می‌کند. نام و قیمت در سطر فاکتور نگهداری می‌شوند. سفارش‌ها همچنان محلی‌اند و ثبت آزمایشی موجودی فیزیکی را کسر یا رزرو نمی‌کند.</p></section>
+<section><h2><span>۰۴</span>قرارداد فنی</h2>
+<p>InventoryView در لایهٔ مشترک UI و ویرایشگر در features/products قرار دارد. داده با Axios و Zod پردازش می‌شود. در .NET 10، CatalogService تغییر را اعمال و Inventory درخت را اعتبارسنجی می‌کند.</p>
+<pre dir="ltr">GET /api/v1/catalog
+GET /api/v1/catalog/images/{id}
+GET | PUT /api/v1/admin/catalog
+X-Madar: 1
+
+{
+  "version": 1,
+  "action": "category",
+  "category": {
+    "id": -1, "name": "Books",
+    "parent": null, "active": true
+  }
+}</pre>
+<p>برای ایجاد، شناسهٔ سطح اول را حذف کنید. سرور شناسهٔ پایدار می‌سازد. برای ویرایش، شناسهٔ سطح اول را ارسال کنید. عملیات مجاز category، product، deleteCategory و deleteProduct هستند.</p>
+<p>جدول ProductCatalog در SQLite کل کاتالوگ را به‌صورت یک سند نسخه‌دار نگه می‌دارد. تعارض نسخه با ۴۰۹ برمی‌گردد. فرم را ببندید و پس از دریافت نسخهٔ تازه، دوباره ویرایش کنید. جست‌وجو و نمایش تدریجی در مرورگر انجام می‌شود.</p></section>
+<section><h2><span>۰۵</span>آزمون و اجرا</h2>
+<pre dir="ltr">npm run build:enterprise
+npm run test:enterprise
+dotnet test server/Madar.slnx</pre>
+<p>برای دمو، پس از ساخت، دو فرمان زیر را در ترمینال‌های جداگانه اجرا کنید.</p>
+<pre dir="ltr">npm run api:enterprise
+npm run preview:enterprise</pre>
+<p>با یک دستهٔ موقت، انتشار، پنهان‌کردن والد و تغییر جای شاخه را بررسی کنید. پس از افزودن محصول به سبد، قیمت را تغییر دهید و کنترل پیش از ثبت سفارش را امتحان کنید.</p></section>
+<section><div class="row"><h2><span>۰۶</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div>
+<blockquote>بریم سراغ گزینه ۱، مدیریت محصولات و دسته‌بندی درختی رو بصورت حرفه‌ای و جذاب و مدرن با مدیریت در پنل ادمین و نمایش در پنل کاربر و PWA طراحی و پیاده‌سازی کن</blockquote></section>
+</main></body></html>

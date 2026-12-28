@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+const Products = lazy(() => import("../../ui/InventoryView"));
 import {
+  ShoppingBag,
   MapPin,
   Truck,
   History,
@@ -22,6 +24,7 @@ import {
 } from "lucide-react";
 const pages = [
   "dispatch",
+  "products",
   "travel",
   "history",
   "gallery",
@@ -77,6 +80,7 @@ export default function Field({
     ["dispatch", "مأموریت‌ها", MapPin],
     ["travel", "در مسیر", Truck],
     ["history", "تاریخچه", History],
+    ["products", "محصولات", ShoppingBag],
     ["gallery", "گالری", Images],
     ["support", "پشتیبانی", LifeBuoy],
     ["files", "فایل‌ها", CloudUpload],
@@ -87,7 +91,11 @@ export default function Field({
   ] as const;
   return (
     <Shell panel="pwa" path={path} go={go} links={links}>
-      {path === "support" ? (
+      {path === "products" ? (
+        <Suspense fallback={<p>دریافت محصولات…</p>}>
+          <Products />
+        </Suspense>
+      ) : path === "support" ? (
         support
       ) : path === "files" ? (
         files
@@ -101,7 +109,14 @@ export default function Field({
         account
       ) : (
         <>
-          {path === "dispatch" && <HomeSlides panel="pwa" />}
+          {path === "dispatch" && (
+            <>
+              <HomeSlides panel="pwa" />
+              <button className="primary mb-4" onClick={() => go("products")}>
+                <ShoppingBag /> مرور محصولات
+              </button>
+            </>
+          )}
           <div className="dispatch">
             <small className="flex items-center gap-2">
               {online ? <Wifi /> : <WifiOff />}

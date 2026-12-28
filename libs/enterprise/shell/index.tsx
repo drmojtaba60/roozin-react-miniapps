@@ -7,7 +7,7 @@ import {
 } from "react";
 import { Menu, X, Orbit, ArrowUpLeft } from "lucide-react";
 import { useShop } from "../data/store";
-import { money, products, states, total, type Order } from "../data/model";
+import { money, lineProduct, states, total, type Order } from "../data/model";
 const panels = { customer: "فروشگاه", admin: "مدیریت", pwa: "همراه تحویل" };
 export type Panel = keyof typeof panels;
 export function useRoute<T extends string>(panel: Panel, keys: readonly T[]) {
@@ -148,10 +148,7 @@ export function Ticket({
       </div>
       <p>
         {o.lines
-          .map(
-            (l) =>
-              products[l.product].title + " × " + l.qty.toLocaleString("fa"),
-          )
+          .map((l) => lineProduct(l).title + " × " + l.qty.toLocaleString("fa"))
           .join("، ")}
       </p>
       <div className="flex flex-wrap justify-between gap-2">

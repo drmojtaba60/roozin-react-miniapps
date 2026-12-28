@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from "react";
+const ProductsAdmin = lazy(() => import("../products/Manager"));
 const CommunityManager = lazy(() => import("./CommunityManager"));
 const SlideManager = lazy(() => import("./SlideManager"));
 import {
@@ -9,7 +10,7 @@ import {
 } from "lucide-react";
 import { Shell, Ticket, useRoute } from "../../shell";
 import { useShop } from "../../data/store";
-import { products, states, total, money } from "../../data/model";
+import { salesByProduct, states, total, money } from "../../data/model";
 import {
   MessagesSquare,
   GalleryHorizontal,
@@ -29,6 +30,7 @@ const pages = [
   "gallery",
   "appointments",
   "events",
+  "products",
   "community",
   "slides",
   "support",
@@ -78,6 +80,7 @@ export default function Operations({
         ["orders", "مدیریت سفارش‌ها", ClipboardList],
         ["reports", "گزارش فروش", PackageCheck],
         ["gallery", "گالری تصاویر", Images],
+        ["products", "محصولات و دسته‌ها", PackageCheck],
         ["community", "نظرات و درباره ما", MessagesSquare],
         ["slides", "اسلایدشو", GalleryHorizontal],
         ["support", "تماس با ما و FAQ", LifeBuoy],
@@ -88,7 +91,11 @@ export default function Operations({
         ["users", "کاربران", UserRound],
       ]}
     >
-      {path === "community" ? (
+      {path === "products" ? (
+        <Suspense fallback={<p>دریافت محصولات…</p>}>
+          <ProductsAdmin />
+        </Suspense>
+      ) : path === "community" ? (
         <Suspense fallback={<p>دریافت نظرات…</p>}>
           <CommunityManager />
         </Suspense>
@@ -118,6 +125,9 @@ export default function Operations({
           )}
           <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
             <h1>مرکز عملیات</h1>
+            <button onClick={() => go("products")}>
+              <PackageCheck /> مدیریت محصولات
+            </button>
             <button
               className="primary"
               onClick={() => {
@@ -201,20 +211,17 @@ export default function Operations({
           {path === "reports" ? (
             <div className="card">
               <h2>فروش قطعی به تفکیک کالا</h2>
-              {products.map((p, i) => {
-                const qty = orders
-                  .filter((o) => o.stage === 3)
-                  .flatMap((o) => o.lines)
-                  .reduce((s, l) => s + (l.product === i ? l.qty : 0), 0);
+              {salesByProduct(orders).map(([id, p]) => {
+                const qty = p.qty;
                 return (
                   <div
                     className="flex flex-wrap justify-between py-4 border-b border-slate-100"
-                    key={p.title}
+                    key={id}
                   >
                     <strong>
                       {p.title} × {qty.toLocaleString("fa")}
                     </strong>
-                    {money(qty * p.price)}
+                    {money(p.amount)}
                   </div>
                 );
               })}

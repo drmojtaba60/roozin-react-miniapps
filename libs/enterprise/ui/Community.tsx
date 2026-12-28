@@ -26,9 +26,11 @@ import {
   type Review,
 } from "../data/community";
 import { Session } from "./Session";
+import { useGrabRail } from "./useGrabRail";
 import "./community.css";
 const fa = (n: number) => n.toLocaleString("fa", { maximumFractionDigits: 1 });
 function Swipe({ label, children }: { label: string; children: ReactNode[] }) {
+  const grab = useGrabRail();
   const rail = useRef<HTMLDivElement>(null),
     [index, set] = useState(0);
   const [edges, edge] = useState({ first: true, last: false });
@@ -65,6 +67,8 @@ function Swipe({ label, children }: { label: string; children: ReactNode[] }) {
     <div className="storySwipe">
       <div
         className="storyRail"
+        data-page-snap=""
+        {...grab}
         ref={rail}
         role="region"
         aria-label={label}

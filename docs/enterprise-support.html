@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدار | تماس با ما و سؤالات متداول</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+<style>header{background:radial-gradient(ellipse at 18% 110%,#129a88,transparent 58%),linear-gradient(115deg,#145d6d,#11263f)}main section:last-child{grid-column:1/-1;border-top:4px solid #087968}li{margin-block:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}ol{padding-right:20px}</style>
+</head>
+<body>
+<nav><strong>◈ مدار / پشتیبانی</strong><a href="http://localhost:4311/admin/support/">مدیریت</a><a href="http://localhost:4311/customer/support/">کاربر</a><a href="http://localhost:4311/pwa/support/">همراه</a></nav>
+<header><small dir="ltr">MADAR · SUPPORT</small><h1>تماس با ما و سؤالات متداول</h1><p>پاسخ‌های عمومی در دسترس همه‌اند. مکاتبات خصوصی را فقط صاحب حساب و مدیر سامانه می‌بینند.</p></header>
+<main><section><h2><span>۰۱</span>راهنمای کاربر</h2>
+<ol><li>در بخش پشتیبانی یک دسته انتخاب کنید یا در سؤال‌ها و پاسخ‌ها جست‌وجو کنید. برای خواندن پاسخ، عنوان را لمس کنید.</li>
+<li>از تلفن و ایمیل برای ارتباط مستقیم استفاده کنید. در دمو اطلاعات نمونه است.</li>
+<li>برای ارسال پیام خصوصی وارد حساب شوید. موضوع و متن را بنویسید و شمارهٔ پیگیری را نگه دارید. پیام حاوی رمز یا اطلاعات حساس نفرستید.</li>
+<li>پاسخ مدیر در «پیام‌های من» همان حساب روی وب و همراه نمایش داده می‌شود. برای دریافت آخرین پیام‌ها از دکمهٔ تازه‌سازی استفاده کنید. پیام فرم ایمیل نمی‌شود.</li></ol></section>
+<section><h2><span>۰۲</span>مدیریت محتوا و پیام‌ها</h2>
+<p>در پنل مدیریت، راه‌های ارتباطی و ساعت پاسخ‌گویی را ثبت کنید. برای حذف یک راه ارتباطی فیلد آن را خالی بگذارید. تا ۸۰ سؤال اضافه کنید، ترتیب را تغییر دهید و وضعیت نمایش را مشخص کنید. تغییرات با «ذخیره و انتشار» اعمال می‌شوند.</p>
+<p>در صندوق پیام‌ها موارد بی‌پاسخ را فیلتر کنید. پاسخ تا ۲۰۰۰ نویسه قابل ثبت و ویرایش است. حذف، پیام و پاسخ را از هر دو پنل پاک می‌کند.</p></section>
+<section><h2><span>۰۳</span>معماری و API</h2>
+<p>فیچر مشترک support با بارگذاری تنبل، React، TypeScript و Axios پیاده شده است. Zod دادهٔ دریافتی را بررسی می‌کند. API دات‌نت شناسهٔ مالک را از نشست می‌گیرد. اطلاعات در جدول‌های محلی SupportConfig و Inquiries در SQLite ذخیره می‌شوند.</p>
+<pre dir="ltr">GET /api/v1/support
+GET | PUT /api/v1/admin/support
+GET | POST /api/v1/customer/support/messages
+GET /api/v1/admin/support/messages
+PUT | DELETE /api/v1/admin/support/messages/{id}</pre>
+<p>درخواست تغییر به هدر X-Madar نیاز دارد. نسخهٔ قدیمی محتوا یا پاسخ با کد ۴۰۹ رد می‌شود. پیش از بازخوانی، متن ویرایش‌شده را نگه دارید.</p></section>
+<section><h2><span>۰۴</span>لمس و آزمون پذیرش</h2>
+<p>ردیف دسته‌ها در صورت کمبود عرض با لمس یا کشیدن ماوس پیمایش می‌شود. در خانه، نظرات و فصل‌های دربارهٔ ما از Pointer Events و CSS Scroll Snap استفاده می‌کنند. حرکت عمودی برای پیمایش صفحه آزاد است. درگ روی بدنهٔ اسلاید خانه هم تصویر را تغییر می‌دهد.</p>
+<p>در عرض ۳۹۰ پیکسل، لمس را از داخل متن شروع کنید. پس از رها کردن، کارت بعدی باید دیده شود. در دسکتاپ همین کار را با ماوس تکرار کنید. دسترسی به پیام‌های حساب دیگر و انتشار سؤال پنهان را هم بررسی کنید.</p>
+<pre dir="ltr">npm run build:enterprise
+npm run test:enterprise
+dotnet test server/Madar.slnx</pre></section>
+<section><div class="row"><h2><span>۰۵</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div>
+<blockquote>طراحی و پیاده سازی فیچر تماس با ما و مدیریت سوالات متداول FAQ با رابط کاربری زیبا و مدرن، مدیریت در پنل ادمین و نمایش در پنل کاربر و PWA
+قابلیت تاچینگ چرا نداره ؟ چرا با درگ و دروپ آیتم ها پیمایش نمیشه ؟</blockquote></section>
+</main></body></html>

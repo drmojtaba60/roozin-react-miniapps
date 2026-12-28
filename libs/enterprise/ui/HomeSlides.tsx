@@ -64,7 +64,7 @@ export function Carousel({
     ),
     [hover, hold] = useState(false),
     [failed, skip] = useState<number[]>([]);
-  const touch = useRef<{ x: number; y: number } | null>(null);
+  const touch = useRef<{ id: number; x: number; y: number } | null>(null);
   const slides = deck.slides.filter((s) => !failed.includes(s.imageId)),
     count = slides.length,
     current = index % count,
@@ -97,18 +97,27 @@ export function Carousel({
           step(e.key === "ArrowLeft" ? 1 : -1);
         }
       }}
-      onTouchStart={(e) => {
-        const p = e.touches[0];
-        touch.current =
-          e.touches.length === 1 ? { x: p.clientX, y: p.clientY } : null;
+      onPointerDown={(e) => {
+        if (!e.isPrimary) {
+          touch.current = null;
+          return;
+        }
+        if (e.button !== 0 || (e.target as Element).closest("button,a")) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
       }}
-      onTouchEnd={(e) => {
+      onLostPointerCapture={(e) => {
+        if (e.target === e.currentTarget) touch.current = null;
+      }}
+      onPointerCancel={() => {
+        touch.current = null;
+      }}
+      onPointerUp={(e) => {
         const start = touch.current;
         touch.current = null;
-        if (!start) return;
-        const p = e.changedTouches[0],
-          x = p.clientX - start.x;
-        if (Math.abs(x) > Math.max(45, Math.abs(p.clientY - start.y) * 1.5))
+        if (!start || start.id !== e.pointerId) return;
+        const x = e.clientX - start.x;
+        if (Math.abs(x) > Math.max(35, Math.abs(e.clientY - start.y) * 1.5))
           step(x > 0 ? 1 : -1);
       }}
     >

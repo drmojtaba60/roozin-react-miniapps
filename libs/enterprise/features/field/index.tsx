@@ -12,6 +12,7 @@ import { Community } from "../../ui/Community";
 import { HomeSlides } from "../../ui/HomeSlides";
 import { Shell, Ticket, useRoute } from "../../shell";
 import {
+  LifeBuoy,
   CloudUpload,
   Kanban,
   CalendarHeart,
@@ -27,6 +28,7 @@ const pages = [
   "profile",
   "appointments",
   "events",
+  "support",
   "files",
   "team",
 ] as const;
@@ -34,10 +36,12 @@ export default function Field({
   account,
   gallery,
   appointments,
+  support,
   files,
   team,
 }: {
   account: React.ReactNode;
+  support: React.ReactNode;
   files: React.ReactNode;
   team: React.ReactNode;
   gallery: React.ReactNode;
@@ -74,6 +78,7 @@ export default function Field({
     ["travel", "در مسیر", Truck],
     ["history", "تاریخچه", History],
     ["gallery", "گالری", Images],
+    ["support", "پشتیبانی", LifeBuoy],
     ["files", "فایل‌ها", CloudUpload],
     ["team", "تسک‌ها", Kanban],
     ["events", "رویدادها", CalendarHeart],
@@ -82,7 +87,9 @@ export default function Field({
   ] as const;
   return (
     <Shell panel="pwa" path={path} go={go} links={links}>
-      {path === "files" ? (
+      {path === "support" ? (
+        support
+      ) : path === "files" ? (
         files
       ) : path === "team" ? (
         team
@@ -178,7 +185,15 @@ export default function Field({
               </div>
             )}
           </div>
-          {path === "dispatch" && <Community />}
+          {path === "dispatch" && (
+            <>
+              <Community />
+              <button className="primary" onClick={() => go("support")}>
+                <LifeBuoy />
+                تماس با ما و سؤالات متداول
+              </button>
+            </>
+          )}
         </>
       )}
       <footer>

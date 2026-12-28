@@ -14,6 +14,8 @@
   container-type: inline-size;
   box-shadow: 0 12px 30px #1322381a;
   touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
 }
 .homeSlides > img,
 .homeSlides:before {

@@ -53,7 +53,14 @@
   color: white;
   padding: 11px 18px;
 }
+.storyRail[data-grabbing] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
 .storyRail {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
   display: flex;
   gap: 16px;
   overflow-x: auto;

@@ -13,6 +13,7 @@ import { products, states, total, money } from "../../data/model";
 import {
   MessagesSquare,
   GalleryHorizontal,
+  LifeBuoy,
   CloudUpload,
   Kanban,
   CalendarHeart,
@@ -30,6 +31,7 @@ const pages = [
   "events",
   "community",
   "slides",
+  "support",
   "files",
   "team",
 ] as const;
@@ -37,10 +39,12 @@ export default function Operations({
   account,
   gallery,
   appointments,
+  support,
   files,
   team,
 }: {
   account: React.ReactNode;
+  support: React.ReactNode;
   files: React.ReactNode;
   team: React.ReactNode;
   gallery: React.ReactNode;
@@ -76,6 +80,7 @@ export default function Operations({
         ["gallery", "گالری تصاویر", Images],
         ["community", "نظرات و درباره ما", MessagesSquare],
         ["slides", "اسلایدشو", GalleryHorizontal],
+        ["support", "تماس با ما و FAQ", LifeBuoy],
         ["files", "فایل‌ها", CloudUpload],
         ["team", "پروژه‌ها و تسک‌ها", Kanban],
         ["events", "رویدادهای شخصی", CalendarHeart],
@@ -91,6 +96,8 @@ export default function Operations({
         <Suspense fallback={<p>دریافت اسلایدها…</p>}>
           <SlideManager />
         </Suspense>
+      ) : path === "support" ? (
+        support
       ) : path === "files" ? (
         files
       ) : path === "team" ? (

@@ -19,6 +19,7 @@ import { useShop } from "../../data/store";
 import { products, money, total } from "../../data/model";
 const art = [Headphones, Watch, Keyboard, Speaker, LampDesk, Camera];
 import {
+  LifeBuoy,
   CloudUpload,
   Kanban,
   CalendarHeart,
@@ -32,16 +33,19 @@ const pages = [
   "profile",
   "appointments",
   "events",
+  "support",
   "files",
   "team",
 ] as const;
 export default function Catalog({
   account,
   appointments,
+  support,
   files,
   team,
 }: {
   account: React.ReactNode;
+  support: React.ReactNode;
   files: React.ReactNode;
   team: React.ReactNode;
   appointments: (personal: boolean) => React.ReactNode;
@@ -97,6 +101,7 @@ export default function Catalog({
         [pages[0], "ویترین", Store],
         ["cart", "سبد خرید · " + count.toLocaleString("fa"), ShoppingBag],
         ["orders", "سفارش‌های من", Package],
+        ["support", "تماس با ما و FAQ", LifeBuoy],
         ["files", "فایل‌ها", CloudUpload],
         ["team", "پروژه‌ها و تسک‌ها", Kanban],
         ["events", "رویدادهای شخصی", CalendarHeart],
@@ -104,7 +109,9 @@ export default function Catalog({
         ["profile", "پروفایل من", UserRound],
       ]}
     >
-      {path === "files" ? (
+      {path === "support" ? (
+        support
+      ) : path === "files" ? (
         files
       ) : path === "team" ? (
         team
@@ -176,6 +183,10 @@ export default function Catalog({
                 {!rows.length && "کالایی پیدا نشد."}
               </div>
               <Community />
+              <button className="primary" onClick={() => go("support")}>
+                <LifeBuoy />
+                تماس با ما و سؤالات متداول
+              </button>
             </>
           ) : path === "cart" ? (
             <div className="grid gap-4">

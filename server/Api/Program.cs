@@ -35,6 +35,10 @@ else
         if (store.Account(email) == null) store.Add(account["Name"] ?? email, email, "", role, hasher.HashPassword(email, password));
     }
 }
+var teams = new SqliteTeams(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
+teams.Initialize(demo);
+builder.Services.AddSingleton<ITeamStore>(teams);
+builder.Services.AddScoped<Teams>();
 builder.Services.AddSingleton<IMembers>(store);
 builder.Services.AddSingleton<IPhotoProcessor, PhotoProcessor>();
 builder.Services.AddScoped<Profiles>();
@@ -76,10 +80,10 @@ app.Use(async (ctx, next) =>
         ctx.Response.StatusCode = 403; return;
     }
     try { await next(); }
-    catch (Exception e) when (e is InvalidInput or StaleProfile or GalleryConflict or KeyNotFoundException or InvalidDataException or BadHttpRequestException)
+    catch (Exception e) when (e is InvalidInput or StaleProfile or GalleryConflict or TeamConflict or TeamDenied or KeyNotFoundException or InvalidDataException or BadHttpRequestException)
     {
-        var status = e switch { StaleProfile or GalleryConflict => 409, KeyNotFoundException => 404, BadHttpRequestException bad => bad.StatusCode, _ => 400 };
-        await Results.Problem(statusCode: status, detail: e is InvalidInput or StaleProfile or GalleryConflict ? e.Message : "درخواست معتبر نیست.").ExecuteAsync(ctx);
+        var status = e switch { StaleProfile or GalleryConflict or TeamConflict => 409, TeamDenied => 403, KeyNotFoundException => 404, BadHttpRequestException bad => bad.StatusCode, _ => 400 };
+        await Results.Problem(statusCode: status, detail: e is InvalidInput or StaleProfile or GalleryConflict or TeamConflict or TeamDenied ? e.Message : "درخواست معتبر نیست.").ExecuteAsync(ctx);
     }
 });
 app.UseRateLimiter();
@@ -90,6 +94,14 @@ api.MapGet("/health", () => Results.Ok(new { status = "ok", demo }));
 foreach (var role in roles)
 {
     var group = api.MapGroup("/" + role);
+    var projects = group.MapGroup("/projects").RequireAuthorization(role);
+    projects.MapGet("", (ClaimsPrincipal user, Teams service) => service.List(Id(user), role == "admin"));
+    projects.MapPost("", (ProjectName input, ClaimsPrincipal user, Teams service) => Results.Ok(service.Create(Id(user), input.Name)));
+    projects.MapPut("/{id:long}", (long id, ProjectCommand command, ClaimsPrincipal user, Teams service) =>
+    {
+        service.Apply(Id(user), role == "admin", id, command);
+        return Results.NoContent();
+    });
     var pictures = group.MapGroup("/gallery").RequireAuthorization(role);
     pictures.MapGet("", ([AsParameters] GalleryQuery query, IGallery db) => db.Search(query));
     pictures.MapGet("/{id:long}", (long id, bool? thumb, IGallery db) =>
@@ -156,3 +168,4 @@ app.Run();
 static long Id(ClaimsPrincipal p) => long.Parse(p.FindFirstValue(ClaimTypes.NameIdentifier)!);
 record Login(string? Email, string? Password, bool Demo = false);
 record ProfileInput(string Name, string City, int Version);
+record ProjectName(string Name);

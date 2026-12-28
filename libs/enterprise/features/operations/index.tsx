@@ -8,13 +8,26 @@ import {
 import { Shell, Ticket, useRoute } from "../../shell";
 import { useShop } from "../../data/store";
 import { products, states, total, money } from "../../data/model";
-import { UserRound, Images } from "lucide-react";
-const pages = ["overview", "orders", "reports", "users", "gallery"] as const;
+import {
+  Kanban,
+  UserRound,
+  Images,
+} from "lucide-react";
+const pages = [
+  "overview",
+  "orders",
+  "reports",
+  "users",
+  "gallery",
+  "team",
+] as const;
 export default function Operations({
   account,
   gallery,
+  team,
 }: {
   account: React.ReactNode;
+  team: React.ReactNode;
   gallery: React.ReactNode;
 }) {
   const {
@@ -45,10 +58,13 @@ export default function Operations({
         ["orders", "مدیریت سفارش‌ها", ClipboardList],
         ["reports", "گزارش فروش", PackageCheck],
         ["gallery", "گالری تصاویر", Images],
+        ["team", "پروژه‌ها و تسک‌ها", Kanban],
         ["users", "کاربران", UserRound],
       ]}
     >
-      {path === "gallery" ? (
+      {path === "team" ? (
+        team
+      ) : path === "gallery" ? (
         gallery
       ) : path === "users" ? (
         account

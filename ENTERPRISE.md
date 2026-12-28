@@ -30,3 +30,5 @@ npm run preview:enterprise
 [پروفایل](docs/enterprise-profile.html) · [برش و ارسال](docs/enterprise-image-upload.html) · [کاربران](docs/enterprise-directory.html) · [سرور](docs/enterprise-api.html)
 
 برای هر فیچر جدید، عملیات سمت سرور و کنترل دسترسی را در لایه‌های مربوط به آن پیاده کنید، آزمون‌ها را اجرا کنید و راهنمای HTML شامل هدف تجاری، قرارداد فنی، آزمون پذیرش و درخواست مرحله را در docs قرار دهید.
+
+[مدیریت پروژه‌ها، اعضا و تسک‌های تیم](docs/enterprise-team.html) در مسیر `team/` هر سه پنل

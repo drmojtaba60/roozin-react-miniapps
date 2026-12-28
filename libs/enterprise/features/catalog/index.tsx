@@ -16,9 +16,21 @@ import { Shell, Ticket, useRoute } from "../../shell";
 import { useShop } from "../../data/store";
 import { products, money, total } from "../../data/model";
 const art = [Headphones, Watch, Keyboard, Speaker, LampDesk, Camera];
-import { UserRound } from "lucide-react";
-const pages = ["browse", "cart", "orders", "profile"] as const;
-export default function Catalog({ account }: { account: React.ReactNode }) {
+import { Kanban, UserRound } from "lucide-react";
+const pages = [
+  "browse",
+  "cart",
+  "orders",
+  "profile",
+  "team",
+] as const;
+export default function Catalog({
+  account,
+  team,
+}: {
+  account: React.ReactNode;
+  team: React.ReactNode;
+}) {
   const {
     data: { orders, basket },
     run,
@@ -70,10 +82,13 @@ export default function Catalog({ account }: { account: React.ReactNode }) {
         [pages[0], "ویترین", Store],
         ["cart", "سبد خرید · " + count.toLocaleString("fa"), ShoppingBag],
         ["orders", "سفارش‌های من", Package],
+        ["team", "پروژه‌ها و تسک‌ها", Kanban],
         ["profile", "پروفایل من", UserRound],
       ]}
     >
-      {path === "profile" ? (
+      {path === "team" ? (
+        team
+      ) : path === "profile" ? (
         account
       ) : (
         <>

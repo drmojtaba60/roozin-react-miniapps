@@ -173,6 +173,8 @@
 @media (max-width: 850px) {
   .pwa footer {
     display: flex;
+    overflow-x: auto;
+    scrollbar-width: thin;
     position: fixed;
     bottom: calc(10px + env(safe-area-inset-bottom));
     inset-inline: 10px;
@@ -183,6 +185,8 @@
   }
   .pwa footer button {
     flex: 1;
+    min-width: 46px;
+    white-space: nowrap;
     background: none;
     color: white;
     flex-direction: column;

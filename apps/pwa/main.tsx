@@ -7,8 +7,14 @@ const Account = lazy(
   () => import("../../libs/enterprise/features/profile/Profile"),
 );
 const Gallery = lazy(() => import("../../libs/enterprise/features/gallery"));
+const Team = lazy(() => import("../../libs/enterprise/features/team"));
 createRoot(document.getElementById("root")!).render(
   <App
+    team={
+      <Suspense fallback={<p>دریافت پروژه‌ها…</p>}>
+        <Team scope="customer" mobile={true} />
+      </Suspense>
+    }
     gallery={
       <Suspense fallback={<p>در حال دریافت گالری…</p>}>
         <Gallery scope="customer" />

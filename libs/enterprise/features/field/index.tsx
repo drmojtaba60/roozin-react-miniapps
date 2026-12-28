@@ -9,13 +9,26 @@ import {
 } from "lucide-react";
 import { useShop } from "../../data/store";
 import { Shell, Ticket, useRoute } from "../../shell";
-import { UserRound, Images } from "lucide-react";
-const pages = ["dispatch", "travel", "history", "gallery", "profile"] as const;
+import {
+  Kanban,
+  UserRound,
+  Images,
+} from "lucide-react";
+const pages = [
+  "dispatch",
+  "travel",
+  "history",
+  "gallery",
+  "profile",
+  "team",
+] as const;
 export default function Field({
   account,
   gallery,
+  team,
 }: {
   account: React.ReactNode;
+  team: React.ReactNode;
   gallery: React.ReactNode;
 }) {
   const { path, go } = useRoute("pwa", pages);
@@ -49,11 +62,14 @@ export default function Field({
     ["travel", "در مسیر", Truck],
     ["history", "تاریخچه", History],
     ["gallery", "گالری", Images],
+    ["team", "تسک‌ها", Kanban],
     ["profile", "پروفایل من", UserRound],
   ] as const;
   return (
     <Shell panel="pwa" path={path} go={go} links={links}>
-      {path === "gallery" ? (
+      {path === "team" ? (
+        team
+      ) : path === "gallery" ? (
         gallery
       ) : path === "profile" ? (
         account
@@ -148,7 +164,11 @@ export default function Field({
         {links.map(([key, title, Icon]) => (
           <button key={key} aria-pressed={path === key} onClick={() => go(key)}>
             <Icon />
-            {title}
+            {key === "dispatch"
+              ? "مأموریت"
+              : key === "profile"
+                ? "پروفایل"
+                : title}
           </button>
         ))}
       </footer>

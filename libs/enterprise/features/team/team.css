@@ -1,0 +1,347 @@
+.teamSpace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+  color: #182749;
+  --line: #e1e7f2;
+  --tone: #5245c4;
+}
+.teamSpace :is(button, input, select, textarea) {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 9px 12px;
+  color: inherit;
+  background: white;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 13px;
+}
+.teamSpace button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 650;
+}
+.teamSpace svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.teamSpace button:hover {
+  border-color: #9587e4;
+}
+.teamSpace :is(.primary, button[aria-pressed="true"]) {
+  background: var(--tone);
+  color: white;
+  border-color: transparent;
+}
+.teamSpace :is([role="alert"], .danger, time[data-late="true"]) {
+  color: #ae204b;
+  background: #ffeff3;
+}
+.teamSpace [role="status"] {
+  color: #056855;
+}
+.teamHeader,
+.teamLine,
+.teamSwitch,
+.teamProgress,
+.taskMeta,
+.taskWho,
+.taskLane h2,
+.teamFind,
+.taskWho time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.teamHeader,
+.teamLine {
+  flex-wrap: wrap;
+}
+.teamHeader {
+  background:
+    radial-gradient(circle at 15% 120%, #138989, transparent 58%),
+    linear-gradient(120deg, #654ad6, #192655);
+  color: white;
+  border-radius: 24px;
+  padding: clamp(16px, 3vw, 34px);
+}
+.teamHeader > svg {
+  width: 48px;
+  height: 48px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #ffffff20;
+}
+.teamHeader h1,
+.teamDialog h2 {
+  margin: 0;
+  font-size: 20px;
+  color: inherit;
+}
+.teamHeader p {
+  margin: 4px 0 0;
+  color: #ebedff;
+  font-size: 13px;
+}
+.teamHeader button,
+.teamDialog h2 + button,
+.teamLine span + button {
+  margin-inline-start: auto;
+  color: #242c5d;
+}
+.teamPanel,
+.workCard,
+.teamSwitch,
+.teamFind {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.teamPanel {
+  padding: 16px;
+}
+.teamLine > select,
+.teamLine > label,
+.teamProgress progress {
+  flex: 1;
+  min-width: 140px;
+}
+.teamPanel select {
+  font-weight: bold;
+  font-size: 16px;
+}
+.teamProgress {
+  font-size: 12px;
+  margin-top: 16px;
+  color: #516180;
+}
+.teamProgress progress {
+  height: 9px;
+  min-width: 0;
+  width: 0;
+  accent-color: #079979;
+}
+.teamSwitch {
+  padding: 4px;
+  gap: 2px;
+}
+.teamSwitch button,
+.teamFind input {
+  border: none;
+}
+.teamFind {
+  padding-inline: 10px;
+  gap: 0;
+}
+.teamFind input {
+  flex: 1;
+}
+.taskBoard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(210px, 1fr));
+  gap: 12px;
+  overflow: auto;
+  padding-bottom: 14px;
+}
+.taskLane {
+  border-radius: 20px;
+  background: #edf1f8;
+  padding: 10px;
+  --dot: #7487a4;
+}
+.taskLane[data-stage="doing"] {
+  --dot: #6154d5;
+}
+.taskLane[data-stage="review"] {
+  --dot: #dc8613;
+}
+.taskLane[data-stage="done"] {
+  --dot: #0b9979;
+}
+.taskLane h2 {
+  margin: 4px 4px 14px;
+  font-size: 14px;
+  color: #233053;
+  min-height: 32px;
+}
+.taskLane i {
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--dot);
+}
+.taskLane h2 small {
+  margin-inline-end: auto;
+}
+.taskLane h2 button {
+  padding: 6px;
+}
+.workCard {
+  padding: 12px;
+  margin-top: 10px;
+  box-shadow: 0 4px 10px #293e6810;
+  overflow-wrap: anywhere;
+}
+.workCard[data-picked="true"] {
+  opacity: 0.45;
+}
+.workCard[data-before="true"] {
+  border-top: 5px solid var(--dot);
+  padding-top: 28px;
+  background: #fafaff;
+}
+.workCard .taskDetail {
+  display: grid;
+  width: 100%;
+  text-align: start;
+  border: none;
+  padding: 0;
+  justify-content: stretch;
+  white-space: normal;
+  grid-template-columns: minmax(0, 1fr);
+}
+.workCard[draggable="true"] .taskDetail {
+  cursor: grab;
+}
+.taskDetail small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 400;
+  color: #64718a;
+}
+.taskMeta {
+  justify-content: space-between;
+  color: #8693ac;
+}
+.taskMeta em,
+.taskWho b {
+  background: #eeebff;
+  color: #5143b5;
+  padding: 3px 9px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 11px;
+}
+.taskMeta [data-level="high"] {
+  background: #ffe5ef;
+  color: #a21c49;
+}
+.taskMeta [data-level="low"] {
+  background: #e1f8ef;
+  color: #00684f;
+}
+.taskWho {
+  font-size: 11px;
+  margin: 12px 0;
+  gap: 5px;
+  color: #536380;
+}
+.taskWho b {
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.taskWho time {
+  margin-inline-start: auto;
+  white-space: nowrap;
+  gap: 3px;
+}
+.workCard select {
+  width: 100%;
+  font-size: 12px;
+  background: #f8faff;
+  padding: 6px;
+}
+.laneEnd {
+  padding: 22px 4px;
+  border: 1px dashed #b6c1d5;
+  text-align: center;
+  border-radius: 14px;
+  font-size: 12px;
+  color: #546283;
+  margin-top: 10px;
+}
+.laneEnd[data-over="true"] {
+  background: white;
+  border: 2px dashed var(--dot);
+}
+.taskBoard.taskList {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 950px) {
+  .taskList .workCard {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 2fr 1fr 140px;
+    gap: 22px;
+  }
+}
+.teamSpace dialog.teamDialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-height: 90dvh;
+  height: fit-content;
+  overflow: auto;
+  width: min(92vw, 550px);
+  background: white;
+  color: #182749;
+  border: 0;
+  border-radius: 24px;
+  padding: 22px;
+}
+.teamDialog::backdrop {
+  background: #11193888;
+  backdrop-filter: blur(5px);
+}
+.teamDialog :is(fieldset, form, label) {
+  display: grid;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  gap: 10px;
+  margin: 6px 0;
+  font-size: 13px;
+}
+.teamDialog :is(input, textarea, select) {
+  width: 100%;
+  background: #f6f8fc;
+}
+.teamDialog [role="alert"] {
+  position: sticky;
+  bottom: 0;
+  padding: 12px;
+  border-radius: 12px;
+}
+@media (max-width: 600px) {
+  .teamFind {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .teamLine {
+    gap: 6px;
+  }
+  .teamLine > select {
+    flex-basis: 100%;
+  }
+  .teamSpace button {
+    padding: 9px;
+  }
+  .teamSwitch:last-child {
+    margin-inline-start: auto;
+  }
+  .teamHeader h1 {
+    font-size: 17px;
+  }
+}

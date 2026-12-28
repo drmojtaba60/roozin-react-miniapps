@@ -1,0 +1,248 @@
+.wb {
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--surface);
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 12px 40px #26214b08;
+}
+.wbHead,
+.wbTools,
+.wbStyle,
+.wbFoot,
+.wbStyle label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wbHead {
+  padding: 4px;
+  gap: 10px;
+}
+.wbLogo {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #9b75ff, #5135bc);
+  color: white;
+  box-shadow: 0 5px 12px #6347db26;
+}
+.wbLogo svg {
+  width: 26px;
+  height: 26px;
+}
+.wbHead h1 {
+  font-size: 20px;
+}
+.wb small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.wb button,
+.wb summary {
+  font-size: 13px;
+  gap: 6px;
+}
+.wb button:disabled {
+  opacity: 0.35;
+}
+.wb details {
+  position: relative;
+}
+.wb summary {
+  cursor: pointer;
+  list-style: none;
+  background: #6244cf;
+  color: white;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: bold;
+}
+.wb details > div,
+.wbLayers {
+  position: absolute;
+  background: var(--surface);
+  padding: 8px;
+  box-shadow: 0 8px 26px #22214a20;
+  border: 1px solid var(--line);
+  z-index: 3;
+  border-radius: 15px;
+}
+.wb details > div {
+  left: 0;
+  min-width: 110px;
+  top: 110%;
+}
+.wb details button,
+.wbLayers button {
+  width: 100%;
+}
+.wbTools {
+  padding: 6px;
+  border-radius: 15px;
+  background: var(--soft);
+  justify-content: center;
+  gap: 4px;
+}
+.wbTools button {
+  min-width: 40px;
+  height: 38px;
+}
+.wbTools button:nth-child(12) {
+  margin-inline-start: auto;
+}
+.wbTools button[aria-pressed="true"],
+.wbFoot button[aria-pressed="true"] {
+  color: white;
+  background: #6645d6;
+  box-shadow: 0 3px 8px #7353d733;
+}
+.wbStyle {
+  font-size: 13px;
+  padding: 0 6px;
+  gap: 10px;
+  min-height: 36px;
+}
+.wbStyle button[title] {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #25254024;
+}
+.wbStyle button[aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.wbStyle label {
+  margin-inline-start: 8px;
+}
+.wbStyle input[type="color"] {
+  height: 28px;
+  width: 32px;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.wbStyle select,
+.wbStyle button:not([title]) {
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 6px 9px;
+}
+.wbStage {
+  position: relative;
+  height: max(440px, calc(100dvh - 320px));
+  border-radius: 17px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.wb svg.wbSurface {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  direction: ltr;
+  background-color: #fafaff;
+  background-image: radial-gradient(#cbcce0 1px, transparent 1.3px);
+  background-position: center;
+  cursor: crosshair;
+  outline-offset: -3px;
+}
+.wb .wbSurface.select {
+  cursor: default;
+}
+.wb .select [data-node] {
+  cursor: move;
+}
+.wb .wbSurface.pan {
+  cursor: grab;
+}
+.wb .wbSurface.pan:active {
+  cursor: grabbing;
+}
+.wb .wbSurface.erase {
+  cursor: cell;
+}
+.wbLayers {
+  right: 12px;
+  top: 12px;
+  max-height: calc(100% - 24px);
+  width: min(230px, 78%);
+  overflow: auto;
+  font-size: 13px;
+}
+.wbLayers button {
+  justify-content: start;
+  padding: 9px;
+}
+.wbLayers div button {
+  width: auto;
+}
+.wbLayers button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.wbLayers svg {
+  flex: none;
+}
+.wbFoot {
+  font-size: 13px;
+}
+.wbFoot small {
+  margin-inline-start: auto;
+}
+.wbFoot button {
+  font-size: 18px;
+  height: 34px;
+}
+.wb dialog textarea {
+  background: var(--soft);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .wb svg.wbSurface {
+  background-color: #b9c1d9;
+  background-image: radial-gradient(#929ab7 1px, transparent 1.3px);
+}
+@media (max-width: 740px) {
+  .wb {
+    padding: 7px;
+    gap: 8px;
+  }
+  .wbHead > div:nth-child(2) {
+    width: calc(100% - 60px);
+  }
+  .wbHead {
+    gap: 5px;
+  }
+  .wbHead button,
+  .wb summary {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .wbTools button {
+    min-width: 34px;
+    padding: 6px;
+  }
+  .wbTools button:nth-child(12) {
+    margin: 0;
+  }
+  .wbStage {
+    height: 60dvh;
+    min-height: 310px;
+  }
+  .wbStyle {
+    gap: 7px;
+  }
+  .wbStyle button[title] {
+    width: 20px;
+    height: 20px;
+  }
+  .wbFoot small {
+    width: 100%;
+  }
+}

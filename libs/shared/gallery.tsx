@@ -166,6 +166,7 @@ function GalleryContent() {
         <a className="text-(--accent)" href={hrefFor("crm")}>دموی مدیریت مشتریان ←</a>
         <a className="text-(--accent)" href={hrefFor("gantt")}>دموی گانت چارت ←</a>
         <a className="text-(--accent)" href={hrefFor("forms")}>دموی فرم‌ساز ←</a>
+        <a className="text-(--accent)" href={hrefFor("whiteboard")}>دموی تخته طراحی ←</a>
         <MediaExample />
         <ChartExample />
         <NativeModalExample />

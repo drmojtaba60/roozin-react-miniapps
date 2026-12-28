@@ -5,6 +5,7 @@ export const routes = {
   crm: "مدیریت مشتریان",
   gantt: "گانت چارت",
   forms: "فرم‌ساز",
+  whiteboard: "تخته طراحی",
   calendar: "تقویم ماهانه",
   tasks: "کارهای من",
   notes: "یادداشت‌ها",
@@ -29,7 +30,7 @@ export const routeNames = Object.keys(routes) as Route[];
 export const groups: Record<string, Route[]> = {
   "فضای شخصی": ["dashboard","calendar","tasks","notes","habits","pomodoro","fitness"],
   "پروژه و کسب‌وکار": ["karbon","gantt","crm","flows","team"],
-  "ابزارهای طراحی": ["forms","builder","ui"],
+  "ابزارهای طراحی": ["whiteboard","forms","builder","ui"],
   "پول و خدمات": ["expenses","market","shop","doctor"],
   "ارتباطات": ["chat","forum","comments","views"],
 };

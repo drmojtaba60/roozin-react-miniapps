@@ -24,6 +24,7 @@ const routes = [
   "libs/features/crm/index.tsx",
   "libs/features/Gantt.tsx",
   "libs/features/FormBuilder.tsx",
+  "libs/features/Whiteboard.tsx",
   "libs/features/Flows.tsx",
   "libs/features/Market.tsx",
   "libs/features/pomodoro/index.tsx",

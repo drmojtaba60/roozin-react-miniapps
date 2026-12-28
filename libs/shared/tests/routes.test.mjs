@@ -13,6 +13,7 @@ test("پیوندهای مستقیم برای تمام صفحه‌ها", () => {
     "crm",
     "gantt",
     "forms",
+    "whiteboard",
     "calendar",
     "tasks",
     "notes",

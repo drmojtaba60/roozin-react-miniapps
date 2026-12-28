@@ -61,6 +61,7 @@ const Builder = lazy(() => import("../../libs/features/builder"));
 const CRM = lazy(() => import("../../libs/features/crm"));
 const Gantt = lazy(() => import("../../libs/features/Gantt"));
 const Forms = lazy(() => import("../../libs/features/FormBuilder"));
+const Whiteboard = lazy(() => import("../../libs/features/Whiteboard"));
 const Calendar = lazy(() =>
   import("../../libs/features/calendar/ui/views/Calendar").then((m) => ({
     default: m.Calendar,
@@ -105,6 +106,7 @@ const pages = {
   crm: [Users, CRM],
   gantt: [Columns3, Gantt],
   forms: [ListChecks, Forms],
+  whiteboard: [PanelsTopLeft, Whiteboard],
   calendar: [CalendarDays, Calendar],
   tasks: [ListChecks, Tasks],
   notes: [NotebookPen, Notes],

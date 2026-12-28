@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رویدادهای شخصی | مدار</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+<style>main section:first-child{grid-row:span 2}main section:last-child{grid-column:1/-1;border-top:4px solid #087968}header{background:radial-gradient(circle at 18% 70%,#078477,transparent 50%),#162042}pre{white-space:pre-wrap;overflow-wrap:anywhere}ol{padding-right:21px}li{margin-block:10px}</style>
+</head>
+<body>
+<nav><strong>◈ مدار / تقویم</strong>
+<a href="enterprise-appointments.html">ملاقات‌ها</a>
+<a href="http://localhost:4311/customer/events/">دموی کاربر</a>
+<a href="http://localhost:4311/admin/events/">دموی مدیر</a>
+<a href="http://localhost:4311/pwa/events/">دموی همراه</a>
+</nav>
+<header><small dir="ltr">MADAR · EVENTS</small><h1>رویدادهای شخصی</h1>
+<p>برنامه‌های روزانه، مناسبت‌ها و فعالیت‌های شخصی را در کنار هم ببینید. رویدادها می‌توانند تمام‌روز یا زمان‌دار باشند و با برنامه‌های دیگر هم‌پوشانی داشته باشند.</p></header>
+<main><section><h2><span>۰۱</span>راهنمای کاربر</h2>
+<ol><li>وارد حساب شوید و در منو رویدادها را انتخاب کنید. وب کاربر و همراه به تقویم همان حساب متصل‌اند. مدیر فقط برنامه‌های خود را می‌بیند.</li>
+<li>شمسی یا میلادی را انتخاب کنید. با انتخاب ماه و سال یا دکمه‌های قبل و بعد بین ماه‌ها حرکت کنید. امروز شما را به روز جاری بازمی‌گرداند.</li>
+<li>روز را انتخاب کنید و دکمهٔ افزودن را بزنید. عنوان و دسته را تعیین کنید. برای مشخص کردن ساعت، تیک تمام‌روز را بردارید. هر رویداد به یک روز تعلق دارد و خودکار تکرار نمی‌شود.</li>
+<li>برای تغییر تاریخ یا ویرایش، روی عنوان یا کارت بزنید. برای حذف، دکمهٔ حذف و سپس تأیید را انتخاب کنید.</li>
+<li>نمای گسترده جزئیات ساعت را در خانه‌های بزرگ‌تر نشان می‌دهد. در گوشی برای مرور این نما افقی پیمایش کنید. نمای فهرست موارد ماه را به ترتیب روز نشان می‌دهد.</li></ol>
+<p>جست‌وجو، عنوان، مکان و یادداشت را بررسی می‌کند. کنترل دسته نیز روی همین نتایج اعمال می‌شود.</p>
+<pre>npm run api:enterprise
+npm run build:enterprise
+npm run preview:enterprise</pre>
+<p>فرمان اول را در ترمینالی جدا اجرا کنید. در نسخهٔ محلی، داده‌ها در جدول Appointments در فایل server/Api/App_Data/demo.sqlite ذخیره می‌شوند. برنامه‌های نمونه فقط هنگام ساخت اولیهٔ جدول در محیط دمو درج می‌شوند. برای دریافت برنامه‌ها API باید فعال باشد.</p></section>
+<section><h2><span>۰۲</span>قرارداد فنی</h2>
+<p>فیچر React در libs/enterprise/features/appointments با بارگیری تنبل اجرا می‌شود. کلاینت Axios در data/appointments.ts پاسخ را اعتبارسنجی می‌کند. در مسیرهای زیر scope برابر customer یا admin است.</p>
+<pre>GET /api/v1/{scope}/events?from=2026-03-21&amp;until=2026-04-21
+POST /api/v1/{scope}/events
+PUT /api/v1/{scope}/events/{id}?version=1
+DELETE /api/v1/{scope}/events/{id}?version=2</pre>
+<p>مالک از نشست تعیین می‌شود. درخواست تغییر به هدر X-Madar با مقدار 1 نیاز دارد. انتهای بازه خارج از نتایج است. حداکثر بازه ۴۹ روز است.</p>
+<pre>{
+  "day": "2026-03-21",
+  "title": "دیدار خانواده",
+  "kind": "personal",
+  "start": 0,
+  "end": 1440,
+  "place": "",
+  "notes": ""
+}</pre>
+<p>تاریخ میلادی ISO و دقیقه از نیمه‌شب به وقت محلی ذخیره می‌شود. Intl برای نمایش شمسی استفاده می‌شود. ساعت‌ها با تغییر منطقهٔ زمانی تبدیل نمی‌شوند. بازهٔ صفر تا ۱۴۴۰ نشانگر تمام‌روز است. نسخهٔ جاری را از پاسخ بخوانید. خطای ۴۰۹ نیازمند بازبینی تغییرات است.</p></section>
+<section><h2><span>۰۳</span>آزمون پذیرش</h2>
+<p>یک رویداد تمام‌روز و یک رویداد زمان‌دار در همان روز ثبت کنید. هر دو باید دیده شوند. تقویم را تغییر دهید و همان روز را در نمای گسترده و فهرست بررسی کنید. سپس یکی را به روز بعد انتقال دهید و حذف کنید.</p>
+<pre>npm run test:enterprise
+dotnet test server/Madar.slnx</pre></section>
+<section><div class="row"><h2><span>۰۴</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div>
+<blockquote>فیچر مدیریت رویداد های شخصی ماهیانه مثل فیچر مدیریت ملاقات ها</blockquote></section>
+</main></body></html>

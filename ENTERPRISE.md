@@ -16,6 +16,14 @@ npm run preview:enterprise
 
 داده‌های فروشگاه آزمایشی محلی‌اند. اجرای `npm run build` همچنان مخصوص روزین است و پوشه dist را بازسازی می‌کند.
 
+## تقویم شخصی
+
+[مدیریت پروژه‌ها، اعضا و تسک‌های تیم](docs/enterprise-team.html) در مسیر `team/` هر سه پنل
+
+[قرارهای ملاقات](docs/enterprise-appointments.html) · [رویدادهای شخصی](docs/enterprise-events.html)
+
+هر سه پنل مسیرهای `appointments/` و `events/` دارند. داده‌ها برای هر حساب جدا ذخیره می‌شوند. ملاقات‌ها کنترل تداخل دارند و رویدادهای شخصی می‌توانند هم‌زمان یا تمام‌روز باشند.
+
 ## پروفایل و کاربران
 
 [مدیریت گالری و نمایش تصاویر در PWA](docs/enterprise-gallery.html)
@@ -30,5 +38,3 @@ npm run preview:enterprise
 [پروفایل](docs/enterprise-profile.html) · [برش و ارسال](docs/enterprise-image-upload.html) · [کاربران](docs/enterprise-directory.html) · [سرور](docs/enterprise-api.html)
 
 برای هر فیچر جدید، عملیات سمت سرور و کنترل دسترسی را در لایه‌های مربوط به آن پیاده کنید، آزمون‌ها را اجرا کنید و راهنمای HTML شامل هدف تجاری، قرارداد فنی، آزمون پذیرش و درخواست مرحله را در docs قرار دهید.
-
-[مدیریت پروژه‌ها، اعضا و تسک‌های تیم](docs/enterprise-team.html) در مسیر `team/` هر سه پنل

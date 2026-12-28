@@ -7,6 +7,9 @@ const Account = lazy(
   () => import("../../libs/enterprise/features/profile/Profile"),
 );
 const Team = lazy(() => import("../../libs/enterprise/features/team"));
+const Appointments = lazy(
+  () => import("../../libs/enterprise/features/appointments"),
+);
 createRoot(document.getElementById("root")!).render(
   <App
     team={
@@ -14,6 +17,15 @@ createRoot(document.getElementById("root")!).render(
         <Team scope="customer" mobile={false} />
       </Suspense>
     }
+    appointments={(personal: boolean) => (
+      <Suspense fallback={<p>دریافت تقویم…</p>}>
+        <Appointments
+          key={String(personal)}
+          scope="customer"
+          personal={personal}
+        />
+      </Suspense>
+    )}
     account={
       <Suspense fallback={<p>در حال بارگذاری…</p>}>
         <Account />

@@ -8,6 +8,9 @@ const Account = lazy(
 );
 const Gallery = lazy(() => import("../../libs/enterprise/features/gallery"));
 const Team = lazy(() => import("../../libs/enterprise/features/team"));
+const Appointments = lazy(
+  () => import("../../libs/enterprise/features/appointments"),
+);
 createRoot(document.getElementById("root")!).render(
   <App
     team={
@@ -15,6 +18,15 @@ createRoot(document.getElementById("root")!).render(
         <Team scope="admin" mobile={false} />
       </Suspense>
     }
+    appointments={(personal: boolean) => (
+      <Suspense fallback={<p>دریافت تقویم…</p>}>
+        <Appointments
+          key={String(personal)}
+          scope="admin"
+          personal={personal}
+        />
+      </Suspense>
+    )}
     gallery={
       <Suspense fallback={<p>در حال دریافت گالری…</p>}>
         <Gallery scope="admin" />

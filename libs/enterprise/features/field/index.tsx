@@ -11,6 +11,8 @@ import { useShop } from "../../data/store";
 import { Shell, Ticket, useRoute } from "../../shell";
 import {
   Kanban,
+  CalendarHeart,
+  CalendarDays,
   UserRound,
   Images,
 } from "lucide-react";
@@ -20,16 +22,20 @@ const pages = [
   "history",
   "gallery",
   "profile",
+  "appointments",
+  "events",
   "team",
 ] as const;
 export default function Field({
   account,
   gallery,
+  appointments,
   team,
 }: {
   account: React.ReactNode;
   team: React.ReactNode;
   gallery: React.ReactNode;
+  appointments: (personal: boolean) => React.ReactNode;
 }) {
   const { path, go } = useRoute("pwa", pages);
   const {
@@ -63,12 +69,16 @@ export default function Field({
     ["history", "تاریخچه", History],
     ["gallery", "گالری", Images],
     ["team", "تسک‌ها", Kanban],
+    ["events", "رویدادها", CalendarHeart],
+    ["appointments", "ملاقات‌ها", CalendarDays],
     ["profile", "پروفایل من", UserRound],
   ] as const;
   return (
     <Shell panel="pwa" path={path} go={go} links={links}>
       {path === "team" ? (
         team
+      ) : path === "appointments" || path === "events" ? (
+        appointments(path === "events")
       ) : path === "gallery" ? (
         gallery
       ) : path === "profile" ? (

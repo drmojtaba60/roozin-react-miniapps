@@ -35,6 +35,9 @@ else
         if (store.Account(email) == null) store.Add(account["Name"] ?? email, email, "", role, hasher.HashPassword(email, password));
     }
 }
+var appointments = new SqliteAppointments(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
+appointments.Initialize(demo);
+var personalEvents = new SqliteAppointments(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"), true);
 var teams = new SqliteTeams(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
 teams.Initialize(demo);
 builder.Services.AddSingleton<ITeamStore>(teams);
@@ -80,10 +83,10 @@ app.Use(async (ctx, next) =>
         ctx.Response.StatusCode = 403; return;
     }
     try { await next(); }
-    catch (Exception e) when (e is InvalidInput or StaleProfile or GalleryConflict or TeamConflict or TeamDenied or KeyNotFoundException or InvalidDataException or BadHttpRequestException)
+    catch (Exception e) when (e is InvalidInput or StaleProfile or GalleryConflict or ScheduleConflict or TeamConflict or TeamDenied or KeyNotFoundException or InvalidDataException or BadHttpRequestException)
     {
-        var status = e switch { StaleProfile or GalleryConflict or TeamConflict => 409, TeamDenied => 403, KeyNotFoundException => 404, BadHttpRequestException bad => bad.StatusCode, _ => 400 };
-        await Results.Problem(statusCode: status, detail: e is InvalidInput or StaleProfile or GalleryConflict or TeamConflict or TeamDenied ? e.Message : "درخواست معتبر نیست.").ExecuteAsync(ctx);
+        var status = e switch { StaleProfile or GalleryConflict or ScheduleConflict or TeamConflict => 409, TeamDenied => 403, KeyNotFoundException => 404, BadHttpRequestException bad => bad.StatusCode, _ => 400 };
+        await Results.Problem(statusCode: status, detail: e is InvalidInput or StaleProfile or GalleryConflict or ScheduleConflict or TeamConflict or TeamDenied ? e.Message : "درخواست معتبر نیست.").ExecuteAsync(ctx);
     }
 });
 app.UseRateLimiter();
@@ -102,6 +105,14 @@ foreach (var role in roles)
         service.Apply(Id(user), role == "admin", id, command);
         return Results.NoContent();
     });
+    foreach (var (path, db) in new (string, IAppointments)[] { ("/appointments", appointments), ("/events", personalEvents) })
+    {
+        var calendar = group.MapGroup(path).RequireAuthorization(role);
+        calendar.MapGet("", (DateOnly from, DateOnly until, ClaimsPrincipal user) => db.List(Id(user), from, until));
+        calendar.MapPost("", (AppointmentInput input, ClaimsPrincipal user) => db.Save(Id(user), input));
+        calendar.MapPut("/{id:long}", (long id, int version, AppointmentInput input, ClaimsPrincipal user) => db.Save(Id(user), input, id, version));
+        calendar.MapDelete("/{id:long}", (long id, int version, ClaimsPrincipal user) => { db.Delete(Id(user), id, version); return Results.NoContent(); });
+    }
     var pictures = group.MapGroup("/gallery").RequireAuthorization(role);
     pictures.MapGet("", ([AsParameters] GalleryQuery query, IGallery db) => db.Search(query));
     pictures.MapGet("/{id:long}", (long id, bool? thumb, IGallery db) =>

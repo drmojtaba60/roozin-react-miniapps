@@ -1,0 +1,516 @@
+.planner {
+  --tone: #4d46c9;
+  --tint: #eeedff;
+  --line: #e4e8f2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  color: #1c2746;
+  container-type: inline-size;
+}
+.planner.isPersonal {
+  --tone: #09796c;
+  --tint: #ddf7ef;
+}
+.planHero,
+.planControls,
+.monthHead,
+.daySummary,
+.planLegend,
+.planRow,
+.planTabs,
+.agendaEntry span,
+.agendaEntry small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.planHero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(112deg, var(--tone), #172041);
+  color: white;
+  padding: 26px;
+  border-radius: 26px;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.planHero:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 20%;
+  width: 210px;
+  height: 210px;
+  border-radius: 42%;
+  transform: rotate(28deg);
+  border: 1px solid #ffffff42;
+  box-shadow:
+    0 0 0 22px #ffffff0f,
+    0 0 0 48px #ffffff0d,
+    0 0 0 80px #ffffff08;
+}
+.planHero h1 {
+  font-size: clamp(22px, 3vw, 30px);
+  margin-bottom: 5px;
+}
+.planHero small {
+  color: #ebecff;
+}
+.planHero button {
+  margin-inline-start: auto;
+  background: white;
+  color: var(--tone);
+  padding: 13px 18px;
+}
+.planSymbol {
+  border-radius: 20px;
+  background: #ffffff1a;
+  padding: 15px;
+  border: 1px solid #ffffff30;
+}
+.planSymbol svg {
+  width: 34px;
+  height: 34px;
+}
+.planner button,
+.planner select,
+.planner input,
+.planner textarea {
+  border-radius: 12px;
+}
+.planner button:focus-visible,
+.planner select:focus-visible,
+.planner input:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 1px;
+}
+.planControls {
+  flex-wrap: wrap;
+}
+.planTabs {
+  padding: 4px;
+  background: #e6e9f4;
+  border-radius: 15px;
+  gap: 2px;
+}
+.planTabs button {
+  padding: 9px 12px;
+  color: #53617c;
+  background: transparent;
+  font-size: 13px;
+}
+.planTabs button[aria-pressed="true"] {
+  color: var(--tone);
+  background: white;
+  box-shadow: 0 2px 6px #1c274619;
+}
+.planTabs svg,
+.planSearch svg {
+  width: 17px;
+}
+.planner .planSearch {
+  position: relative;
+  flex: 1 1 180px;
+}
+.planSearch svg {
+  position: absolute;
+  inset-inline-start: 13px;
+  top: calc(50% - 10px);
+  color: #727e99;
+}
+.planSearch input {
+  width: 100%;
+  padding-inline-start: 38px;
+}
+.planner select {
+  background-color: white;
+  color: #243556;
+  cursor: pointer;
+  font-weight: 600;
+}
+.planBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(255px, 27%);
+  gap: 16px;
+  align-items: start;
+}
+.planner:not(.month) .planBody {
+  grid-template-columns: minmax(0, 1fr);
+}
+.monthPanel,
+.dayAgenda,
+.planner .planEditor {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 10px 35px #20315208;
+  overflow: hidden;
+}
+.monthHead {
+  padding: 14px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.monthHead button,
+.daySummary button,
+.dayBlank button {
+  background: var(--tint);
+  color: var(--tone);
+  padding: 9px;
+}
+.monthHead button:last-child {
+  margin-inline-start: auto;
+  padding-inline: 16px;
+}
+.monthHead select {
+  border: 0;
+  font-size: 17px;
+  padding: 6px;
+}
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border-block: 1px solid var(--line);
+}
+.weekName {
+  text-align: center;
+  background: #f8f9fd;
+  padding: 10px 0;
+  font-size: 12px;
+  color: #586887;
+}
+.weekName b,
+.dayDots {
+  display: none;
+}
+.weekName:nth-child(7),
+.dayTile:nth-child(7n) .pickDay {
+  color: #bc3f61;
+}
+.dayTile {
+  background: white;
+  position: relative;
+  min-height: 94px;
+  padding: 4px;
+  transition: background 0.15s;
+}
+.dayTile[data-out="true"] {
+  background: #f8f9fd;
+  color: #8a93a9;
+}
+.dayTile:hover,
+.dayTile[data-selected="true"] {
+  background: var(--tint);
+}
+.dayTile[data-selected="true"] {
+  box-shadow: inset 0 0 0 2px var(--tone);
+}
+.dayTile .pickDay {
+  width: 100%;
+  height: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1px;
+  color: inherit;
+  background: transparent;
+  gap: 0;
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+}
+.pickDay b {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  margin: 3px;
+  border-radius: 10px;
+}
+.pickDay small {
+  color: #8490a9;
+  font-size: 10px;
+  padding: 7px 5px;
+}
+.dayTile[data-today="true"] b {
+  color: white;
+  background: var(--tone);
+}
+.dayChips {
+  position: relative;
+  margin-top: 32px;
+  display: grid;
+  gap: 3px;
+  pointer-events: none;
+}
+.dayChips button {
+  pointer-events: auto;
+  font-weight: 600;
+  display: block;
+  text-align: right;
+  font-size: 11px;
+  background: var(--wash);
+  color: var(--ink2);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 3px 5px;
+  border-radius: 6px;
+  border-inline-start: 3px solid var(--dot);
+}
+.planner [data-kind="work"] {
+  --dot: #6560dd;
+  --wash: #efefff;
+  --ink2: #3935a5;
+}
+.planner [data-kind="personal"] {
+  --dot: #de8d1c;
+  --wash: #fff2da;
+  --ink2: #894900;
+}
+.planner [data-kind="online"] {
+  --dot: #0c9d8e;
+  --wash: #dcf7f1;
+  --ink2: #086056;
+}
+.planner [data-kind="health"] {
+  --dot: #e5577d;
+  --wash: #ffebf2;
+  --ink2: #9a2146;
+}
+.planLegend {
+  padding: 14px;
+  font-size: 12px;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.planLegend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.planner i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.dayAgenda,
+.agendaList {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+.daySummary,
+.planRow {
+  justify-content: space-between;
+}
+.daySummary small,
+.planEditor small,
+.dayBlank {
+  color: #65728e;
+}
+.daySummary h2 {
+  font-size: 17px;
+}
+.dayBlank {
+  text-align: center;
+  font-size: 14px;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px 6px;
+}
+.dayBlank svg {
+  width: 36px;
+  height: 36px;
+  color: var(--tone);
+}
+.planner .agendaEntry {
+  display: grid;
+  justify-content: stretch;
+  justify-items: start;
+  text-align: right;
+  gap: 8px;
+  width: 100%;
+  background: var(--wash);
+  color: var(--ink2);
+  border-inline-start: 4px solid var(--dot);
+  padding: 14px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.agendaEntry span {
+  font-size: 12px;
+  width: 100%;
+  gap: 5px;
+}
+.agendaEntry em {
+  margin-inline-start: auto;
+  font-style: normal;
+}
+.agendaEntry svg {
+  width: 15px;
+  height: 15px;
+}
+.agendaEntry strong {
+  font-size: 16px;
+}
+.agendaList section {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.agendaList h3 {
+  grid-column: 1/-1;
+  font-weight: 700;
+}
+.wide .planScroll {
+  overflow: auto;
+}
+.wide .monthGrid {
+  min-width: 850px;
+}
+.wide .dayTile {
+  min-height: 132px;
+}
+.wide .dayChips button {
+  font-size: 12px;
+  white-space: normal;
+}
+.wide .dayAgenda {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.planner .planEditor {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 500px);
+  max-height: 92dvh;
+  overflow: auto;
+  color: #1c2746;
+  padding: 22px;
+}
+.planEditor form,
+.planEditor fieldset {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  font-size: 14px;
+}
+.planEditor label {
+  min-width: 0;
+}
+.planEditor .planPair,
+.dateParts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.dateParts {
+  grid-template-columns: 1fr 1.5fr 1.2fr;
+  margin-block: 5px;
+}
+.planEditor input,
+.planEditor select,
+.planEditor textarea {
+  padding: 10px;
+  min-width: 0;
+  border: 1px solid #d5daeb;
+}
+.members .planEditor label.allDay {
+  display: flex;
+  align-items: center;
+}
+.planEditor .save {
+  background: var(--tone);
+  color: white;
+}
+.planEditor .remove {
+  background: #ffedf1;
+  color: #a21c40;
+}
+.planner [role="status"] {
+  color: var(--tone);
+  padding: 8px 14px;
+  background: var(--tint);
+  border-radius: 12px;
+}
+body:has(.planEditor[open]) {
+  overflow: hidden;
+}
+@container (max-width:900px) {
+  .planBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width:630px) {
+  .planHero {
+    padding: 16px;
+    gap: 10px;
+  }
+  .planSymbol,
+  .month .dayChips,
+  .month .weekName span,
+  .month .pickDay small {
+    display: none;
+  }
+  .planHero button {
+    margin: 0;
+    width: 100%;
+  }
+  .planTabs {
+    flex-grow: 1;
+  }
+  .planTabs button {
+    flex: 1;
+    padding: 9px 6px;
+  }
+  .month .weekName b {
+    display: block;
+  }
+  .month .dayTile {
+    min-height: 58px;
+  }
+  .month .pickDay {
+    justify-content: center;
+  }
+  .month .dayDots {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    position: relative;
+    top: 35px;
+    pointer-events: none;
+  }
+  .dayDots i {
+    width: 6px;
+    height: 6px;
+  }
+  .monthHead {
+    padding: 9px;
+    gap: 2px;
+  }
+  .monthHead select {
+    font-size: 14px;
+    padding: 2px;
+  }
+  .monthHead button,
+  .monthHead button:last-child {
+    padding: 7px;
+  }
+  .planLegend {
+    gap: 10px;
+  }
+  .planEditor input,
+  .planEditor select {
+    font-size: 16px;
+    padding: 7px;
+  }
+}

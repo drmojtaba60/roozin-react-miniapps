@@ -1,0 +1,6 @@
+{
+  "name": "commerce-appointments",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:feature"],
+  "implicitDependencies": ["commerce-data", "commerce-ui"]
+}

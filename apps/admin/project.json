@@ -4,6 +4,7 @@
   "tags": ["scope:admin", "type:app"],
   "implicitDependencies": [
     "commerce-team",
+    "commerce-appointments",
     "commerce-operations",
     "commerce-profile",
     "commerce-gallery"

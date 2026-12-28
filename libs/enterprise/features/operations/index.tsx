@@ -10,6 +10,8 @@ import { useShop } from "../../data/store";
 import { products, states, total, money } from "../../data/model";
 import {
   Kanban,
+  CalendarHeart,
+  CalendarDays,
   UserRound,
   Images,
 } from "lucide-react";
@@ -19,16 +21,20 @@ const pages = [
   "reports",
   "users",
   "gallery",
+  "appointments",
+  "events",
   "team",
 ] as const;
 export default function Operations({
   account,
   gallery,
+  appointments,
   team,
 }: {
   account: React.ReactNode;
   team: React.ReactNode;
   gallery: React.ReactNode;
+  appointments: (personal: boolean) => React.ReactNode;
 }) {
   const {
     data: { orders },
@@ -59,11 +65,15 @@ export default function Operations({
         ["reports", "گزارش فروش", PackageCheck],
         ["gallery", "گالری تصاویر", Images],
         ["team", "پروژه‌ها و تسک‌ها", Kanban],
+        ["events", "رویدادهای شخصی", CalendarHeart],
+        ["appointments", "قرارهای من", CalendarDays],
         ["users", "کاربران", UserRound],
       ]}
     >
       {path === "team" ? (
         team
+      ) : path === "appointments" || path === "events" ? (
+        appointments(path === "events")
       ) : path === "gallery" ? (
         gallery
       ) : path === "users" ? (

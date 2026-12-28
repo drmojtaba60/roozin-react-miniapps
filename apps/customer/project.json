@@ -4,6 +4,7 @@
   "tags": ["scope:customer", "type:app"],
   "implicitDependencies": [
     "commerce-team",
+    "commerce-appointments",
     "commerce-catalog",
     "commerce-profile"
   ],

@@ -4,6 +4,7 @@
   "tags": ["scope:pwa", "type:app"],
   "implicitDependencies": [
     "commerce-team",
+    "commerce-appointments",
     "commerce-field",
     "commerce-profile",
     "commerce-gallery"

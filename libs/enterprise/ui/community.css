@@ -9,14 +9,6 @@
 .community {
   container-type: inline-size;
 }
-.voiceWall {
-  padding: clamp(14px, 3vw, 34px);
-  border-radius: 32px;
-  background:
-    radial-gradient(circle at 5% 8%, #ffe4b799, transparent 55%), #fff6ed;
-  color: #482938;
-  border: 1px solid #f6e1d3;
-}
 .voiceTitle,
 .voiceAuthor,
 .storyNav,
@@ -40,19 +32,6 @@
   font-weight: 900;
   font-size: clamp(21px, 3vw, 32px);
 }
-.voiceTitle small,
-.voiceTitle span {
-  color: #9e4936;
-  font-size: 13px;
-  font-weight: 700;
-}
-.voiceTitle button {
-  margin-inline-start: auto;
-  border-radius: 26px;
-  background: #512435;
-  color: white;
-  padding: 11px 18px;
-}
 .storyRail[data-grabbing] {
   scroll-snap-type: none;
   cursor: grabbing;
@@ -75,9 +54,7 @@
 .storyRail > * {
   scroll-snap-align: start;
 }
-.storyRail > .voiceCard {
-  flex: 0 0 min(87%, max(320px, 44%));
-}
+
 .voiceCard {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -293,16 +270,7 @@
   .aboutChapter > div:last-child {
     padding: 20px;
   }
-  .voiceTitle span {
-    order: 3;
-    flex-basis: 100%;
-  }
-  .voiceTitle button {
-    padding: 9px 12px;
-  }
-  .voiceAuthor > svg {
-    display: none;
-  }
+
   .chapterArt:before,
   .chapterArt:after {
     width: 130px;
@@ -318,5 +286,194 @@
   }
   .communityAdmin .aboutChapter > div:last-child {
     padding: 14px 0;
+  }
+}
+.voiceWall {
+  padding: clamp(16px, 3.8cqw, 38px);
+  background:
+    radial-gradient(ellipse at 12% -40%, #1b666b, transparent 58%),
+    linear-gradient(125deg, #142740, #171b34);
+  color: #fff;
+  border-radius: 28px;
+  box-shadow: 0 12px 28px #17243b17;
+}
+.voiceTitle {
+  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+}
+.voiceTitle h2 {
+  color: white;
+  font-size: clamp(19px, 3.5cqw, 29px);
+}
+.voiceTitle span {
+  color: #c1d5e5;
+  font-size: 12px;
+  grid-column: 1;
+  grid-row: 2;
+}
+.voiceTitle span:first-letter {
+  color: #ffd27a;
+}
+.voiceTitle button {
+  grid-area: 1/2/3/3;
+  border-radius: 14px;
+  background: #a5f2df;
+  color: #113e44;
+  padding: 11px 16px;
+}
+.voiceWall .members {
+  color: #172541;
+  border-radius: 18px;
+  background: white;
+  padding: 16px;
+  margin-block: 16px;
+}
+.reviewLoop {
+  min-width: 0;
+}
+.reviewWindow {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+  border-radius: 20px;
+}
+.reviewWindow:active {
+  cursor: grabbing;
+}
+.reviewLine {
+  display: flex;
+  gap: 16px;
+  direction: rtl;
+  --width: 100%;
+  transform: translateX(calc(var(--width) + 16px));
+}
+.reviewLine[data-cols="2"] {
+  --width: calc(50% - 8px);
+}
+.reviewLine > div {
+  flex: 0 0 var(--width);
+  min-width: 0;
+}
+.reviewLoop .voiceCard {
+  border: 0;
+  border-radius: 20px;
+  height: 100%;
+  padding: clamp(18px, 3.2cqw, 30px);
+  color: #182641;
+  background: linear-gradient(145deg, #fff, #f2f6fc);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.reviewLoop .voiceCard blockquote {
+  margin: 0;
+  line-height: 2;
+  font-weight: 500;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  max-height: 240px;
+  overflow-y: auto;
+  touch-action: pan-y pinch-zoom;
+}
+.reviewLoop .voiceAuthor {
+  order: 2;
+  border-top: 1px solid #dfe6ee;
+  padding-top: 16px;
+}
+.reviewLoop .voiceAuthor b {
+  border-radius: 16px;
+  color: #09685e;
+  background: #d3f6eb;
+}
+.reviewLine > div:nth-child(odd) .voiceAuthor b {
+  background: #e5e3ff;
+  color: #5141ae;
+}
+.reviewLoop .voiceAuthor strong {
+  font-size: 14px;
+}
+.reviewLoop .voiceAuthor > svg {
+  color: #c5d3e2;
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+.reviewLoop .voiceAuthor div svg {
+  width: 14px;
+  height: 14px;
+  color: #d98a19;
+}
+.reviewNav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 20px;
+  color: #d7e1ef;
+}
+.reviewNav button {
+  border: 1px solid #ffffff3d;
+  border-radius: 50%;
+  background: #ffffff10;
+  color: white;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+}
+.reviewNav button:first-child {
+  margin-inline-end: 12px;
+}
+.reviewNav button:last-child {
+  margin-inline-start: auto;
+}
+.reviewNav span {
+  font-size: 12px;
+  margin-inline: 10px;
+}
+.reviewNav .reviewDot {
+  background: none;
+  border: none;
+  width: 16px;
+}
+.reviewDot:after {
+  content: "";
+  height: 7px;
+  width: 7px;
+  border-radius: 8px;
+  background: #ffffff62;
+}
+.reviewNav .reviewDot[aria-pressed="true"] {
+  width: 27px;
+}
+.reviewDot[aria-pressed="true"]:after {
+  background: #8ff0dc;
+  width: 26px;
+}
+@container (max-width:440px) {
+  .reviewNav {
+    gap: 1px;
+  }
+  .reviewNav span {
+    display: none;
+  }
+  .voiceTitle button {
+    font-size: 12px;
+    padding: 9px;
+  }
+  .voiceTitle span {
+    font-size: 11px;
+  }
+  .reviewLoop .voiceCard blockquote {
+    font-size: 14px;
+  }
+  .reviewNav .reviewDot {
+    width: 14px;
+  }
+  .reviewNav button:first-child {
+    margin-inline-end: 5px;
   }
 }

@@ -26,6 +26,7 @@ import {
   type Review,
 } from "../data/community";
 import { Session } from "./Session";
+import { ReviewLoop } from "./ReviewLoop";
 import { useGrabRail } from "./useGrabRail";
 import "./community.css";
 const fa = (n: number) => n.toLocaleString("fa", { maximumFractionDigits: 1 });
@@ -276,7 +277,6 @@ export function Community() {
       <section className="voiceWall">
         <div className="voiceTitle">
           <div>
-            <small>صدای شما</small>
             <h2>از نگاه کاربران</h2>
           </div>
           {!!reviews.length && (
@@ -290,7 +290,7 @@ export function Community() {
           )}
           <button aria-expanded={open} onClick={() => toggle(!open)}>
             <Feather />
-            {open ? "بستن فرم" : "نظر من"}
+            {open ? "بستن فرم" : "نوشتن نظر"}
           </button>
         </div>
         {open && (
@@ -299,11 +299,11 @@ export function Community() {
           </Session>
         )}
         {reviews.length ? (
-          <Swipe label="نظرات">
-            {reviews.map((r) => (
+          <ReviewLoop
+            cards={reviews.map((r) => (
               <Voice key={r.id} review={r} />
             ))}
-          </Swipe>
+          />
         ) : (
           <p>اولین تجربه را شما بنویسید.</p>
         )}

@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
+const CommunityManager = lazy(() => import("./CommunityManager"));
+const SlideManager = lazy(() => import("./SlideManager"));
 import {
   ChartColumn,
   ClipboardList,
@@ -9,6 +11,9 @@ import { Shell, Ticket, useRoute } from "../../shell";
 import { useShop } from "../../data/store";
 import { products, states, total, money } from "../../data/model";
 import {
+  MessagesSquare,
+  GalleryHorizontal,
+  CloudUpload,
   Kanban,
   CalendarHeart,
   CalendarDays,
@@ -23,15 +28,20 @@ const pages = [
   "gallery",
   "appointments",
   "events",
+  "community",
+  "slides",
+  "files",
   "team",
 ] as const;
 export default function Operations({
   account,
   gallery,
   appointments,
+  files,
   team,
 }: {
   account: React.ReactNode;
+  files: React.ReactNode;
   team: React.ReactNode;
   gallery: React.ReactNode;
   appointments: (personal: boolean) => React.ReactNode;
@@ -64,13 +74,26 @@ export default function Operations({
         ["orders", "مدیریت سفارش‌ها", ClipboardList],
         ["reports", "گزارش فروش", PackageCheck],
         ["gallery", "گالری تصاویر", Images],
+        ["community", "نظرات و درباره ما", MessagesSquare],
+        ["slides", "اسلایدشو", GalleryHorizontal],
+        ["files", "فایل‌ها", CloudUpload],
         ["team", "پروژه‌ها و تسک‌ها", Kanban],
         ["events", "رویدادهای شخصی", CalendarHeart],
         ["appointments", "قرارهای من", CalendarDays],
         ["users", "کاربران", UserRound],
       ]}
     >
-      {path === "team" ? (
+      {path === "community" ? (
+        <Suspense fallback={<p>دریافت نظرات…</p>}>
+          <CommunityManager />
+        </Suspense>
+      ) : path === "slides" ? (
+        <Suspense fallback={<p>دریافت اسلایدها…</p>}>
+          <SlideManager />
+        </Suspense>
+      ) : path === "files" ? (
+        files
+      ) : path === "team" ? (
         team
       ) : path === "appointments" || path === "events" ? (
         appointments(path === "events")
@@ -80,6 +103,12 @@ export default function Operations({
         account
       ) : (
         <>
+          {path === "overview" && (
+            <button className="mb-4" onClick={() => go("slides")}>
+              <GalleryHorizontal />
+              مدیریت اسلایدشوی خانه
+            </button>
+          )}
           <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
             <h1>مرکز عملیات</h1>
             <button

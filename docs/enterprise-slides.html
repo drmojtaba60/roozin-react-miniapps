@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدار | اسلایدشوی خانه</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+<style>header{background:radial-gradient(ellipse at 15% 120%,#0d9488,transparent 58%),linear-gradient(120deg,#5546c7,#18254c)}main section:last-child{grid-column:1/-1;border-top:4px solid #087968}li{margin-block:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}ol{padding-right:20px}</style>
+</head>
+<body>
+<nav><strong>◈ مدار / خانه</strong><a href="http://localhost:4311/admin/slides/">مدیریت اسلایدشو</a><a href="http://localhost:4311/customer/">وب</a><a href="http://localhost:4311/pwa/">همراه</a></nav>
+<header><small dir="ltr">MADAR · HOME SLIDES</small><h1>یک گالری، دو ویترین</h1><p>برای هر پنل مجموعه‌ای از تصاویر، پیام‌ها و معرفی‌های کوتاه بچینید. پیش از انتشار، نتیجه را در نمای وب و همراه بررسی کنید.</p></header>
+<main><section><h2><span>۰۱</span>انتشار از پنل مدیر</h2>
+<ol><li>در مرکز عملیات روی مدیریت اسلایدشو بزنید و با حساب مدیر وارد شوید.</li><li>از گالری تصویر انتخاب کنید. اگر تصویر جدید است، از لینک آپلود به گالری بروید، سپس در ویرایشگر «تازه‌سازی گالری» را بزنید.</li><li>عنوان، توضیحات، مقصد و وضعیت فعال را تنظیم کنید. فلش‌ها ترتیب را تغییر می‌دهند. حداکثر ۱۲ اسلاید و فاصلهٔ ۳ تا ۲۰ ثانیه مجاز است.</li><li>پیش‌نمایش هر دو مقصد را ببینید و «انتشار تغییرات» را بزنید. پیش‌نویس تا پیش از انتشار فقط در همان صفحه است.</li></ol></section>
+<section><h2><span>۰۲</span>حریم خصوصی و نمایش</h2>
+<p>تصویر و متن فعال بدون ورود قابل مشاهده‌اند. انتخاب پنل صرفاً محل نمایش را تعیین می‌کند. فقط تصاویر مجاز برای انتشار عمومی را فعال کنید.</p>
+<p>حذف اسلاید تصویر اصلی را نگه می‌دارد. حذف تصویر از گالری تمام اسلایدهای وابسته را حذف می‌کند. اگر اسلاید قابل نمایش وجود نداشته باشد، وب ویترین قبلی را نشان می‌دهد و همراه با کارت مأموریت شروع می‌شود.</p>
+<p>کاربر می‌تواند با لمس افقی، کلیدهای جهت، دکمه‌ها و نشانگرها حرکت کند. در حالت کاهش حرکت سیستم، پخش خودکار از ابتدا متوقف است.</p></section>
+<section><h2><span>۰۳</span>معماری و قرارداد API</h2>
+<p>کامپوننت HomeSlides داده را از طریق Axios دریافت و با Zod بررسی می‌کند. Carousel نمایش و کنترل‌ها را بر عهده دارد. ویرایشگر SlideManager فقط در مسیر مدیریت بارگذاری می‌شود.</p>
+<pre dir="ltr">GET /api/v1/home/{customer|pwa}/slides
+GET /api/v1/home/{customer|pwa}/slides/{imageId}
+GET /api/v1/admin/slides
+PUT /api/v1/admin/slides
+X-Madar: 1</pre>
+<p>SQLite ترتیب و تنظیمات را در HomeSlides و HomeDeck نگه می‌دارد. تغییرات در یک تراکنش اعمال می‌شوند. در خطای ۴۰۹، متن ویرایش‌شده را نگه دارید، بازخوانی کنید و تغییرات را دوباره اعمال کنید.</p></section>
+<section><h2><span>۰۴</span>آزمون پذیرش</h2>
+<p>یک اسلاید برای همراه و یک اسلاید برای هر دو مقصد منتشر کنید. در صفحه‌های خانه ترتیب، توقف، حرکت دستی و نمایش در عرض موبایل را بررسی کنید. سپس یکی را غیرفعال کنید و بازگشت به صفحه را امتحان کنید.</p>
+<pre dir="ltr">npm run build:enterprise
+npm run test:enterprise
+dotnet test server/Madar.slnx</pre></section>
+<section><div class="row"><h2><span>۰۵</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div>
+<blockquote>طراحی کامپوننت اسلایدرشو در صفحه هوم
+با هر سه پنل (مدیریت در پنل ادمین  و نمایش در پنل های دیگه)</blockquote></section>
+</main></body></html>

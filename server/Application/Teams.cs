@@ -9,9 +9,9 @@ public interface ITeamStore
     void Commit(TeamProject project, TeamProject? destination = null);
     void Delete(TeamProject project);
 }
-public record Person(long Id, string Name);
+public record Person(long Id, string Name, int? AvatarVersion);
 public record ProjectView(long Id, string Name, long Owner, int Version, bool Manage, List<Person> Members, List<WorkItem> Tasks);
-public record ProjectCommand(int Version, string Action, string? Name = null, string? Email = null, long? Member = null, Guid? TaskId = null, WorkInput? Input = null, string? Stage = null, Guid? Before = null, long? Destination = null, int? DestinationVersion = null);
+public record ProjectCommand(int Version, string Action, string? Name = null, string? Email = null, long? Member = null, Guid? TaskId = null, WorkInput? Input = null, string? Stage = null, Guid? Before = null, long? Destination = null, int? DestinationVersion = null, int? Position = null);
 public sealed class Teams(ITeamStore store, IMembers members)
 {
     public long Create(long actor, string name) => store.Create(actor, TeamProject.Clean(name));
@@ -20,10 +20,20 @@ public sealed class Teams(ITeamStore store, IMembers members)
         var people = new Dictionary<long, Person>();
         Person Read(long id)
         {
-            if (!people.TryGetValue(id, out var person)) people[id] = person = new(id, members.Find(id)?.Name ?? "کاربر حذف‌شده");
+            if (!people.TryGetValue(id, out var person))
+            {
+                var member = members.Find(id);
+                people[id] = person = new(id, member?.Name ?? "کاربر حذف‌شده", member?.HasAvatar == true ? member.Version : null);
+            }
             return person;
         }
         return store.Visible(actor, admin).Select(p => new ProjectView(p.Id, p.Name, p.Owner, p.Version, admin || p.Owner == actor, p.Members.Select(Read).ToList(), p.Tasks)).ToList();
+    }
+    public byte[]? Avatar(long actor, bool admin, long projectId, long memberId)
+    {
+        var project = store.Load(projectId);
+        if ((!admin && !project.Members.Contains(actor)) || !project.Members.Contains(memberId)) return null;
+        return members.Photo(memberId);
     }
     public void Apply(long actor, bool admin, long id, ProjectCommand c)
     {
@@ -40,6 +50,9 @@ public sealed class Teams(ITeamStore store, IMembers members)
                 long? member = admin && c.Member != null ? members.Find(c.Member.Value)?.Id : members.Account(c.Email?.Trim() ?? "")?.Member.Id;
                 if (member == null || p.Members.Contains(member.Value)) throw new InvalidInput("کاربر پیدا نشد یا قبلاً عضو شده است.");
                 p.Members.Add(member.Value); break;
+            case "orderMember" when c.Member is long memberId && c.Position is int position:
+                p.MoveMember(memberId, position);
+                break;
             case "exclude" when c.Member is long who:
                 if (who == p.Owner || p.Tasks.Any(t => t.Data.Assignee == who) || !p.Members.Remove(who)) throw new InvalidInput("مالک قابل حذف نیست. ابتدا تسک‌های عضو را واگذار کنید.");
                 break;

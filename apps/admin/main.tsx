@@ -7,12 +7,18 @@ const Account = lazy(
   () => import("../../libs/enterprise/features/profile/Directory"),
 );
 const Gallery = lazy(() => import("../../libs/enterprise/features/gallery"));
+const Files = lazy(() => import("../../libs/enterprise/features/files"));
 const Team = lazy(() => import("../../libs/enterprise/features/team"));
 const Appointments = lazy(
   () => import("../../libs/enterprise/features/appointments"),
 );
 createRoot(document.getElementById("root")!).render(
   <App
+    files={
+      <Suspense fallback={<p>دریافت فایل‌ها…</p>}>
+        <Files scope="admin" />
+      </Suspense>
+    }
     team={
       <Suspense fallback={<p>دریافت پروژه‌ها…</p>}>
         <Team scope="admin" mobile={false} />

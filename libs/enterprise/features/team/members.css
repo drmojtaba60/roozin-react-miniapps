@@ -1,0 +1,166 @@
+.memberRail {
+  margin-top: 16px;
+  border-block: 1px solid #e8edf5;
+  padding: 16px 0;
+  min-width: 0;
+}
+.railTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.railTitle > svg {
+  color: #6251c7;
+}
+.railTitle small {
+  margin-inline-end: auto;
+  background: #edeaff;
+  color: #5045ac;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+.teamSpace .railTitle button {
+  padding: 7px;
+  color: #4339a7;
+  background: #f7f8ff;
+}
+.railTrack {
+  display: flex;
+  gap: 12px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  user-select: none;
+  padding: 12px 0;
+  direction: rtl;
+}
+.railTrack::-webkit-scrollbar {
+  display: none;
+}
+.railTrack:active {
+  cursor: grabbing;
+}
+.railMember {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  flex: 0 0 min(248px, 87%);
+  gap: 10px;
+  padding: 14px 12px;
+  border: 1px solid #dae2f7;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #f9faff, #eef2ff);
+  min-width: 0;
+}
+.railMember[data-owner="true"] {
+  background: linear-gradient(115deg, #f8fffe, #dcf6ef);
+  border-color: #bfeae1;
+}
+.railAvatar {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  position: relative;
+  background: linear-gradient(145deg, #8a78fa, #453aab);
+  color: white;
+  box-shadow: 0 0 0 3px white;
+  border-radius: 50%;
+  font-weight: 800;
+  overflow: hidden;
+}
+.railMember[data-owner="true"] .railAvatar {
+  background: linear-gradient(145deg, #15b6a3, #076257);
+}
+.railAvatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.railMember strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+.railMember small,
+.memberRail > small {
+  font-size: 11px;
+  color: #556481;
+}
+.teamSpace .railMember [data-grip] {
+  touch-action: none;
+  cursor: grab;
+  padding: 7px 4px;
+  min-height: 40px;
+  color: #526282;
+  background: #ffffffa8;
+}
+.railCount {
+  grid-column: 1/-1;
+  border-top: 1px solid #15285815;
+  padding-top: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334d77;
+}
+.railMember[data-from="true"] {
+  opacity: 0.42;
+}
+.railMember[data-target="true"] {
+  border: 2px dashed #5044c3;
+  background: #e8e4ff;
+}
+.railMember b {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: #5144c5;
+  color: white;
+  font-size: 11px;
+}
+.railGhost {
+  pointer-events: none;
+  position: fixed;
+  z-index: 1000;
+  transform: translate(-50%, -115%) rotate(-3deg);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px #18254c42;
+  padding: 14px 24px;
+  color: white;
+  background: #4438b3;
+  font-size: 14px;
+}
+@media (max-width: 500px) {
+  .railTitle strong {
+    font-size: 13px;
+  }
+  .railTitle > svg {
+    display: none;
+  }
+  .teamSpace .railTitle button {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .railTitle {
+    gap: 4px;
+  }
+  .railTitle small {
+    padding: 3px 5px;
+  }
+  .railMember {
+    flex-basis: min(245px, 92%);
+    gap: 6px;
+    padding: 12px 8px;
+  }
+}

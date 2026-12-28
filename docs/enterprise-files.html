@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدار | آپلود فایل با پیشرفت واقعی</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+<style>header{background:radial-gradient(ellipse at 12% 110%,#098b83,transparent 58%),linear-gradient(120deg,#5546c7,#18254c)}main section:last-child{grid-column:1/-1;border-top:4px solid #087968}li{margin-block:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}progress{width:100%;accent-color:#5145c5}</style>
+</head>
+<body>
+<nav><strong>◈ مدار / فایل‌ها</strong><a href="http://localhost:4311/customer/files/">کاربر</a><a href="http://localhost:4311/admin/files/">مدیر</a><a href="http://localhost:4311/pwa/files/">همراه</a></nav>
+<header><small dir="ltr">MADAR · FILE UPLOADER</small><h1>از انتخاب فایل تا تأیید سرور</h1><p>صف ارسال در هر سه پنل مشترک است. هر حساب فقط فایل‌های خودش را می‌بیند و کاربر با همان حساب در وب و همراه به فایل‌هایش دسترسی دارد.</p></header>
+<main>
+<section><h2><span>۰۱</span>راهنمای کاربر</h2>
+<ol><li>در بخش فایل‌ها، یک یا چند فایل انتخاب کنید یا روی کادر رها کنید. ارسال خودکار است و سه فایل هم‌زمان منتقل می‌شوند.</li>
+<li>سقف هر فایل ۱۰ و فضای حساب ۱۰۰ مگابایت است. فایل خالی پذیرفته نمی‌شود.</li>
+<li>در حین انتقال می‌توانید ارسال را لغو کنید. تلاش مجدد انتقال را از ابتدا با همان شناسه شروع می‌کند. خروج از صفحه انتقال‌های فعال را متوقف می‌کند.</li>
+<li>پاک‌کردن سوابق فقط صف محلی را تمیز می‌کند. برای حذف واقعی از دکمهٔ سطل زباله در فهرست فایل‌های ذخیره‌شده استفاده کنید.</li></ol></section>
+<section><h2><span>۰۲</span>درصد دقیقاً چه چیزی را می‌سنجد؟</h2>
+<p>مثال آموزشی برای ۳ مگابایت ارسالی از فایل ۴ مگابایتی</p>
+<progress max="4" value="3" aria-label="مثال پیشرفت ۷۵ درصد"></progress>
+<strong>۷۵٪ ارسال شده</strong>
+<p>بدنهٔ درخواست مستقیماً File است. Axios تعداد بایت‌های ارسال‌شده را از onUploadProgress می‌گیرد و مقدار زیر بدون زمان‌سنج روی کارت نمایش داده می‌شود.</p>
+<pre dir="ltr">Math.floor(100 * loaded / file.size)</pre>
+<p>۱۰۰٪ به معنی پایان ارسال از مرورگر است. تنها پس از دریافت رسید معتبر با شناسه، نام و اندازهٔ یکسان، وضعیت «ذخیره شد» ثبت می‌شود. در شبکهٔ محلی فایل کوچک ممکن است مستقیماً به ۱۰۰٪ برسد.</p></section>
+<section><h2><span>۰۳</span>استفاده مجدد در React</h2>
+<p>کامپوننت عمومی در libs/enterprise/ui/FileUploader.tsx صف و لغو را مدیریت می‌کند. آداپتور در data/files.ts و صفحهٔ خصوصی در features/files قرار دارند.</p>
+<pre dir="ltr">const api = filesApi(scope)
+&lt;FileUploader
+  maxBytes={limit}
+  upload={api.upload}
+  onUploaded={reload}
+  onUncertain={reload}
+/&gt;</pre>
+<p>برای مقصد دیگر تابع upload را با ورودی‌های فایل، شناسه، AbortSignal و تابع گزارش بایت جایگزین کنید. در قطع ارتباط، فهرست سرور را تازه کنید چون ممکن است رسید به مرورگر نرسیده باشد.</p></section>
+<section><h2><span>۰۴</span>قرارداد و آزمون</h2>
+<pre dir="ltr">/api/v1/{customer|admin}/files
+GET    /                 → list
+PUT    /{id}?name=...    → receipt
+GET    /{id}             → attachment
+DELETE /{id}             → 204
+X-Madar: 1</pre>
+<p>API دات‌نت هویت را از نشست می‌گیرد. SqliteUserFiles در تراکنش، سهمیه و شناسه را بررسی می‌کند. محتوا در جدول UserFiles ذخیره و به شکل پیوست دانلود می‌شود. اسکن بدافزار در این نسخه وجود ندارد.</p>
+<pre dir="ltr">npm run build:enterprise
+npm run test:enterprise
+dotnet test server/Madar.slnx</pre>
+<p>برای آزمون دستی سرعت آپلود را در Network مرورگر محدود و یک فایل چندمگابایتی انتخاب کنید. پیشرفت میانی، لغو، تلاش مجدد و تطابق فایل دانلودی را بررسی کنید.</p></section>
+<section><div class="row"><h2><span>۰۵</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div>
+<blockquote>طراحی فیچر یا کامپوننت به انتخاب کارشناسی خودت آپلود فایل با نمایش درصد آپلودی واقعی</blockquote></section>
+</main></body></html>

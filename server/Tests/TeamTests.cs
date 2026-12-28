@@ -39,6 +39,23 @@ public sealed class TeamTests : IDisposable
         Assert.Throws<TeamConflict>(() => service.Apply(1, false, project, new(3, "delete")));
     }
     [Fact]
+    public void MemberOrderIsVersionedAndRestricted()
+    {
+        Assign();
+        ProjectCommand move = new(3, "orderMember", Member: 2, Position: 0);
+        Assert.Throws<TeamDenied>(() => service.Apply(2, false, project, move));
+        Assert.Throws<InvalidInput>(() => service.Apply(1, false, project, move with { Member = 3 }));
+        Assert.Throws<InvalidInput>(() => service.Apply(1, false, project, move with { Position = 2 }));
+        service.Apply(1, false, project, move);
+        Assert.Equal(new long[] { 2, 1 }, service.List(2, false).Single().Members.Select(m => m.Id));
+        Assert.Throws<TeamConflict>(() => service.Apply(1, false, project, move));
+        service.Apply(3, true, project, move with { Version = 4, Position = 1 });
+        var saved = db.Load(project);
+        Assert.Equal(new long[] { 1, 2 }, saved.Members);
+        Assert.Equal(1, saved.Owner);
+        Assert.Equal(2, saved.Tasks.Single().Data.Assignee);
+    }
+    [Fact]
     public void ReorderAndTransfer()
     {
         Assign();

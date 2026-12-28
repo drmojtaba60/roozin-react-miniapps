@@ -1,0 +1,194 @@
+.fileLibrary {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 980px;
+  margin-inline: auto;
+}
+.fileHero,
+.fileRow,
+.fileHeading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.fileHero {
+  border-radius: 26px;
+  padding: clamp(20px, 4vw, 36px);
+  color: white;
+  background:
+    radial-gradient(ellipse at 5% 110%, #0d9488, transparent 58%),
+    linear-gradient(120deg, #5546c7, #18254c);
+  flex-wrap: wrap;
+}
+.fileHero > svg,
+.fileDrop svg,
+.fileRow > svg {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: #ffffff25;
+  padding: 12px;
+}
+.fileHero h1 {
+  font-size: 23px;
+  font-weight: 800;
+  color: white;
+  margin: 0;
+}
+.fileHero p {
+  font-size: 13px;
+  color: #e0e7ff;
+  margin: 3px 0;
+}
+.fileHero div:last-child {
+  margin-inline-start: auto;
+  min-width: 40%;
+  font-size: 13px;
+}
+.fileHero progress,
+.fileUploader progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 8px;
+  accent-color: #18ab91;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.fileUploader,
+.fileArchive {
+  min-width: 0;
+  background: white;
+  border-radius: 24px;
+  padding: clamp(12px, 2.4vw, 24px);
+  border: 1px solid #e3e7f2;
+  color: #1d2b4d;
+  box-shadow: 0 12px 30px #21315a08;
+}
+.fileUploader .fileDrop {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 2px dashed #c3c6ee;
+  background: linear-gradient(120deg, #f6f7ff, #f2fbfb);
+  padding: 26px 8px;
+  border-radius: 20px;
+  color: #263054;
+  font-size: 17px;
+}
+.fileDrop > * {
+  pointer-events: none;
+}
+.fileDrop svg,
+.fileRow > svg {
+  background: #e8e8ff;
+  color: #564acb;
+}
+.fileDrop span {
+  background: #5145c5;
+  color: white;
+  border-radius: 14px;
+  padding: 9px 23px;
+  font-size: 14px;
+  margin-top: 6px;
+}
+.fileUploader .fileDrop:is(:hover, [data-hover="true"]) {
+  background: #e3faf6;
+  border-color: #0f9884;
+}
+.fileHeading {
+  flex-wrap: wrap;
+  font-size: 15px;
+  gap: 8px;
+}
+.fileUploader .fileHeading {
+  margin-top: 20px;
+}
+.fileHeading button,
+.fileRow button,
+.fileRow a {
+  background: #f1f3fc;
+  color: #413ab0;
+  border-radius: 12px;
+  padding: 9px;
+  display: inline-flex;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.fileHeading button {
+  margin-inline-start: auto;
+}
+.fileRow button:last-child {
+  color: #ae385d;
+  background: #fff2f5;
+}
+.fileRow {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e9edf4;
+  font-size: 13px;
+}
+.fileRow > svg {
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+}
+.fileRow > div {
+  flex: 1;
+  min-width: 0;
+}
+.fileRow bdi {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  text-align: right;
+}
+.fileRow small,
+.fileDrop small,
+.fileHeading small,
+.fileArchive p {
+  display: block;
+  color: #637290;
+  font-size: 12px;
+  font-weight: 400;
+  margin-block: 4px;
+}
+.fileRow[data-state="done"] > svg {
+  background: #def7ef;
+  color: #057960;
+}
+.fileRow:is([data-state="failed"], [data-state="invalid"]) small,
+.fileArchive [role="alert"] {
+  color: #b31d45;
+}
+.fileRow progress {
+  accent-color: #6554dc;
+}
+.fileRow[data-state="done"] progress {
+  accent-color: #079877;
+}
+@media (max-width: 550px) {
+  .fileHero div:last-child {
+    width: 100%;
+  }
+  .fileRow {
+    gap: 6px;
+  }
+  .fileRow > svg {
+    display: none;
+  }
+  .fileRow small {
+    font-size: 11px;
+  }
+  .fileRow button,
+  .fileRow a {
+    padding: 7px;
+  }
+  .fileUploader .fileDrop {
+    font-size: 15px;
+  }
+}

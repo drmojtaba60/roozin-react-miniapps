@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدار | مدیریت اعضای تیم</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+<style>header{background:radial-gradient(ellipse at 18% 110%,#098675,transparent 58%),linear-gradient(120deg,#5947ca,#18254c)}main section:last-child{grid-column:1/-1;border-top:4px solid #087968}li{margin-block:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}ol{padding-right:20px}</style>
+</head>
+<body>
+<nav><strong>◈ مدار / اعضای تیم</strong><a href="enterprise-team.html">پروژه‌ها</a><a href="http://localhost:4311/admin/team/">مدیر</a><a href="http://localhost:4311/customer/team/">کاربر</a><a href="http://localhost:4311/pwa/team/">همراه</a></nav>
+<header><small dir="ltr">MADAR · TEAM MEMBERS</small><h1>اعضای پروژه در یک نگاه</h1><p>روی هر کارت، تصویر یا حروف اول نام، نقش عضو و تعداد تسک‌های باز را ببینید. شمارنده همهٔ کارهای ناتمام آن عضو را در پروژه نشان می‌دهد و مستقل از فیلترهای برد است.</p></header>
+<main><section><h2><span>۰۱</span>مدیریت اعضا</h2>
+<ol><li>در بخش پروژه‌ها و تسک‌ها، پروژه را انتخاب کنید. از مدیریت اعضا با ایمیل دقیق حساب موجود فرد را اضافه کنید. مدیر سامانه امکان جست‌وجو در کاربران را نیز دارد.</li><li>برای خروج عضو ابتدا مسئولیت تسک‌های او، از جمله کارهای تکمیل‌شده، را بردارید یا انتقال دهید. مالک قابل حذف نیست.</li><li>کارت‌ها را با انگشت یا ماوس بکشید. اگر ردیف از صفحه پهن‌تر باشد دکمه‌های پیمایش ظاهر می‌شوند.</li></ol></section>
+<section><h2><span>۰۲</span>تغییر ترتیب</h2>
+<p>مالک پروژه و مدیر سامانه دستگیرهٔ کارت‌ها را می‌بینند. دستگیره را با لمس یا ماوس روی جایگاه مشخص‌شده رها کنید. نزدیک لبهٔ ردیف مکث کنید تا به مقصد دورتر برسید. رها کردن بیرون ردیف تغییر را لغو می‌کند.</p>
+<p>با کلید Tab به دستگیره بروید. کلید چپ عضو را به جایگاه بعدی و کلید راست به جایگاه قبلی می‌برد. ترتیب بلافاصله برای پروژه ذخیره می‌شود. نقش‌ها و مسئولیت‌ها ثابت می‌مانند.</p></section>
+<section><h2><span>۰۳</span>پیاده‌سازی</h2>
+<p>MemberRail با Pointer Events و ثبت اشاره‌گر، کشیدن کارت و دستگیره را تفکیک می‌کند. پیمایش لمسی بومی است. تصویر فقط برای مدیر یا اعضای همان پروژه از مسیر مجاز دریافت می‌شود.</p>
+<pre dir="ltr">GET /api/v1/{scope}/projects/{id}/members/{memberId}/avatar
+PUT /api/v1/{scope}/projects/{id}
+{"action":"orderMember","member":2,
+ "position":0,"version":3}</pre>
+<p>جایگاه از صفر شروع می‌شود. Teams مجوزها را بررسی می‌کند. TeamProject ترتیب شناسه‌ها را در Members تغییر می‌دهد و SQLite نسخهٔ پروژه را کنترل می‌کند. در خطای ۴۰۹، ترتیب جدید را بررسی و دوباره اقدام کنید.</p></section>
+<section><h2><span>۰۴</span>بررسی پذیرش</h2>
+<p>در یک پروژهٔ شش‌نفره پیمایش، تغییر جای دو نفر، ماندگاری بعد از بازخوانی و غیرفعال بودن مرتب‌سازی برای عضو عادی را بررسی کنید.</p>
+<pre dir="ltr">npm run build:enterprise
+npm run test:enterprise
+dotnet test server/Madar.slnx</pre></section>
+<section><div class="row"><h2><span>۰۵</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div>
+<blockquote>مدیریت اعضای تیم (لیست اعضای تیم بصورت اسلایدی و قابل تاچینگ و جابجایی با موس درگ و دروپ)</blockquote></section>
+</main></body></html>

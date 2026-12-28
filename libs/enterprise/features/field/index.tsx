@@ -8,8 +8,11 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useShop } from "../../data/store";
+import { Community } from "../../ui/Community";
+import { HomeSlides } from "../../ui/HomeSlides";
 import { Shell, Ticket, useRoute } from "../../shell";
 import {
+  CloudUpload,
   Kanban,
   CalendarHeart,
   CalendarDays,
@@ -24,15 +27,18 @@ const pages = [
   "profile",
   "appointments",
   "events",
+  "files",
   "team",
 ] as const;
 export default function Field({
   account,
   gallery,
   appointments,
+  files,
   team,
 }: {
   account: React.ReactNode;
+  files: React.ReactNode;
   team: React.ReactNode;
   gallery: React.ReactNode;
   appointments: (personal: boolean) => React.ReactNode;
@@ -68,6 +74,7 @@ export default function Field({
     ["travel", "در مسیر", Truck],
     ["history", "تاریخچه", History],
     ["gallery", "گالری", Images],
+    ["files", "فایل‌ها", CloudUpload],
     ["team", "تسک‌ها", Kanban],
     ["events", "رویدادها", CalendarHeart],
     ["appointments", "ملاقات‌ها", CalendarDays],
@@ -75,7 +82,9 @@ export default function Field({
   ] as const;
   return (
     <Shell panel="pwa" path={path} go={go} links={links}>
-      {path === "team" ? (
+      {path === "files" ? (
+        files
+      ) : path === "team" ? (
         team
       ) : path === "appointments" || path === "events" ? (
         appointments(path === "events")
@@ -85,6 +94,7 @@ export default function Field({
         account
       ) : (
         <>
+          {path === "dispatch" && <HomeSlides panel="pwa" />}
           <div className="dispatch">
             <small className="flex items-center gap-2">
               {online ? <Wifi /> : <WifiOff />}
@@ -168,6 +178,7 @@ export default function Field({
               </div>
             )}
           </div>
+          {path === "dispatch" && <Community />}
         </>
       )}
       <footer>

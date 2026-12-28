@@ -18,6 +18,14 @@ npm run preview:enterprise
 
 ## تقویم شخصی
 
+[مدیریت نظرات کاربران و دربارهٔ ما](docs/enterprise-community.html) در مسیر `/admin/community/`
+
+[اسلایدشوی خانه](docs/enterprise-slides.html) با مدیریت در `/admin/slides/` و نمایش در خانهٔ وب و همراه
+
+[آپلود فایل با درصد واقعی و مدیریت فایل‌های خصوصی](docs/enterprise-files.html) در مسیر `files/` هر سه پنل
+
+[مدیریت اعضای تیم و تغییر ترتیب کارت‌ها](docs/enterprise-team-members.html)
+
 [مدیریت پروژه‌ها، اعضا و تسک‌های تیم](docs/enterprise-team.html) در مسیر `team/` هر سه پنل
 
 [قرارهای ملاقات](docs/enterprise-appointments.html) · [رویدادهای شخصی](docs/enterprise-events.html)

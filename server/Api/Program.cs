@@ -16,6 +16,15 @@ store.Initialize();
 var gallery = new SqliteGallery(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
 gallery.Initialize(demo ? Path.Combine(builder.Environment.ContentRootPath, "../../public/views") : null);
 builder.Services.AddSingleton<IGallery>(gallery);
+var userFiles = new SqliteUserFiles(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
+userFiles.Initialize();
+builder.Services.AddSingleton<IUserFiles>(userFiles);
+var homeSlides = new SqliteHomeSlides(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
+homeSlides.Initialize(demo);
+builder.Services.AddSingleton<IHomeSlides>(homeSlides);
+var community = new SqliteCommunity(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
+community.Initialize(demo);
+builder.Services.AddSingleton<ICommunity>(community);
 var hasher = new PasswordHasher<string>();
 if (demo)
 {
@@ -97,8 +106,11 @@ api.MapGet("/health", () => Results.Ok(new { status = "ok", demo }));
 foreach (var role in roles)
 {
     var group = api.MapGroup("/" + role);
+    group.MapUserFiles(role);
     var projects = group.MapGroup("/projects").RequireAuthorization(role);
     projects.MapGet("", (ClaimsPrincipal user, Teams service) => service.List(Id(user), role == "admin"));
+    projects.MapGet("/{id:long}/members/{memberId:long}/avatar", (long id, long memberId, ClaimsPrincipal user, Teams service) =>
+        service.Avatar(Id(user), role == "admin", id, memberId) is byte[] photo ? Results.File(photo, "image/jpeg") : Results.NotFound());
     projects.MapPost("", (ProjectName input, ClaimsPrincipal user, Teams service) => Results.Ok(service.Create(Id(user), input.Name)));
     projects.MapPut("/{id:long}", (long id, ProjectCommand command, ClaimsPrincipal user, Teams service) =>
     {
@@ -162,6 +174,21 @@ me.MapPost("/avatar", async (int version, HttpRequest request, ClaimsPrincipal u
     await photo.CopyToAsync(stream, ct);
     return Results.Ok(service.SetPhoto(Id(user), version, stream.ToArray()));
 });
+api.MapCommunity();
+var slidesAdmin = api.MapGroup("/admin/slides").RequireAuthorization("admin");
+slidesAdmin.MapGet("", (IHomeSlides db) => db.Read());
+slidesAdmin.MapPut("", (SlideDeck deck, IHomeSlides db) =>
+{
+    try { db.Save(deck); return Results.NoContent(); }
+    catch (SlideConflict e) { return Results.Problem(statusCode: 409, detail: e.Message); }
+});
+foreach (var panel in new[] { "customer", "pwa" })
+{
+    var published = api.MapGroup("/home/" + panel + "/slides");
+    published.MapGet("", (IHomeSlides db) => db.Read(panel));
+    published.MapGet("/{id:long}", (long id, IHomeSlides db) =>
+        db.PublishedImage(panel, id) is byte[] data ? Results.File(data, "image/webp") : Results.NotFound());
+}
 var admin = api.MapGroup("/admin/users").RequireAuthorization("admin");
 admin.MapGet("", (string? q, int? page, int? size, Profiles service) => service.Search(q, page ?? 1, size ?? 12));
 admin.MapGet("/{id:long}", (long id, Profiles service) => service.Get(id));

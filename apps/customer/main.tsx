@@ -6,12 +6,18 @@ import { lazy, Suspense } from "react";
 const Account = lazy(
   () => import("../../libs/enterprise/features/profile/Profile"),
 );
+const Files = lazy(() => import("../../libs/enterprise/features/files"));
 const Team = lazy(() => import("../../libs/enterprise/features/team"));
 const Appointments = lazy(
   () => import("../../libs/enterprise/features/appointments"),
 );
 createRoot(document.getElementById("root")!).render(
   <App
+    files={
+      <Suspense fallback={<p>دریافت فایل‌ها…</p>}>
+        <Files scope="customer" />
+      </Suspense>
+    }
     team={
       <Suspense fallback={<p>دریافت پروژه‌ها…</p>}>
         <Team scope="customer" mobile={false} />

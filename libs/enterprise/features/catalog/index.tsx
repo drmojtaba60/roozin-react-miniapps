@@ -1,3 +1,5 @@
+import { Community } from "../../ui/Community";
+import { HomeSlides } from "../../ui/HomeSlides";
 import { useState } from "react";
 import {
   Store,
@@ -16,7 +18,13 @@ import { Shell, Ticket, useRoute } from "../../shell";
 import { useShop } from "../../data/store";
 import { products, money, total } from "../../data/model";
 const art = [Headphones, Watch, Keyboard, Speaker, LampDesk, Camera];
-import { Kanban, CalendarHeart, CalendarDays, UserRound } from "lucide-react";
+import {
+  CloudUpload,
+  Kanban,
+  CalendarHeart,
+  CalendarDays,
+  UserRound,
+} from "lucide-react";
 const pages = [
   "browse",
   "cart",
@@ -24,14 +32,17 @@ const pages = [
   "profile",
   "appointments",
   "events",
+  "files",
   "team",
 ] as const;
 export default function Catalog({
   account,
   appointments,
+  files,
   team,
 }: {
   account: React.ReactNode;
+  files: React.ReactNode;
   team: React.ReactNode;
   appointments: (personal: boolean) => React.ReactNode;
 }) {
@@ -86,13 +97,16 @@ export default function Catalog({
         [pages[0], "ویترین", Store],
         ["cart", "سبد خرید · " + count.toLocaleString("fa"), ShoppingBag],
         ["orders", "سفارش‌های من", Package],
+        ["files", "فایل‌ها", CloudUpload],
         ["team", "پروژه‌ها و تسک‌ها", Kanban],
         ["events", "رویدادهای شخصی", CalendarHeart],
         ["appointments", "قرارهای من", CalendarDays],
         ["profile", "پروفایل من", UserRound],
       ]}
     >
-      {path === "team" ? (
+      {path === "files" ? (
+        files
+      ) : path === "team" ? (
         team
       ) : path === "appointments" || path === "events" ? (
         appointments(path === "events")
@@ -102,16 +116,27 @@ export default function Catalog({
         <>
           {path === "browse" ? (
             <>
-              <div className="showcase">
-                <small>مجموعهٔ منتخب مدار</small>
-                <h1>برای میز کار شما</h1>
-                <p>صدا، تصویر و ابزارهای روزمره</p>
-                <button onClick={() => go("cart")}>
-                  <ShoppingBag />
-                  سبد خرید · {count.toLocaleString("fa")}
-                </button>
-                <Headphones />
-              </div>
+              <HomeSlides
+                panel="customer"
+                fallback={
+                  <div className="showcase">
+                    <small>مجموعهٔ منتخب مدار</small>
+                    <h1>برای میز کار شما</h1>
+                    <p>صدا، تصویر و ابزارهای روزمره</p>
+                    <button onClick={() => go("cart")}>
+                      <ShoppingBag />
+                      سبد خرید · {count.toLocaleString("fa")}
+                    </button>
+                    <Headphones />
+                  </div>
+                }
+                action={
+                  <button onClick={() => go("cart")}>
+                    <ShoppingBag />
+                    سبد خرید · {count.toLocaleString("fa")}
+                  </button>
+                }
+              />
               <div className="flex flex-wrap gap-2 items-center my-6">
                 <input
                   className="grow"
@@ -150,6 +175,7 @@ export default function Catalog({
                 })}
                 {!rows.length && "کالایی پیدا نشد."}
               </div>
+              <Community />
             </>
           ) : path === "cart" ? (
             <div className="grid gap-4">

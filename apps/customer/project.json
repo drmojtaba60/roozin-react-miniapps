@@ -3,6 +3,7 @@
   "projectType": "application",
   "tags": ["scope:customer", "type:app"],
   "implicitDependencies": [
+    "commerce-files",
     "commerce-team",
     "commerce-appointments",
     "commerce-catalog",

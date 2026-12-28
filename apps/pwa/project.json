@@ -3,6 +3,7 @@
   "projectType": "application",
   "tags": ["scope:pwa", "type:app"],
   "implicitDependencies": [
+    "commerce-files",
     "commerce-team",
     "commerce-appointments",
     "commerce-field",

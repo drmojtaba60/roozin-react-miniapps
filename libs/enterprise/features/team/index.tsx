@@ -30,6 +30,7 @@ import {
   type Project,
   type Command,
 } from "../../data/team";
+import { MemberRail } from "./MemberRail";
 import { Dialog, type Mode } from "./Dialog";
 import "./team.css";
 const fa = (n: number) => n.toLocaleString("fa");
@@ -273,6 +274,17 @@ function Boards({
                 </button>
               )}
             </div>
+            <MemberRail
+              key={p.id}
+              project={p}
+              actor={actor}
+              scope={scope}
+              busy={busy || loading}
+              manage={() => open({ kind: "people", project: p })}
+              reorder={(member, position) =>
+                void change({ action: "orderMember", member, position })
+              }
+            />
             <div className="teamProgress">
               <span>
                 {fa(completed)} از {fa(p.tasks.length)} انجام شده

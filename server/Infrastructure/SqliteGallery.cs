@@ -107,8 +107,8 @@ public sealed class SqliteGallery(string file) : IGallery
     public void Delete(long id, int version)
     {
         using var db = Open(); using var cmd = db.CreateCommand();
-        cmd.CommandText = "DELETE FROM Gallery WHERE Id=$id AND Version=$v";
+        cmd.CommandText = "DELETE FROM Gallery WHERE Id=$id AND Version=$v; SELECT changes();";
         cmd.Parameters.AddWithValue("$id", id); cmd.Parameters.AddWithValue("$v", version);
-        if (cmd.ExecuteNonQuery() != 1) throw new GalleryConflict();
+        if ((long)cmd.ExecuteScalar()! != 1) throw new GalleryConflict();
     }
 }

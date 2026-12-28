@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدار | صدای کاربران و دربارهٔ ما</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css">
+<script defer src="enterprise-assets/guide.js"></script>
+<style>header{background:radial-gradient(circle at 18% 110%,#bf6d43,transparent 58%),linear-gradient(120deg,#752f44,#341525)}main section:last-child{grid-column:1/-1;border-top:4px solid #ba6849}li{margin-block:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}ol{padding-right:20px}</style>
+</head>
+<body>
+<nav><strong>◈ مدار / صدای کاربران</strong><a href="http://localhost:4311/admin/community/">مدیریت</a><a href="http://localhost:4311/customer/">فروشگاه</a><a href="http://localhost:4311/pwa/">همراه</a></nav>
+<header><small dir="ltr">MADAR · COMMUNITY</small><h1>از نگاه کاربران</h1><p>نظرهای تأییدشده در کارت‌های نقل‌قول و داستان تیم در فصل‌های تصویری، پایین صفحهٔ خانهٔ وب و همراه نمایش داده می‌شوند.</p></header>
+<main><section><h2><span>۰۱</span>تجربهٔ کاربر</h2>
+<ol><li>در بخش «از نگاه کاربران» روی «نظر من» بزنید و به حساب خود وارد شوید.</li><li>یک تا پنج ستاره انتخاب و تجربه‌تان را در حداکثر ۵۰۰ نویسه بنویسید. اطلاعات خصوصی وارد نکنید.</li><li>هر حساب یک نظر دارد. ویرایش، نظر قبلی را تا تأیید دوباره از دید عموم خارج می‌کند. نام کوچک، امتیاز و متن تأییدشده عمومی هستند.</li><li>امتیاز میانگین فقط از نظرات منتشرشده محاسبه می‌شود. در محیط نمونه، کارت‌های آزمایشی برچسب «نمونه» دارند.</li></ol></section>
+<section><h2><span>۰۲</span>کنترل انتشار</h2>
+<p>در مدیریت «نظرات و درباره ما»، وضعیت را فیلتر کنید. مدیر می‌تواند نظر را منتشر، پنهان یا پس از تأیید حذف کند. متن و ستاره‌های نظر را خود کاربر تعیین می‌کند.</p>
+<p>در برگهٔ «دربارهٔ ما» تا ۱۲ فصل بسازید. عنوان تا ۵۰ و متن تا ۴۰۰ نویسه است. از طرح‌های خورشید، موج و مدار یکی را انتخاب کنید. پیش‌نمایش، ترتیب و وضعیت نمایش را بررسی کنید و «ذخیره و انتشار» را بزنید.</p></section>
+<section><h2><span>۰۳</span>معماری و دسترسی</h2>
+<p>Community و ChapterCard با React و TypeScript پیاده شده‌اند. پیمایش لمسی از CSS Scroll Snap استفاده می‌کند. کلیدهای جهت و دکمه‌ها هم در دسترس‌اند. Axios و Zod ارتباط با API دات‌نت را مدیریت می‌کنند.</p>
+<pre dir="ltr">GET /api/v1/community
+GET | PUT /api/v1/customer/review
+GET /api/v1/admin/community
+PUT /api/v1/admin/community/reviews/{id}?version=1&amp;state=published
+PUT /api/v1/admin/community/about</pre>
+<p>SQLite محلی داده‌ها را در SiteReviews و AboutPage ذخیره می‌کند. نوشتن به نشست مجاز و هدر X-Madar نیاز دارد. در تعارض نسخه، سرور ۴۰۹ برمی‌گرداند. قبل از بازخوانی متن ذخیره‌نشده را نگه دارید.</p></section>
+<section><h2><span>۰۴</span>آزمون پذیرش</h2>
+<p>در وب نظر ثبت کنید، در مدیریت آن را تأیید کنید و در همراه نمایش را بررسی کنید. سپس متن را تغییر دهید و مطمئن شوید نسخهٔ جدید تا زمان تأیید عمومی نیست. در همراه هر دو ردیف را با لمس افقی ورق بزنید.</p>
+<pre dir="ltr">npm run build:enterprise
+npm run test:enterprise
+dotnet test server/Madar.slnx</pre></section>
+<section><div class="row"><h2><span>۰۵</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div>
+<blockquote>مدیریت نظرات کاربران درباره سایت و درباره ما بصورت جذاب و زیبا و بصورت اسلایدی با قابلیت تاچینگ و جذاب و مدرن و متفاوت با بقیه اسلایدها</blockquote></section>
+</main></body></html>

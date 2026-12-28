@@ -24,7 +24,9 @@ const board = z.object({
   owner: id,
   name: z.string(),
   manage: z.boolean(),
-  members: z.array(z.object({ id, name: z.string() })),
+  members: z.array(
+    z.object({ id, name: z.string(), avatarVersion: id.nullish() }),
+  ),
   tasks: z.array(item),
 });
 export type Project = z.infer<typeof board>;
@@ -36,6 +38,7 @@ export type Command =
   | { action: "rename"; name: string }
   | { action: "delete" }
   | { action: "invite"; email: string }
+  | { action: "orderMember"; member: number; position: number }
   | { action: "invite" | "exclude"; member: number }
   | { action: "save"; input: Work; taskId?: string }
   | { action: "remove"; taskId: string }

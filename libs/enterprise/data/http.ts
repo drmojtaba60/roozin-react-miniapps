@@ -63,6 +63,8 @@ export function invalid(): never {
   throw new HttpError("invalid", "ساختار پاسخ سرور معتبر نیست.");
 }
 type RequestOptions<D> = {
+  timeout?: number;
+  headers?: Record<string, string>;
   url: string;
   method?: "GET" | "PUT" | "POST" | "DELETE";
   params?: Record<string, string | number>;

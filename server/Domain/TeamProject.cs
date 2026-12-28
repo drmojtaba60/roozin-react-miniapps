@@ -24,6 +24,12 @@ public record TeamProject(long Id, long Owner, string Name, int Version, List<lo
         if (id == null) Tasks.Add(item);
         else Tasks[Tasks.IndexOf(Find(id.Value))] = item;
     }
+    public void MoveMember(long member, int position)
+    {
+        if (position < 0 || position >= Members.Count || !Members.Remove(member))
+            throw new InvalidInput("عضو یا جایگاه انتخاب‌شده معتبر نیست.");
+        Members.Insert(position, member);
+    }
     public void Move(Guid id, string stage, Guid? before)
     {
         CheckStage(stage);

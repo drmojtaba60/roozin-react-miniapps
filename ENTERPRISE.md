@@ -22,6 +22,8 @@ npm run preview:enterprise
 
 [طراحی فرم‌ها، جداول و صفحات داخلی](docs/enterprise-interiors.html)
 
+[تعریف آدرس پایهٔ سفارشی](docs/enterprise-custom-base-url.html)
+
 [مدیریت سرویس‌های هوش مصنوعی و تنظیمات SQLite](docs/enterprise-providers.html)
 
 [گفتگوی شناور در سه پنل](docs/enterprise-floating-chat.html)

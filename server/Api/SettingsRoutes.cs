@@ -14,6 +14,18 @@ internal static class SettingsRoutes
     public static void AddRuntimeSettings(this IServiceCollection services, string file, bool demo)
     {
         services.AddDataProtection();
+        services.AddHttpClient("custom-llm", client =>
+        {
+            client.Timeout = TimeSpan.FromSeconds(60);
+            client.MaxResponseContentBufferSize = 1024 * 1024;
+        }).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+        {
+            AllowAutoRedirect = false,
+            UseCookies = false,
+            UseProxy = false,
+            PooledConnectionLifetime = TimeSpan.FromMinutes(5),
+            ConnectCallback = ProviderConnection.Connect
+        });
         services.AddSingleton<ISettingsStore>(sp =>
         {
             var protector = sp.GetRequiredService<IDataProtectionProvider>().CreateProtector("Madar.Runtime.v1." + demo);
@@ -31,10 +43,11 @@ internal static class SettingsRoutes
         {
             var settings = sp.GetRequiredService<RuntimeSettings>();
             var cfg = sp.GetRequiredService<IConfiguration>();
-            var http = sp.GetRequiredService<IHttpClientFactory>().CreateClient("llm");
+            var clientName = settings.Selected is { } active && !Allowed(cfg).Contains(active.BaseUrl) ? "custom-llm" : "llm";
+            var http = sp.GetRequiredService<IHttpClientFactory>().CreateClient(clientName);
             var prompt = settings.Get("Chat:SystemPrompt");
             if (settings.Selected is { } p)
-                return p.Enabled && Allowed(cfg).Contains(p.BaseUrl)
+                return p.Enabled
                     ? new ChatModel(http, p.BaseUrl + "/chat/completions", p.Key, p.Model, prompt)
                     : new ChatModel(http, null, null, null);
             return new ChatModel(http, cfg["LLM:Endpoint"], cfg["LLM:ApiKey"], cfg["LLM:Model"], prompt);
@@ -64,10 +77,10 @@ internal static class SettingsRoutes
     }
     private record ModelInfo(string? Id);
     private record ModelList(ModelInfo?[]? Data);
-    private static async Task<IResult> Probe(ProviderForm input, bool discover, RuntimeSettings service, IHttpClientFactory factory, CancellationToken ct)
+    private static async Task<IResult> Probe(ProviderForm input, bool discover, RuntimeSettings service, IHttpClientFactory factory, IConfiguration cfg, CancellationToken ct)
     {
         var provider = service.Prepare(input, discover);
-        using var http = factory.CreateClient("llm");
+        using var http = factory.CreateClient(Allowed(cfg).Contains(provider.BaseUrl) ? "llm" : "custom-llm");
         http.Timeout = TimeSpan.FromSeconds(25);
         var timer = System.Diagnostics.Stopwatch.StartNew();
         try

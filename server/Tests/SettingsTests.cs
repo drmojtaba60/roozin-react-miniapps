@@ -37,7 +37,10 @@ public sealed class SettingsTests : IDisposable
         Assert.False(Read().Selected!.Enabled);
         Assert.Throws<InvalidInput>(() => settings.Change(new(5, "select", second.Id), 1));
         Assert.Throws<InvalidInput>(() => settings.Prepare(form with { Id = second.Id, BaseUrl = "https://other.example", ApiKey = "" }));
-        Assert.Throws<InvalidInput>(() => settings.Prepare(form with { BaseUrl = "https://unlisted.example" }));
+        var custom = form with { Id = second.Id, BaseUrl = "https://unlisted.example:8443/api/v1/", ApiKey = "new-token" };
+        settings.Change(new(5, "save", Provider: custom), 1);
+        Assert.Equal("https://unlisted.example:8443/api/v1", Read().Selected!.BaseUrl);
+        Assert.Equal("new-token", Read().Selected!.Key);
         Assert.Throws<InvalidInput>(() => settings.Prepare(form with { Model = "unknown" }));
     }
 
@@ -55,6 +58,18 @@ public sealed class SettingsTests : IDisposable
         settings.Change(new(2, "set", Setting: new("flag", "boolean", "false")), 1);
         Assert.Equal("false", Read().Get("FLAG"));
     }
+    [Theory]
+    [InlineData("http://models.example")]
+    [InlineData("https://user@models.example")]
+    [InlineData("https://models.example/?key=x")]
+    [InlineData("https://models.example/v1#part")]
+    [InlineData("https://localhost:5566")]
+    [InlineData("https://127.0.0.1")]
+    [InlineData("https://[::ffff:10.1.2.3]")]
+    [InlineData("https://169.254.169.254")]
+    public void RejectsUnsafeCustomUrls(string url) =>
+        Assert.Throws<InvalidInput>(() => Read().Prepare(form with { BaseUrl = url }));
+
     public void Dispose()
     {
         using var db = new Microsoft.Data.Sqlite.SqliteConnection(new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder { DataSource = file, DefaultTimeout = 5 }.ToString());

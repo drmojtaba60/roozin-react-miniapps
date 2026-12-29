@@ -28,10 +28,7 @@ public sealed class RuntimeSettings(ISettingsStore store, Func<string, string?> 
     public Provider Prepare(ProviderForm input, bool discover = false)
     {
         var old = input.Id is null ? null : State.Providers.SingleOrDefault(p => p.Id == input.Id) ?? throw new KeyNotFoundException();
-        var url = input.BaseUrl?.Trim().TrimEnd('/');
-        if (string.IsNullOrEmpty(url) || !Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme != "https" ||
-            uri.UserInfo != "" || uri.Query != "" || uri.Fragment != "" || !allowed.Contains(url))
-            throw new InvalidInput("آدرس پایه باید در فهرست مجاز سرور باشد.");
+        var url = ProviderAddress.Validate(input.BaseUrl, allowed);
         var key = string.IsNullOrWhiteSpace(input.ApiKey) ? old?.BaseUrl == url ? old.Key : null : input.ApiKey.Trim();
         if (string.IsNullOrEmpty(key) || key.Length > 4096 || key.Any(c => c < '!' || c > '~'))
             throw new InvalidInput("کلید معتبر لازم است. هنگام تغییر آدرس، کلید را دوباره وارد کنید.");

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدار | آدرس سفارشی</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css"><script defer src="enterprise-assets/guide.js"></script>
+<style>header{background:linear-gradient(120deg,#137572,#172649)}main section:last-child{grid-column:1/-1}</style>
+<nav><strong>مدار · اتصال سرویس</strong><a href="http://localhost:4311/admin/settings/">تنظیمات</a><a href="enterprise-providers.html">راهنمای سرویس‌ها</a></nav>
+<header><small>MADAR / BASE URL</small><h1>تغییر مقصد مدل از پنل</h1><p>سرویس عمومی را بدون تغییر فایل تنظیمات یا توقف برنامه اضافه کنید.</p></header>
+<main><section><h2>۱ · اتصال</h2><p>کارت را باز کنید یا افزودن را بزنید. نشانی پایه مانند <bdi>https://models.example.com/api/v1</bdi> را تایپ کنید. مسیرهای models و chat/completions را به انتهای آن اضافه نکنید. پیشنهادهای فهرست اختیاری‌اند.</p></section>
+<section><h2>۲ · تغییر مقصد</h2><p>کلید مخصوص مقصد جدید را وارد کنید. مدل‌های قبلی برای ویرایش باقی می‌مانند. سازگاری مدل را با فهرست سرویس جدید و تست زنده بررسی کنید. پس از ذخیره، پرووایدر منتخب در درخواست بعدی اعمال می‌شود.</p></section>
+<section><h2>۳ · جزئیات فنی</h2><p>ProviderAddress قالب HTTPS را کنترل می‌کند. ProviderConnection در زمان اتصال DNS را بررسی می‌کند و مستقیماً به همان نشانی‌های عمومی وصل می‌شود. تغییر مسیر خودکار و پروکسی برای مقصد سفارشی خاموش هستند. مقاصد داخلی فقط از مسیر تنظیمات مورد اعتماد سرور قابل استفاده‌اند.</p></section>
+<section><div class="row"><h2>پرامپت توسعه</h2><button>کپی پرامپت</button></div><blockquote>حالا امکان تعریف و ویرایش Base URL دلخواه برای پرووایدرهای هوش مصنوعی رو هم از داخل پنل ادمین اضافه بکن که برای اضافه کردن پرووایدر جدید نیازی به تغییر appsettings و ریستارت سرور نباشه</blockquote></section></main></html>

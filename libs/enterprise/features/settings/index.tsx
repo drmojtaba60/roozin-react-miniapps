@@ -281,24 +281,39 @@ function Center() {
                 </label>
                 <label>
                   آدرس پایه · Base URL
-                  <select
+                  <input
+                    type="url"
+                    list="provider-addresses"
+                    required
+                    maxLength={2048}
+                    autoComplete="off"
+                    placeholder="https://models.example.com/v1"
                     dir="ltr"
                     value={draft.baseUrl}
                     onChange={(e) => {
                       patch({
                         baseUrl: e.target.value,
                         apiKey: "",
-                        models: [],
-                        model: "",
                       });
                       offer([]);
                       type("");
                     }}
-                  >
-                    {config.allowed.map((url) => (
-                      <option key={url}>{url}</option>
+                  />
+                  <datalist id="provider-addresses">
+                    {[
+                      ...new Set([
+                        ...config.allowed,
+                        ...config.providers.map((p) => p.baseUrl),
+                      ]),
+                    ].map((url) => (
+                      <option key={url} value={url} />
                     ))}
-                  </select>
+                  </datalist>
+                  <small>
+                    آدرس عمومی HTTPS را وارد یا از پیشنهادها انتخاب کنید. مسیر
+                    نهایی مدل‌ها و چت خودکار اضافه می‌شود. برای تغییر مقصد، کلید
+                    را دوباره وارد کنید.
+                  </small>
                 </label>
                 <label>
                   کلید اتصال · API Key

@@ -95,7 +95,7 @@ export default function Field({
     ["profile", "پروفایل من", UserRound],
   ] as const;
   return (
-    <Shell panel="pwa" path={path} go={go} links={links}>
+    <Shell chat={chat} panel="pwa" path={path} go={go} links={links}>
       {path === "products" ? (
         <Suspense fallback={<p>دریافت محصولات…</p>}>
           <Products />

@@ -11,6 +11,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { Session } from "../../ui/Session";
+import { useContext } from "react";
+import { DockedChat } from "../../shell";
 import { apiError } from "../../data/http";
 import {
   modelStatus,
@@ -344,8 +346,9 @@ export default function ModelChat({
   panel: "admin" | "customer" | "pwa";
 }) {
   const role = panel === "admin" ? "admin" : "customer";
+  const docked = useContext(DockedChat);
   const [tab, select] = useState<"local" | "model" | "audit" | "history">(
-    "model",
+    docked ? "local" : "model",
   );
   const [thread, open] = useState(() => crypto.randomUUID() as string);
   return (
@@ -359,7 +362,7 @@ export default function ModelChat({
             ["local", "راهنمای خرید", ShoppingBag],
           ] as const
         ).map(([key, label, Icon]) =>
-          key === "audit" && role !== "admin" ? null : (
+          key === "audit" && (role !== "admin" || docked) ? null : (
             <button
               key={key}
               aria-pressed={tab === key}

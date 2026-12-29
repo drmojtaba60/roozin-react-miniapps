@@ -1,5 +1,6 @@
 import {
   useEffect,
+  createContext,
   useRef,
   useState,
   type ReactNode,
@@ -13,6 +14,11 @@ import {
   Search,
   CalendarDays,
   ChevronLeft,
+  MessageCircleMore,
+  Sparkles,
+  Minus,
+  Maximize2,
+  Minimize2,
 } from "lucide-react";
 import { useShop } from "../data/store";
 import { money, lineProduct, states, total, type Order } from "../data/model";
@@ -37,7 +43,98 @@ export function useRoute<T extends string>(panel: Panel, keys: readonly T[]) {
   }
   return { path, go };
 }
+export const DockedChat = createContext(false);
+function ChatDock({ children }: { children: ReactNode }) {
+  const [mode, setMode] = useState<"idle" | "collapsed" | "open" | "large">(
+    "idle",
+  );
+  const visible = mode === "open" || mode === "large";
+  const trigger = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLElement>(null);
+  function minimize() {
+    setMode("collapsed");
+    trigger.current?.focus({ preventScroll: true });
+  }
+  useEffect(() => {
+    if (!visible) return;
+    const node = box.current!;
+    node.focus({ preventScroll: true });
+    const viewport = window.visualViewport;
+    function resize() {
+      if (!viewport) return;
+      node.style.setProperty("--view", viewport.height + "px");
+      node.style.setProperty(
+        "--lift",
+        Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + "px",
+      );
+    }
+    resize();
+    viewport?.addEventListener("resize", resize);
+    viewport?.addEventListener("scroll", resize);
+    return () => {
+      viewport?.removeEventListener("resize", resize);
+      viewport?.removeEventListener("scroll", resize);
+    };
+  }, [visible]);
+  return (
+    <div className="chatDock">
+      <button
+        ref={trigger}
+        className="chatFab"
+        aria-expanded={visible}
+        aria-controls="chatDockWindow"
+        aria-label={visible ? "جمع کردن گفتگو" : "شروع گفتگو با دستیار"}
+        onClick={() => (visible ? minimize() : setMode("open"))}
+      >
+        {visible ? (
+          <Minus />
+        ) : (
+          <>
+            <MessageCircleMore />
+            <Sparkles />
+            <span>گفتگو با دستیار</span>
+          </>
+        )}
+      </button>
+      <section
+        id="chatDockWindow"
+        role="dialog"
+        aria-label="گفتگوی سریع"
+        tabIndex={-1}
+        ref={box}
+        hidden={!visible}
+        data-large={mode === "large"}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            e.stopPropagation();
+            minimize();
+          }
+        }}
+      >
+        <div className="dockBar">
+          <Sparkles />
+          <strong>دستیار مدار</strong>
+          <button
+            aria-label={mode === "large" ? "اندازهٔ معمولی" : "بزرگ کردن گفتگو"}
+            onClick={() => setMode(mode === "large" ? "open" : "large")}
+          >
+            {mode === "large" ? <Minimize2 /> : <Maximize2 />}
+          </button>
+          <button aria-label="کوچک کردن پنجره" onClick={minimize}>
+            <Minus />
+          </button>
+        </div>
+        <div className="dockContent">
+          {mode !== "idle" && (
+            <DockedChat.Provider value={true}>{children}</DockedChat.Provider>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
 export function Shell<T extends string>({
+  chat,
   panel,
   path,
   go,
@@ -45,6 +142,7 @@ export function Shell<T extends string>({
   children,
 }: {
   panel: Panel;
+  chat: ReactNode;
   path: string;
   go: (key: T) => void;
   links: readonly (readonly [T, string, ComponentType])[];
@@ -264,6 +362,7 @@ export function Shell<T extends string>({
             <button onClick={() => go(links[0][0])}>بازگشت</button>
           </div>
         )}
+        {path !== "chat" && <ChatDock>{chat}</ChatDock>}
       </main>
     </div>
   );

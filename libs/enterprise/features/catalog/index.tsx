@@ -101,6 +101,7 @@ export default function Catalog({
   );
   return (
     <Shell
+      chat={chat}
       panel="customer"
       path={path}
       go={go}

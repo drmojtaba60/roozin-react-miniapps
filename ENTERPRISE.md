@@ -22,6 +22,8 @@ npm run preview:enterprise
 
 [طراحی فرم‌ها، جداول و صفحات داخلی](docs/enterprise-interiors.html)
 
+[گفتگوی شناور در سه پنل](docs/enterprise-floating-chat.html)
+
 [گفتگو با مدل و تاریخچهٔ مدیریتی](docs/enterprise-model-chat.html) در مسیر `chat/` هر سه پنل
 
 [دستیار خرید و پشتیبانی مدار](docs/enterprise-assistant.html) در تب راهنمای خرید

@@ -3,6 +3,7 @@
 @import "@fontsource-variable/vazirmatn";
 @import "./workspace.css";
 @import "./interiors.css";
+@import "./dock.css";
 body {
   font-family: "Vazirmatn Variable", sans-serif;
   background: var(--paper);
@@ -48,7 +49,8 @@ svg {
 }
 .shell {
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
+  --sidebar-width: 244px;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   min-height: 100dvh;
 }
 aside,
@@ -211,6 +213,7 @@ h2 {
 }
 @media (max-width: 850px) {
   .shell {
+    --sidebar-width: 0px;
     display: block;
   }
   aside {

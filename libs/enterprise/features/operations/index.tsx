@@ -83,6 +83,7 @@ export default function Operations({
   });
   return (
     <Shell
+      chat={chat}
       panel="admin"
       path={path}
       go={go}

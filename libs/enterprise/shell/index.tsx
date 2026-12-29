@@ -204,7 +204,10 @@ export function Shell<T extends string>({
         "reports",
       ],
     ],
-    ["محتوا و ارتباطات", ["slides", "gallery", "community", "support", "chat"]],
+    [
+      "محتوا و ارتباطات",
+      ["slides", "gallery", "community", "support", "chat", "settings"],
+    ],
     [
       "فضای کار",
       ["team", "appointments", "events", "files", "profile", "users"],

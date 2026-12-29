@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدار | مدیریت سرویس‌های هوش مصنوعی</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css"><script defer src="enterprise-assets/guide.js"></script>
+<style>header{background:radial-gradient(ellipse at 10% 110%,#167f83,transparent 58%),#162745}main section:last-child{grid-column:1/-1;border-top:4px solid #11766c}li{margin-block:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere}blockquote{white-space:pre-line}</style>
+<nav><strong>مدار · مرکز تنظیمات</strong><a href="http://localhost:4311/admin/settings/">تنظیمات</a><a href="http://localhost:4311/admin/chat/">گفتگو</a><a href="enterprise-model-chat.html">تاریخچه</a></nav>
+<header><small>MADAR / AI PROVIDERS</small><h1>انتخاب سرویس برای گفتگو</h1><p>پیکربندی و آزمایش مدل از انتخاب سرویس برای کاربران جداست.</p></header>
+<main><section><h2><span>۰۱</span>راه‌اندازی</h2><ol><li>نام، آدرس مجاز و کلید را وارد کنید. در نسخهٔ نمایشی از کلید واقعی استفاده نکنید.</li><li>مدل‌ها را از سرویس دریافت یا شناسه را دستی وارد کنید. افزودن مدل را بزنید و مدل پیش‌فرض را مشخص کنید.</li><li>تست زنده یک درخواست کوتاه و احتمالاً هزینه‌دار می‌فرستد. زمان پاسخ نمایش داده می‌شود. هیچ پیامی از کاربران برای تست فرستاده نمی‌شود.</li><li>اولین کارت ذخیره‌شده منتخب خواهد شد. برای کارت‌های بعدی از انتخاب برای چت استفاده کنید. کارت تیره منتخب و کادر آبی در حال ویرایش است.</li></ol></section>
+<section><h2><span>۰۲</span>روال تغییر</h2><p>غیرفعال کردن کارت منتخب ارسال بعدی را متوقف می‌کند. پاسخ‌های در حال پردازش لغو نمی‌شوند. راهنمای خرید محلی مستقل است. در صورت تغییر سرویس، ادامهٔ یک گفتگو شامل زمینهٔ قبلی نیز ممکن است به ارائه‌دهندهٔ جدید ارسال شود. تنها سرویس مورد اعتماد انتخاب کنید.</p><p>تا پیش از ثبت نخستین کارت، تنظیمات قبلی LLM در سرور مبنا هستند. مقدار خالی کلید در ویرایش، کلید قبلی همان آدرس را حفظ می‌کند. تغییر آدرس نیازمند ورود کلید جدید است.</p></section>
+<section><h2><span>۰۳</span>آدرس‌های مجاز</h2><p>قرارداد OpenAI-compatible با احراز Bearer و مسیرهای GET /models و POST /chat/completions پشتیبانی می‌شود. تنظیم زیر در appsettings.json فهرست مجاز پیش‌فرض را جایگزین می‌کند. آدرس‌های لازم دیگر را هم اضافه کنید و سرور را مجدد اجرا کنید. هدایت خودکار درخواست‌ها غیرفعال است.</p><pre dir="ltr">{
+ "LLM":{"AllowedBases":["https://api.openai.com/v1","https://models.example/v1"]},
+ "Runtime":{"Chat":{"SystemPrompt":"پاسخ کوتاه بده."}}
+}</pre><p>برای محیط اجرا از LLM__AllowedBases__0 و Runtime__Chat__SystemPrompt استفاده کنید.</p></section>
+<section><h2><span>۰۴</span>تنظیمات برنامه</h2><p>کلید متنی Chat:SystemPrompt در تب تنظیمات برنامه دستور مدل را تغییر می‌دهد. مقدار SQLite مقدم است و حذف آن پیش‌فرض بخش Runtime را برمی‌گرداند. نوع‌های متن، عدد، true یا false، JSON و محرمانه پشتیبانی می‌شوند. مقادیر با IRuntimeSettings.Get به صورت رشته خوانده می‌شوند. کلید سفارشی زمانی اثر دارد که کد آن قابلیت کلید را بخواند. پیکربندی زیرساخت و احراز هویت از پنل قابل بازنویسی نیست.</p></section>
+<section><h2><span>۰۵</span>ذخیره‌سازی و حفاظت</h2><p>در جدول RuntimeSettings یک سند نسخه‌دار ذخیره می‌شود. شناسهٔ آخرین مدیر و زمان تغییر کنار سند نگهداری می‌شوند. Data Protection بدنه را محافظت می‌کند. در استقرار، حلقهٔ کلیدهای Data Protection را پایدار، محدود و جدا از فایل SQLite پشتیبان‌گیری کنید. بدون آن بازیابی ممکن نیست. نوع محرمانه و کلید سرویس به مرورگر بازگردانده نمی‌شوند. در محیط عملیاتی DemoAccounts را خاموش کنید.</p></section>
+<section><h2><span>۰۶</span>قرارداد و پذیرش</h2><pre dir="ltr">GET /api/v1/admin/settings
+POST /api/v1/admin/settings
+{ "version":1,"action":"select","id":"&lt;uuid&gt;" }
+POST /api/v1/admin/settings/probe?discover=true
+POST /api/v1/admin/settings/probe?discover=false
+dotnet test server/Madar.slnx
+npm run test:enterprise</pre><p>برای POST هدر X-Madar با مقدار ۱ لازم است. نسخهٔ قدیمی پاسخ ۴۰۹ دارد. برای آزمون اتصال واقعی ابتدا فهرست، سپس تست مدل و در نهایت پاسخ یک گفتگوی آزمایشی را بررسی کنید.</p></section>
+<section><div class="row"><h2><span>۰۷</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div><blockquote>خب حالا یک فیچر جدید برای پنل ادمین
+مدیریت پرویدر های هوش مصنوعی
+انتخاب و کانفیگ و تست کانفیگ در پنل ادمین جهت مدیریت مدل هوش مصنوعی
+امکان ایجاد ، ویرایش و غیرفعال سازی و فعال سازی هوش مصنوعی برای چت و دستیار هوش مصنوعی
+یعنی لیست از هوش های مصنوعی رو میتنونم داشته باشیم که در یک لیستی از کارد لیست هستند و ایجاد و اضافه می کنیم
+و فقط یک آیتم بعنوان آیتم انتخاب شده می باشد و رنگش با بقیقه فرق داشته باشه
+با انتخاب هر کارد میتوینم کانفیگش رو تغییر بدیم فعال و غیرفعال بکنیم تست کانفیگ زنده داشته باشیم
+baseurl? apikey?
+هر آیتمی که بود بهش مدل هم اضافه و تست می کنیم و یا بتونیم با پرووایدر ارتباط زنده بگیریم و لیست مدلها رو ازش بگیریم
+
+یک مدیریت Setting بصورت sqlite هم داشته باشیم که در کنار appsettiong قابل استفاده و مدیریت باشه و هم جور کانفیگی رو بشه توش منیج کرده و اینترپرایز و حرفه ای و لول مستر و سینیور می خوام این خیلی مهمه</blockquote></section></main></html>

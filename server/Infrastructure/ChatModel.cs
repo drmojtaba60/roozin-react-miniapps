@@ -4,7 +4,7 @@ using Madar.Application;
 
 namespace Madar.Infrastructure;
 
-public sealed class ChatModel(HttpClient http, string? endpoint, string? key, string? name) : ILanguageModel
+public sealed class ChatModel(HttpClient http, string? endpoint, string? key, string? name, string? instruction=null) : ILanguageModel
 {
     public string Name { get; } = name?.Trim() ?? "";
     public bool Ready => Uri.TryCreate(endpoint, UriKind.Absolute, out var uri)
@@ -17,7 +17,7 @@ public sealed class ChatModel(HttpClient http, string? endpoint, string? key, st
     public async Task<string> Reply(List<Exchange> context, string prompt, CancellationToken token)
     {
         if (!Ready) throw new InvalidOperationException();
-        var messages = new List<Message> { new("system", "دستیار مدار هستی. به زبان کاربر پاسخ بده. به اطلاعات خصوصی، سفارش‌ها و موجودی زنده دسترسی نداری. اطلاعات محرمانه درخواست نکن.") };
+        var messages = new List<Message> { new("system", instruction ?? "دستیار مدار هستی. به زبان کاربر پاسخ بده. به اطلاعات خصوصی، سفارش‌ها و موجودی زنده دسترسی نداری. اطلاعات محرمانه درخواست نکن.") };
         foreach (var turn in context)
         {
             messages.Add(new("user", turn.Prompt));

@@ -16,12 +16,7 @@ store.Initialize();
 var chats = new SqliteChatLog(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
 chats.Initialize();
 builder.Services.AddSingleton<IChatLog>(chats);
-builder.Services.AddSingleton<ILanguageModel>(services =>
-{
-    var config = services.GetRequiredService<IConfiguration>().GetSection("LLM");
-    var client = services.GetRequiredService<IHttpClientFactory>().CreateClient("llm");
-    return new ChatModel(client, config["Endpoint"], config["ApiKey"], config["Model"]);
-});
+builder.Services.AddRuntimeSettings(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"),demo);
 builder.Services.AddHttpClient("llm", client =>
 {
     client.Timeout = TimeSpan.FromSeconds(60);
@@ -211,6 +206,7 @@ me.MapPost("/avatar", async (int version, HttpRequest request, ClaimsPrincipal u
 api.MapPost("/assistant", (ChatQuestion input, CatalogService catalog, ISupport support) =>
     Assistant.Respond(input, catalog.Read(false), support.Read(false)));
 api.MapCatalog();
+api.MapRuntimeSettings();
 api.MapPost("/admin/chat/audit", (ChatFilter filter, IChatLog log) =>
 {
     if (filter.Page < 1 || filter.From >= filter.Until || filter.Prompt?.Length > 300 ||

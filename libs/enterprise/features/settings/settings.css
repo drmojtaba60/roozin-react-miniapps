@@ -1,0 +1,197 @@
+.cfg,
+.cfg section,
+.cfg form,
+.cfg article,
+.cfg label,
+.cfgPick span {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  align-content: start;
+}
+.cfg {
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 80px;
+}
+.cfgHero,
+.cfgLine,
+.cfgCurrent,
+.cfg small,
+.cfg .cfgRadio,
+.cfg .cfgPick {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.cfgHero {
+  background:
+    radial-gradient(ellipse at 10% 110%, #107b86, transparent 58%), #15284c;
+  color: white;
+  border-radius: 20px;
+  padding: 24px;
+  gap: 16px;
+}
+.cfgHero > svg,
+.cfgPick > svg {
+  width: 46px;
+  height: 46px;
+  padding: 10px;
+  background: #ffffff24;
+  border-radius: 14px;
+}
+.cfgHero p,
+.cfg small,
+.cfg label {
+  font-size: 13px;
+  line-height: 1.9;
+}
+.cfgCurrent {
+  margin-inline-start: auto;
+  border: 1px solid #ffffff36;
+  padding: 10px 15px;
+  border-radius: 15px;
+  background: #ffffff0f;
+  font-size: 13px;
+}
+.cfgCurrent svg {
+  color: #74f1d4;
+}
+.cfg .cfgRefresh,
+.cfgLine h2,
+.cfgLine h3,
+.cfgLine small,
+.cfgRadio {
+  margin-inline-end: auto;
+}
+.cfg .cfgRefresh {
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+}
+.cfgGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+  gap: 20px;
+  align-items: start;
+  min-width: 0;
+}
+.cfg h2 {
+  font-size: 17px;
+}
+.cfg article {
+  background: white;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--depth);
+}
+.cfg article[data-selected="true"] {
+  background: linear-gradient(125deg, #203981, #172849);
+  color: white;
+  border-color: #26479a;
+}
+.cfg article[data-editing="true"] {
+  outline: 2px solid #6382e6;
+  outline-offset: 2px;
+}
+.cfg .cfgPick {
+  background: transparent;
+  color: inherit;
+  padding: 5px;
+  text-align: right;
+  flex-wrap: nowrap;
+}
+.cfgPick span {
+  flex: 1;
+  gap: 5px;
+}
+.cfg bdi,
+.cfg strong {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.cfgPick bdi {
+  font-size: 13px;
+  font-weight: 450;
+}
+.cfgPick small,
+.cfg .cfgOn {
+  color: #007563;
+}
+.cfg article[data-selected="true"] :is(.cfgOn, .cfgPick small) {
+  color: #87f5dd;
+}
+.cfgPick > svg {
+  background: #809ee638;
+}
+.cfg article .cfgLine {
+  border-top: 1px solid #8896bb38;
+  padding-top: 12px;
+}
+.cfg article button:not(.cfgPick) {
+  font-size: 12px;
+  padding: 8px 11px;
+}
+.cfg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+.cfg label {
+  gap: 5px;
+}
+.cfg form :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  width: 100%;
+  border: 1px solid var(--rim);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  min-width: 0;
+}
+.cfg .cfgLine > input {
+  flex: 1;
+}
+.cfg form small {
+  color: var(--muted);
+  gap: 6px;
+}
+.cfg input:is([type="checkbox"], [type="radio"]) {
+  width: 18px;
+  height: 18px;
+}
+.cfgNotice {
+  background: #e2faf2;
+  color: #105947;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.cfg .cfgLine:has(.cfgRadio) {
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 8px;
+}
+.cfgRadio {
+  flex: 1;
+  cursor: pointer;
+}
+@media (max-width: 1020px) {
+  .cfgGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cfgHero {
+    padding: 16px;
+  }
+  .cfgCurrent {
+    margin: 0;
+  }
+  .cfg button {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .cfg .cfgPick {
+    flex-wrap: wrap;
+  }
+  .cfg form {
+    padding: 14px;
+  }
+}

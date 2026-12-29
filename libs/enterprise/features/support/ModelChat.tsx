@@ -215,7 +215,17 @@ function Conversation({ role, thread }: { role: Role; thread: string }) {
       }
     }
     void load();
+    async function refreshModel() {
+      try {
+        const status = await modelStatus(role, ctrl.signal);
+        if (!ctrl.signal.aborted) configure(status);
+      } catch {
+        // A temporary connection failure must not discard the current conversation.
+      }
+    }
+    window.addEventListener("focus", refreshModel);
     return () => {
+      window.removeEventListener("focus", refreshModel);
       ctrl.abort();
       current.current?.abort();
     };

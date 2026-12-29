@@ -1,9 +1,11 @@
 import { lazy, Suspense, useState } from "react";
 const ProductsAdmin = lazy(() => import("../products/Manager"));
+const SettingsAdmin = lazy(() => import("../settings"));
 const CommunityManager = lazy(() => import("./CommunityManager"));
 const SlideManager = lazy(() => import("./SlideManager"));
 import {
   ChartColumn,
+  Settings2,
   ClipboardList,
   PackageCheck,
   ArrowLeft,
@@ -35,6 +37,7 @@ const pages = [
   "community",
   "slides",
   "chat",
+  "settings",
   "support",
   "files",
   "team",
@@ -96,6 +99,7 @@ export default function Operations({
         ["community", "نظرات و درباره ما", MessagesSquare],
         ["slides", "اسلایدشو", GalleryHorizontal],
         ["chat", "دستیار هوشمند", Bot],
+        ["settings", "هوش مصنوعی و تنظیمات", Settings2],
         ["support", "تماس با ما و FAQ", LifeBuoy],
         ["files", "فایل‌ها", CloudUpload],
         ["team", "پروژه‌ها و تسک‌ها", Kanban],
@@ -104,7 +108,11 @@ export default function Operations({
         ["users", "کاربران", UserRound],
       ]}
     >
-      {path === "products" ? (
+      {path === "settings" ? (
+        <Suspense fallback={<p>دریافت تنظیمات…</p>}>
+          <SettingsAdmin />
+        </Suspense>
+      ) : path === "products" ? (
         <Suspense fallback={<p>دریافت محصولات…</p>}>
           <ProductsAdmin />
         </Suspense>

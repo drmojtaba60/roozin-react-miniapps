@@ -22,6 +22,8 @@ npm run preview:enterprise
 
 [طراحی فرم‌ها، جداول و صفحات داخلی](docs/enterprise-interiors.html)
 
+[مدیریت سرویس‌های هوش مصنوعی و تنظیمات SQLite](docs/enterprise-providers.html)
+
 [گفتگوی شناور در سه پنل](docs/enterprise-floating-chat.html)
 
 [گفتگو با مدل و تاریخچهٔ مدیریتی](docs/enterprise-model-chat.html) در مسیر `chat/` هر سه پنل

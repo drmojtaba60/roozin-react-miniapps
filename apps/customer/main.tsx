@@ -6,6 +6,7 @@ import { lazy, Suspense } from "react";
 const Account = lazy(
   () => import("../../libs/enterprise/features/profile/Profile"),
 );
+const Chat = lazy(() => import("../../libs/enterprise/features/support/ModelChat"));
 const Support = lazy(() => import("../../libs/enterprise/features/support"));
 const Files = lazy(() => import("../../libs/enterprise/features/files"));
 const Team = lazy(() => import("../../libs/enterprise/features/team"));
@@ -14,6 +15,11 @@ const Appointments = lazy(
 );
 createRoot(document.getElementById("root")!).render(
   <App
+    chat={
+      <Suspense fallback={<p>دریافت دستیار…</p>}>
+        <Chat panel="customer" />
+      </Suspense>
+    }
     support={
       <Suspense fallback={<p>دریافت پشتیبانی…</p>}>
         <Support admin={false} />

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدار | دستیار متصل به مدل</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css"><script defer src="enterprise-assets/guide.js"></script>
+<style>header{background:radial-gradient(ellipse at 10% 110%,#167f83,transparent 58%),#162745}main section:last-child{grid-column:1/-1;border-top:4px solid #11766c}li{margin-block:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<body><nav><strong>مدار · مرکز گفتگو</strong><a href="http://localhost:4311/admin/chat/">مدیریت</a><a href="http://localhost:4311/customer/chat/">وب</a><a href="http://localhost:4311/pwa/chat/">همراه</a></nav>
+<header><small>MADAR / CONVERSATIONS</small><h1>گفتگو با مدل و پیگیری پاسخ‌ها</h1><p>هر درخواست یک سابقه دارد، حتی اگر مدل پاسخی ندهد.</p></header>
+<main><section><h2><span>۰۱</span>تجربهٔ کاربر</h2><p>پس از ورود، پیام را با Enter ارسال کنید. Shift+Enter سطر جدید می‌سازد. در تاریخچهٔ من، ادامهٔ گفتگو آخرین ۲۰ تبادل آن رشته را نمایش می‌دهد. گفتگوی جدید حافظهٔ مستقلی دارد. راهنمای خرید محلی همچنان از اطلاعات منتشرشده استفاده می‌کند و وارد تاریخچهٔ مدل نمی‌شود.</p></section>
+<section><h2><span>۰۲</span>نظارت مدیر</h2><p>در تب گفتگوهای کاربران، نام، ایمیل یا شناسه، بازهٔ تاریخ و بخشی از پرسش و پاسخ را وارد کنید. همهٔ شروط با هم اعمال می‌شوند. تاریخ پایان تا پایان همان روز محلی است. فهرست به ترتیب تازه‌ترین درخواست با ۲۰ ردیف در صفحه نمایش داده می‌شود. زمان درخواست و پایان پردازش جدا هستند.</p></section>
+<section><h2><span>۰۳</span>اتصال به سرویس</h2><p>روی سرور سه متغیر محیطی زیر را تنظیم و فرایند API را مجدد اجرا کنید. آدرس کامل HTTPS سرویس مورد اعتماد با قرارداد Chat Completions، شناسهٔ مدل و کلید را از ارائه‌دهنده بگیرید. کلید را در مدیریت اسرار محیط اجرا نگه دارید. هیچ مقداری در Vite یا مخزن ثبت نشود.</p><pre dir="ltr">LLM__Endpoint=https://provider.example/v1/chat/completions
+LLM__Model=&lt;model-id&gt;
+LLM__ApiKey=&lt;secret&gt;</pre><p>نام مدل و وضعیت تنظیمات در رابط دیده می‌شود. وضعیت تنظیم‌شده تضمین اعتبار کلید نیست. برای آزمون نهایی یک پیام غیرحساس بفرستید و همان پاسخ را در تاریخچه بررسی کنید.</p></section>
+<section><h2><span>۰۴</span>قرارداد فنی</h2><pre dir="ltr">/api/v1/{customer|admin}/chat
+GET  /status
+POST /send    { "thread": "&lt;uuid&gt;", "prompt": "سلام" }
+POST /history { "page": 1 }
+POST /api/v1/admin/chat/audit
+{ "page":1, "user":"مینا", "prompt":"خرید", "answer":"کالا" }</pre><p>برای POST هدر X-Madar با مقدار ۱ و کوکی نقش لازم است. from و until برحسب میلی‌ثانیه از مبدأ یونیکس و حد بالا خارج بازه است. سرور با Bearer و messages درخواست می‌دهد و متن را از choices[0].message.content می‌خواند. سقف متن درخواست ۴۰۰۰، پاسخ ۳۲۰۰۰ نویسه و مهلت مدل ۶۰ ثانیه است. هر IP در دقیقه ۱۲ ارسال دارد.</p></section>
+<section><h2><span>۰۵</span>حریم خصوصی و بهره‌برداری</h2><p>متن فعلی و چهار تبادل موفق اخیر همان حساب و رشته به سرویس خارجی می‌رود. نام و شناسهٔ حساب به صورت خودکار ارسال نمی‌شود. اطلاعات حساس در متن وارد نکنید. داده‌ها با متن خوانا در جدول ChatLog پایگاه محلی SQLite ذخیره می‌شوند. حذف زمان‌بندی‌شده فعال نیست. پیش از استفاده تجاری، دسترسی فایل و نسخهٔ پشتیبان و سیاست نگهداری را تعیین کنید. حساب‌های نمونه مشترک هستند. در محیط عملیاتی DemoAccounts را غیرفعال کنید.</p></section>
+<section><h2><span>۰۶</span>آزمون</h2><pre dir="ltr">dotnet test server/Madar.slnx
+npm run test:enterprise
+npm run build:enterprise</pre><p>آزمون سرور شامل پاسخ HTTP جایگزین، ثبت شکست، جداسازی کاربران، محدودیت حافظه و ترکیب فیلترهاست. برای بررسی مجوز، مسیر audit را با نشست صرفاً کاربر فراخوانی کنید. باید رد شود.</p></section>
+<section><div class="row"><h2><span>۰۷</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div><blockquote>توسعه فیچر دستیار هوشمند چت بات هوشمند که در سمت بک اند به یک مدل و llm با apikey متصل میشه و کاربر در سمت فرانت اند باهاش ارتباط میگیره و چت می کنه و بک اند درخواستهای کاربر رو به مدل می فرسته و جواب رو به محیط چت بات برمی گردونه و تاریخچه چت کاربران رو ذخیره میکنه که کدوم کاربر چه درخواستی و در چه ساعتی داشته و جوابش چی بوده
+در سمت پنل ادمین هم بشود تاریخچه گفتگوی کاربران رو داشته باشیم و به کاربر ادمین امکان فیتلر روی کاربران و تاریخ و متن ورودی کاربر و پاسخ مدل رو نشون و فیلتر بکنه با رابط کاربری زیبا و جذاب و کدهای سطح سینیور و اینترپرایز و خفن باشند</blockquote></section></main></body></html>

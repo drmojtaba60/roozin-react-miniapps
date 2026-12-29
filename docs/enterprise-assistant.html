@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدار | دستیار خرید</title>
+<link rel="stylesheet" href="enterprise-assets/guide.css"><script defer src="enterprise-assets/guide.js"></script>
+<style>header{background:radial-gradient(ellipse at 10% 120%,#168279,transparent 60%),#172642}main section:last-child{grid-column:1/-1;border-top:4px solid #7361cb}pre{white-space:pre-wrap;overflow-wrap:anywhere}li{margin-block:12px}</style></head>
+<body><nav><strong>✦ دستیار مدار</strong><a href="http://localhost:4311/customer/chat/">وب</a><a href="http://localhost:4311/pwa/chat/">همراه</a><a href="http://localhost:4311/admin/chat/">مدیریت</a></nav>
+<header><small dir="ltr">MADAR · ASSISTANT</small><h1>از پرسش تا انتخاب محصول</h1><p>دستیار فارسی برای انتخاب کالا، بررسی موجودی و دسترسی سریع به پاسخ‌های منتشرشده در سایت.</p></header>
+<main><section><h2><span>۰۱</span>آزمون گفت‌وگو</h2><ol><li>بپرسید «تا ۳ میلیون تومان چه محصولاتی دارید؟»</li><li>روی «گران‌ترین کدام است؟» بزنید. پاسخ فقط بین کالاهای فهرست قبلی انتخاب می‌شود.</li><li>با «پیگیری سفارش» راهنمای عمومی را ببینید. دستیار به سوابق سفارش شخصی دسترسی ندارد.</li><li>برای پرسش اختصاصی از پیوند پشتیبانی استفاده کنید. متن گفت‌وگو خودکار به پشتیبانی منتقل نمی‌شود.</li></ol></section>
+<section><h2><span>۰۲</span>منابع و محدودیت‌ها</h2><p>مدیر از صفحهٔ محصولات، قیمت و موجودی را مدیریت می‌کند. بخش تماس با ما منبع اطلاعات ارتباطی و FAQ است. دستیار هر سه پنل فقط اطلاعات عمومی را می‌خواند.</p><p>پاسخ‌ها با قواعد محلی، تشخیص عدد و تطبیق واژه‌ها تولید می‌شوند. این نسخه برای گفت‌وگوی آزاد یا اجرای عملیات حساب طراحی نشده است. تنها شناسه‌های فهرست پاسخ قبلی برای پرسش بعدی ارسال می‌شوند. با خروج از صفحه تاریخچه پاک می‌شود.</p></section>
+<section><h2><span>۰۳</span>معماری و قرارداد</h2><p>کامپوننت Chat به‌صورت تنبل بارگذاری می‌شود. Axios درخواست قابل لغو می‌فرستد و Zod پاسخ را اعتبارسنجی می‌کند. سرویس Assistant در لایه Application دات‌نت از کاتالوگ و اطلاعات پشتیبانی محلی استفاده می‌کند.</p>
+<pre dir="ltr">POST /api/v1/assistant
+X-Madar: 1
+{"text":"گران‌ترین کدام است؟","previous":[4,3,2]}</pre>
+<p>حداکثر ۶۰۰ نویسه و ۶ شناسه مجاز است. پاسخ شامل text، source، products و suggestions است.</p></section>
+<section><h2><span>۰۴</span>آزمون و اجرا</h2><pre dir="ltr">dotnet test server/Madar.slnx
+npm run build:enterprise
+npm run test:enterprise</pre><p>برای اجرای محلی دو دستور زیر را در ترمینال‌های جداگانه اجرا کنید.</p><pre dir="ltr">npm run api:enterprise
+npm run preview:enterprise</pre></section>
+<section><div class="row"><h2><span>۰۵</span>پرامپت توسعه</h2><button aria-live="polite">کپی پرامپت</button></div><blockquote>طراحی و پیاده سازی زیبای فیچر چت بات هوشمند</blockquote></section></main></body></html>

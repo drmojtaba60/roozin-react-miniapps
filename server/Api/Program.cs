@@ -13,6 +13,24 @@ var directory = builder.Configuration["DataDirectory"] ?? Path.Combine(builder.E
 Directory.CreateDirectory(directory);
 var store = new SqliteMembers(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
 store.Initialize();
+var chats = new SqliteChatLog(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
+chats.Initialize();
+builder.Services.AddSingleton<IChatLog>(chats);
+builder.Services.AddSingleton<ILanguageModel>(services =>
+{
+    var config = services.GetRequiredService<IConfiguration>().GetSection("LLM");
+    var client = services.GetRequiredService<IHttpClientFactory>().CreateClient("llm");
+    return new ChatModel(client, config["Endpoint"], config["ApiKey"], config["Model"]);
+});
+builder.Services.AddHttpClient("llm", client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(60);
+    client.MaxResponseContentBufferSize = 1024 * 1024;
+}).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+{
+    AllowAutoRedirect = false, UseCookies = false, PooledConnectionLifetime = TimeSpan.FromMinutes(5)
+});
+builder.Services.AddScoped<Conversations>();
 var gallery = new SqliteGallery(Path.Combine(directory, demo ? "demo.sqlite" : "madar.sqlite"));
 gallery.Initialize(demo ? Path.Combine(builder.Environment.ContentRootPath, "../../public/views") : null);
 builder.Services.AddSingleton<IGallery>(gallery);
@@ -61,6 +79,7 @@ builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = Profiles.Lim
 builder.Services.AddRateLimiter(o =>
 {
     o.RejectionStatusCode = 429;
+    o.AddPolicy("chat", ctx => RateLimitPartition.GetFixedWindowLimiter(ctx.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new FixedWindowRateLimiterOptions { PermitLimit = 12, Window = TimeSpan.FromMinutes(1) }));
     o.AddPolicy("login", ctx => RateLimitPartition.GetFixedWindowLimiter(ctx.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(1) }));
 });
 var auth = builder.Services.AddAuthentication();
@@ -108,6 +127,19 @@ api.MapGet("/health", () => Results.Ok(new { status = "ok", demo }));
 foreach (var role in roles)
 {
     var group = api.MapGroup("/" + role);
+    var chat = group.MapGroup("/chat").RequireAuthorization(role);
+    chat.MapGet("/status", (ILanguageModel model) => new { ready = model.Ready, model = model.Name });
+    chat.MapPost("/send", async (ChatInput input, ClaimsPrincipal user, Conversations service, ILanguageModel model, CancellationToken token) =>
+    {
+        if (!model.Ready) return Results.StatusCode(503);
+        return Results.Ok(await service.Send(Id(user), input, token));
+    }).RequireRateLimiting("chat");
+    chat.MapPost("/history", (ChatFilter filter, ClaimsPrincipal user, IChatLog log) =>
+    {
+        if (filter.Page < 1 || filter.From >= filter.Until || filter.Prompt?.Length > 300 ||
+            filter.Answer?.Length > 300 || filter.User?.Length > 150) return Results.BadRequest();
+        return Results.Ok(log.Read(Id(user), filter with { User = null }));
+    });
     group.MapUserFiles(role);
     var projects = group.MapGroup("/projects").RequireAuthorization(role);
     projects.MapGet("", (ClaimsPrincipal user, Teams service) => service.List(Id(user), role == "admin"));
@@ -176,7 +208,15 @@ me.MapPost("/avatar", async (int version, HttpRequest request, ClaimsPrincipal u
     await photo.CopyToAsync(stream, ct);
     return Results.Ok(service.SetPhoto(Id(user), version, stream.ToArray()));
 });
+api.MapPost("/assistant", (ChatQuestion input, CatalogService catalog, ISupport support) =>
+    Assistant.Respond(input, catalog.Read(false), support.Read(false)));
 api.MapCatalog();
+api.MapPost("/admin/chat/audit", (ChatFilter filter, IChatLog log) =>
+{
+    if (filter.Page < 1 || filter.From >= filter.Until || filter.Prompt?.Length > 300 ||
+        filter.Answer?.Length > 300 || filter.User?.Length > 150) return Results.BadRequest();
+    return Results.Ok(log.Read(null, filter));
+}).RequireAuthorization("admin");
 api.MapSupport();
 api.MapCommunity();
 var slidesAdmin = api.MapGroup("/admin/slides").RequireAuthorization("admin");

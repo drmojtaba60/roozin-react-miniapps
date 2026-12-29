@@ -15,6 +15,11 @@ self.addEventListener("activate", (event) =>
         if (key.startsWith("madar-pwa-") && key !== cacheName)
           await caches.delete(key);
       await self.clients.claim();
+      // A previously cached shell may not recognize the new catalog route.
+      const tabs = await self.clients.matchAll({ type: "window" });
+      await Promise.allSettled(tabs
+        .filter(tab => /^\/pwa\/products\/?$/.test(new URL(tab.url).pathname))
+        .map(tab => tab.navigate(tab.url)));
     })(),
   ),
 );
@@ -26,8 +31,20 @@ self.addEventListener("fetch", (event) => {
     !url.pathname.startsWith("/pwa/")
   )
     return;
-  const path =
-    event.request.mode === "navigate" ? "/pwa/index.html" : url.pathname;
+  if (event.request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(event.request, { cache: "no-store" });
+        if (response.ok) return response;
+      } catch {
+        // The installed shell remains available offline.
+      }
+      const cache = await caches.open(cacheName);
+      return (await cache.match("/pwa/index.html")) || Response.error();
+    })());
+    return;
+  }
+  const path = url.pathname;
   if (files.includes(path))
     event.respondWith(
       caches

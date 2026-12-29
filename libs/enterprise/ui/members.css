@@ -103,16 +103,14 @@
   background: var(--accent);
   color: white;
 }
-.memberCards,
-.memberList {
+.memberCards {
   display: grid;
   gap: 16px;
 }
 .memberCards {
   grid-template-columns: repeat(auto-fit, minmax(min(252px, 100%), 1fr));
 }
-.memberCards article,
-.memberList article {
+.memberCards article {
   display: grid;
   align-items: center;
   gap: 12px;
@@ -124,16 +122,7 @@
   padding: 26px 15px;
   background: linear-gradient(170deg, #e3e9fd 25%, white 25.3%);
 }
-.memberCards h2,
-.memberList h2 {
-  font-size: 16px;
-}
-.memberList article {
-  grid-template-columns: 58px 1fr 1.6fr 0.7fr auto;
-}
-.memberList .memberPic {
-  width: 48px;
-  height: 48px;
+.memberCards h2 {
   font-size: 16px;
 }
 @media (max-width: 720px) {
@@ -150,20 +139,6 @@
   }
   .identity p {
     text-align: center;
-  }
-  .memberList article {
-    grid-template-columns: 58px 1fr auto;
-  }
-  .memberList article > span[dir] {
-    grid-row: 2;
-    grid-column: 1/-1;
-  }
-  .memberList .badge {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .memberList article > span:nth-child(4) {
-    grid-column: 2;
   }
   .directoryTools input {
     width: 75%;

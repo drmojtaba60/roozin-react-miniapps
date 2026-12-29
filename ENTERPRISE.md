@@ -18,6 +18,14 @@ npm run preview:enterprise
 
 ## تقویم شخصی
 
+[راهنمای طراحی و ناوبری سه پنل](docs/enterprise-workspace.html)
+
+[طراحی فرم‌ها، جداول و صفحات داخلی](docs/enterprise-interiors.html)
+
+[گفتگو با مدل و تاریخچهٔ مدیریتی](docs/enterprise-model-chat.html) در مسیر `chat/` هر سه پنل
+
+[دستیار خرید و پشتیبانی مدار](docs/enterprise-assistant.html) در تب راهنمای خرید
+
 [مدیریت محصولات و دسته‌بندی درختی](docs/enterprise-products.html) در مدیریت و همراه با مسیر `products/` و در ویترین کاربر
 
 [تماس با ما، سؤالات متداول و صندوق پشتیبانی](docs/enterprise-support.html) در مسیر `support/` هر سه پنل

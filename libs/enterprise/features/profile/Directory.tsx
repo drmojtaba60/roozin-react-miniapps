@@ -92,25 +92,70 @@ function Users({ refresh }: { refresh: () => void }) {
       ) : (
         <>
           {loading && <small role="status">در حال دریافت کاربران…</small>}
-          <div
-            className={list ? "memberList" : "memberCards"}
-            aria-busy={loading}
-          >
-            {data?.items.map((m) => (
-              <article key={m.id} className="card">
-                <Avatar scope="admin" member={m} />
-                <div>
-                  <h2>{m.name}</h2>
-                  <small>شناسهٔ {m.id.toLocaleString("fa")}</small>
-                </div>
-                <span dir="ltr">{m.email}</span>
-                <span>{m.city || "—"}</span>
-                <span className={m.role === "admin" ? "badge s1" : "badge s3"}>
-                  {m.role === "admin" ? "مدیر" : "کاربر"}
-                </span>
-              </article>
-            ))}
-          </div>
+          {list ? (
+            <div className="records">
+              <table aria-label="کاربران سامانه" aria-busy={loading}>
+                <thead>
+                  <tr>
+                    {["نام و شناسه", "ایمیل", "شهر", "سطح دسترسی"].map(
+                      (label) => (
+                        <th scope="col" key={label}>
+                          {label}
+                        </th>
+                      ),
+                    )}
+                  </tr>
+                </thead>
+                <tbody>
+                  {data?.items.map((m) => (
+                    <tr key={m.id}>
+                      <th scope="row">
+                        <div className="accountCell">
+                          <Avatar scope="admin" member={m} />
+                          <div>
+                            {m.name}
+                            <small>شناسهٔ {m.id.toLocaleString("fa")}</small>
+                          </div>
+                        </div>
+                      </th>
+                      <td data-label="ایمیل">
+                        <bdi dir="ltr">{m.email}</bdi>
+                      </td>
+                      <td data-label="شهر">{m.city || "—"}</td>
+                      <td data-label="سطح دسترسی">
+                        <span
+                          className={
+                            m.role === "admin" ? "badge s1" : "badge s3"
+                          }
+                        >
+                          {m.role === "admin" ? "مدیر" : "کاربر"}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="memberCards" aria-busy={loading}>
+              {data?.items.map((m) => (
+                <article key={m.id} className="card">
+                  <Avatar scope="admin" member={m} />
+                  <div>
+                    <h2>{m.name}</h2>
+                    <small>شناسهٔ {m.id.toLocaleString("fa")}</small>
+                  </div>
+                  <span dir="ltr">{m.email}</span>
+                  <span>{m.city || "—"}</span>
+                  <span
+                    className={m.role === "admin" ? "badge s1" : "badge s3"}
+                  >
+                    {m.role === "admin" ? "مدیر" : "کاربر"}
+                  </span>
+                </article>
+              ))}
+            </div>
+          )}
           {!loading && !data?.items.length && (
             <p>کاربری با این مشخصات پیدا نشد.</p>
           )}

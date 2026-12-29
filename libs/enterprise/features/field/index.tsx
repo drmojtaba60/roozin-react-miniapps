@@ -14,6 +14,7 @@ import { Community } from "../../ui/Community";
 import { HomeSlides } from "../../ui/HomeSlides";
 import { Shell, Ticket, useRoute } from "../../shell";
 import {
+  Bot,
   LifeBuoy,
   CloudUpload,
   Kanban,
@@ -31,6 +32,7 @@ const pages = [
   "profile",
   "appointments",
   "events",
+  "chat",
   "support",
   "files",
   "team",
@@ -39,11 +41,13 @@ export default function Field({
   account,
   gallery,
   appointments,
+  chat,
   support,
   files,
   team,
 }: {
   account: React.ReactNode;
+  chat: React.ReactNode;
   support: React.ReactNode;
   files: React.ReactNode;
   team: React.ReactNode;
@@ -82,6 +86,7 @@ export default function Field({
     ["history", "تاریخچه", History],
     ["products", "محصولات", ShoppingBag],
     ["gallery", "گالری", Images],
+    ["chat", "دستیار", Bot],
     ["support", "پشتیبانی", LifeBuoy],
     ["files", "فایل‌ها", CloudUpload],
     ["team", "تسک‌ها", Kanban],
@@ -95,6 +100,8 @@ export default function Field({
         <Suspense fallback={<p>دریافت محصولات…</p>}>
           <Products />
         </Suspense>
+      ) : path === "chat" ? (
+        chat
       ) : path === "support" ? (
         support
       ) : path === "files" ? (
@@ -109,14 +116,6 @@ export default function Field({
         account
       ) : (
         <>
-          {path === "dispatch" && (
-            <>
-              <HomeSlides panel="pwa" />
-              <button className="primary mb-4" onClick={() => go("products")}>
-                <ShoppingBag /> مرور محصولات
-              </button>
-            </>
-          )}
           <div className="dispatch">
             <small className="flex items-center gap-2">
               {online ? <Wifi /> : <WifiOff />}
@@ -202,6 +201,7 @@ export default function Field({
           </div>
           {path === "dispatch" && (
             <>
+              <HomeSlides panel="pwa" />
               <Community />
               <button className="primary" onClick={() => go("support")}>
                 <LifeBuoy />
@@ -212,16 +212,24 @@ export default function Field({
         </>
       )}
       <footer>
-        {links.map(([key, title, Icon]) => (
-          <button key={key} aria-pressed={path === key} onClick={() => go(key)}>
-            <Icon />
-            {key === "dispatch"
-              ? "مأموریت"
-              : key === "profile"
-                ? "پروفایل"
-                : title}
-          </button>
-        ))}
+        {links
+          .filter(([key]) =>
+            ["dispatch", "travel", "products", "chat", "profile"].includes(key),
+          )
+          .map(([key, title, Icon]) => (
+            <button
+              key={key}
+              aria-pressed={path === key}
+              onClick={() => go(key)}
+            >
+              <Icon />
+              {key === "dispatch"
+                ? "مأموریت"
+                : key === "profile"
+                  ? "پروفایل"
+                  : title}
+            </button>
+          ))}
       </footer>
     </Shell>
   );

@@ -14,6 +14,7 @@ import { salesByProduct, states, total, money } from "../../data/model";
 import {
   MessagesSquare,
   GalleryHorizontal,
+  Bot,
   LifeBuoy,
   CloudUpload,
   Kanban,
@@ -33,6 +34,7 @@ const pages = [
   "products",
   "community",
   "slides",
+  "chat",
   "support",
   "files",
   "team",
@@ -41,11 +43,13 @@ export default function Operations({
   account,
   gallery,
   appointments,
+  chat,
   support,
   files,
   team,
 }: {
   account: React.ReactNode;
+  chat: React.ReactNode;
   support: React.ReactNode;
   files: React.ReactNode;
   team: React.ReactNode;
@@ -70,6 +74,13 @@ export default function Operations({
   const sales = orders
     .filter((o) => o.stage === 3)
     .reduce((sum, o) => sum + total(o.lines), 0);
+  const colors = ["#dc9025", "#4362d8", "#8e62ce", "#0c977e", "#d45668"];
+  let offset = 0;
+  const segments = counts.map((n, i) => {
+    const start = offset;
+    offset += (n * 100) / Math.max(1, orders.length);
+    return colors[i] + " " + start + "% " + offset + "%";
+  });
   return (
     <Shell
       panel="admin"
@@ -83,6 +94,7 @@ export default function Operations({
         ["products", "محصولات و دسته‌ها", PackageCheck],
         ["community", "نظرات و درباره ما", MessagesSquare],
         ["slides", "اسلایدشو", GalleryHorizontal],
+        ["chat", "دستیار هوشمند", Bot],
         ["support", "تماس با ما و FAQ", LifeBuoy],
         ["files", "فایل‌ها", CloudUpload],
         ["team", "پروژه‌ها و تسک‌ها", Kanban],
@@ -103,6 +115,8 @@ export default function Operations({
         <Suspense fallback={<p>دریافت اسلایدها…</p>}>
           <SlideManager />
         </Suspense>
+      ) : path === "chat" ? (
+        chat
       ) : path === "support" ? (
         support
       ) : path === "files" ? (
@@ -117,14 +131,14 @@ export default function Operations({
         account
       ) : (
         <>
-          {path === "overview" && (
-            <button className="mb-4" onClick={() => go("slides")}>
-              <GalleryHorizontal />
-              مدیریت اسلایدشوی خانه
-            </button>
-          )}
-          <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
-            <h1>مرکز عملیات</h1>
+          <div className="flex items-center flex-wrap gap-3 mb-5">
+            <h1 className="me-auto">
+              {path === "overview"
+                ? "عملیات فروش"
+                : path === "reports"
+                  ? "گزارش فروش"
+                  : "مدیریت سفارش‌ها"}
+            </h1>
             <button onClick={() => go("products")}>
               <PackageCheck /> مدیریت محصولات
             </button>
@@ -145,15 +159,24 @@ export default function Operations({
               ["کل سفارش‌ها", orders.length.toLocaleString("fa")],
               ["در حال پردازش", (counts[1] + counts[2]).toLocaleString("fa")],
               ["فروش تحویل‌شده", money(sales)],
-            ].map(([label, value]) => (
+            ].map(([label, value], i) => (
               <div key={label} className="card kpi">
-                <span>{label}</span>
+                <span>
+                  {
+                    [
+                      <ClipboardList key="all" />,
+                      <PackageCheck key="pending" />,
+                      <ChartColumn key="sales" />,
+                    ][i]
+                  }
+                  {label}
+                </span>
                 <strong>{value}</strong>
               </div>
             ))}
           </div>
           {path === "orders" ? (
-            <div className="flex flex-wrap gap-3 mb-4">
+            <div className="orderFilters card flex flex-wrap gap-3 mb-4">
               <input
                 className="grow"
                 type="search"
@@ -174,62 +197,121 @@ export default function Operations({
                   </option>
                 ))}
               </select>
-            </div>
-          ) : (
-            <div className="card mb-5">
-              <h2>توزیع سفارش‌ها</h2>
-              {states.map((s, i) => (
+              {(q || stage !== -1) && (
                 <button
-                  className="meter"
-                  key={s}
                   onClick={() => {
-                    set(i);
                     query("");
-                    go("orders");
+                    set(-1);
                   }}
                 >
-                  <span>{s}</span>
-                  <span>
-                    <span
-                      style={{
-                        width: (100 * counts[i]) / Math.max(1, ...counts) + "%",
-                        background: [
-                          "#f3ae42",
-                          "#5268d7",
-                          "#9c6dea",
-                          "#11ab88",
-                          "#e85869",
-                        ][i],
-                      }}
-                    />
-                  </span>
-                  {counts[i].toLocaleString("fa")}
+                  پاک کردن فیلترها
                 </button>
-              ))}
+              )}
+            </div>
+          ) : (
+            <div className="card mb-5 breakdown">
+              <div
+                className="orderRing"
+                aria-hidden="true"
+                style={{
+                  background: orders.length
+                    ? "conic-gradient(" + segments.join(",") + ")"
+                    : "var(--soft)",
+                }}
+              >
+                <div>
+                  <strong>{orders.length.toLocaleString("fa")}</strong>سفارش
+                </div>
+              </div>
+              <div>
+                <h2>وضعیت سفارش‌ها</h2>
+                {states.map((s, i) => (
+                  <button
+                    className="meter"
+                    key={s}
+                    onClick={() => {
+                      set(i);
+                      query("");
+                      go("orders");
+                    }}
+                  >
+                    <span>{s}</span>
+                    <span>
+                      <span
+                        style={{
+                          width:
+                            (100 * counts[i]) / Math.max(1, ...counts) + "%",
+                          background: colors[i],
+                        }}
+                      />
+                    </span>
+                    {counts[i].toLocaleString("fa")}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
           {path === "reports" ? (
-            <div className="card">
-              <h2>فروش قطعی به تفکیک کالا</h2>
-              {salesByProduct(orders).map(([id, p]) => {
-                const qty = p.qty;
-                return (
-                  <div
-                    className="flex flex-wrap justify-between py-4 border-b border-slate-100"
-                    key={id}
-                  >
-                    <strong>
-                      {p.title} × {qty.toLocaleString("fa")}
-                    </strong>
-                    {money(p.amount)}
-                  </div>
-                );
-              })}
+            <div className="records">
+              <table>
+                <caption>فروش قطعی به تفکیک کالا</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">محصول</th>
+                    <th scope="col">تعداد</th>
+                    <th scope="col">مبلغ فروش</th>
+                    <th scope="col">سهم از فروش</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {salesByProduct(orders).map(([id, p]) => {
+                    const share = sales ? (100 * p.amount) / sales : 0;
+                    return (
+                      <tr key={id}>
+                        <th scope="row">{p.title}</th>
+                        <td data-label="تعداد">{p.qty.toLocaleString("fa")}</td>
+                        <td data-label="فروش">{money(p.amount)}</td>
+                        <td data-label="سهم فروش">
+                          <span className="salesShare">
+                            <meter
+                              aria-label="سهم از فروش"
+                              max={100}
+                              value={share}
+                            />
+                            {share.toLocaleString("fa", {
+                              maximumFractionDigits: 1,
+                            })}
+                            ٪
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row" colSpan={2}>
+                      جمع فروش
+                    </th>
+                    <td colSpan={2}>{money(sales)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+              {!orders.some((o) => o.stage === 3) && (
+                <p className="quietState">هنوز سفارشی تحویل نشده است.</p>
+              )}
             </div>
           ) : (
             <div className="grid gap-3">
-              <h2>{path === "overview" ? "نیازمند تصمیم" : "سفارش‌ها"}</h2>
-              {!rows.length && <p>سفارشی در این بخش نیست.</p>}
+              <h2>
+                {path === "overview" ? "نیازمند تصمیم" : "سفارش‌ها"}{" "}
+                <small className="resultCount">
+                  {rows.length.toLocaleString("fa")}
+                </small>
+              </h2>
+              {!rows.length && (
+                <p className="quietState">سفارشی در این بخش نیست.</p>
+              )}
               {rows.map((o) => (
                 <Ticket key={o.id} order={o}>
                   {o.stage === 0 && (

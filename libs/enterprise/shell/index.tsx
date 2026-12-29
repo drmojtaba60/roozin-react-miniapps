@@ -5,7 +5,15 @@ import {
   type ReactNode,
   type ComponentType,
 } from "react";
-import { Menu, X, Orbit, ArrowUpLeft } from "lucide-react";
+import {
+  Menu,
+  X,
+  Orbit,
+  ArrowUpLeft,
+  Search,
+  CalendarDays,
+  ChevronLeft,
+} from "lucide-react";
 import { useShop } from "../data/store";
 import { money, lineProduct, states, total, type Order } from "../data/model";
 const panels = { customer: "فروشگاه", admin: "مدیریت", pwa: "همراه تحویل" };
@@ -48,6 +56,62 @@ export function Shell<T extends string>({
   useEffect(() => {
     document.title = (current?.[1] ?? "صفحه پیدا نشد") + " | مدار";
   }, [path]);
+  const finder = useRef<HTMLDialogElement>(null);
+  const [term, setTerm] = useState("");
+  function openFinder() {
+    setTerm("");
+    finder.current?.showModal();
+    finder.current?.querySelector("input")?.focus();
+  }
+  useEffect(() => {
+    function shortcut(e: KeyboardEvent) {
+      if (
+        (e.ctrlKey || e.metaKey) &&
+        e.code === "KeyK" &&
+        !document.querySelector("dialog[open]")
+      ) {
+        e.preventDefault();
+        openFinder();
+      }
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
+  const normalize = (v: string) =>
+    v.replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[\s‌]/g, "").toLowerCase();
+  const results = links.filter(([key, title]) =>
+    normalize(title + " " + key).includes(normalize(term)),
+  );
+  const shortcut = links.find(
+    ([key]) =>
+      key === { admin: "users", customer: "cart", pwa: "profile" }[panel],
+  );
+  const ShortcutIcon = shortcut?.[2];
+  const groups = [
+    [
+      panel === "admin"
+        ? "عملیات فروش"
+        : panel === "customer"
+          ? "خرید"
+          : "تحویل",
+      [
+        "overview",
+        "browse",
+        "dispatch",
+        "travel",
+        "history",
+        "products",
+        "cart",
+        "orders",
+        "reports",
+      ],
+    ],
+    ["محتوا و ارتباطات", ["slides", "gallery", "community", "support", "chat"]],
+    [
+      "فضای کار",
+      ["team", "appointments", "events", "files", "profile", "users"],
+    ],
+  ] as const;
   const menu = (
     <div className="menu">
       <div className="brand">
@@ -56,21 +120,31 @@ export function Shell<T extends string>({
         <small>{panels[panel]}</small>
       </div>
       <nav>
-        {links.map(([key, title, Icon], i) => (
-          <a
-            key={key}
-            href={"/" + panel + "/" + (i ? key + "/" : "")}
-            aria-current={path === key ? "page" : undefined}
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-              e.preventDefault();
-              dialog.current?.close();
-              go(key);
-            }}
-          >
-            <Icon />
-            {title}
-          </a>
+        {groups.map(([label, keys]) => (
+          <section key={label}>
+            <h2>{label}</h2>
+            {links
+              .filter(([key]) => (keys as readonly string[]).includes(key))
+              .map(([key, title, Icon]) => (
+                <a
+                  key={key}
+                  href={
+                    "/" + panel + "/" + (key !== links[0][0] ? key + "/" : "")
+                  }
+                  aria-current={path === key ? "page" : undefined}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+                      return;
+                    e.preventDefault();
+                    dialog.current?.close();
+                    go(key);
+                  }}
+                >
+                  <Icon />
+                  {title}
+                </a>
+              ))}
+          </section>
         ))}
       </nav>
       <div className="switch">
@@ -96,6 +170,45 @@ export function Shell<T extends string>({
         </button>
         {menu}
       </dialog>
+      <dialog className="finder" aria-label="جست‌وجوی صفحات" ref={finder}>
+        <div>
+          <Search />
+          <input
+            placeholder="نام صفحه را جست‌وجو کنید"
+            aria-label="نام صفحه"
+            value={term}
+            onChange={(e) => setTerm(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && results.length) {
+                finder.current?.close();
+                go(results[0][0]);
+              }
+            }}
+          />
+          <button
+            aria-label="بستن جست‌وجو"
+            onClick={() => finder.current?.close()}
+          >
+            <X />
+          </button>
+        </div>
+        <section>
+          {results.map(([key, title, Icon]) => (
+            <button
+              key={key}
+              onClick={() => {
+                finder.current?.close();
+                go(key);
+              }}
+            >
+              <Icon />
+              {title}
+              <ChevronLeft />
+            </button>
+          ))}
+          {!results.length && <p>صفحه‌ای با این نام پیدا نشد.</p>}
+        </section>
+      </dialog>
       <main>
         <header>
           <button
@@ -105,15 +218,37 @@ export function Shell<T extends string>({
           >
             <Menu />
           </button>
-          <span>مدار / {panels[panel]}</span>
+          <span>
+            {panels[panel]} <ChevronLeft />
+          </span>
           <strong>{current?.[1]}</strong>
+          <button
+            className="findTrigger"
+            aria-label="جست‌وجوی صفحات"
+            onClick={openFinder}
+          >
+            <Search />
+            <span>جست‌وجوی صفحات</span>
+            <kbd dir="ltr">Ctrl K</kbd>
+          </button>
           <small>
+            <CalendarDays />
             {new Date().toLocaleDateString("fa-IR", {
               weekday: "long",
               day: "numeric",
               month: "long",
             })}
           </small>
+          {shortcut && (
+            <button
+              className="topAction"
+              aria-label={shortcut[1]}
+              onClick={() => go(shortcut[0])}
+            >
+              {ShortcutIcon && <ShortcutIcon />}
+              {panel === "customer" && <b>{shortcut[1].split(" · ")[1]}</b>}
+            </button>
+          )}
         </header>
         {error && (
           <div role="alert">

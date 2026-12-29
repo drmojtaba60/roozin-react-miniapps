@@ -1,0 +1,340 @@
+.shell {
+  --line: color-mix(in srgb, var(--ink) 11%, transparent);
+  --shadow: 0 3px 6px #152b4504, 0 10px 24px #152b4505;
+  background: var(--paper);
+}
+.shell.admin {
+  --paper: #f5f7fb;
+  --rail: #101c30;
+  --accent: #2856ca;
+  --selected: #254fab;
+  --radius: 12px;
+}
+.shell.customer {
+  --paper: #f7f9f8;
+  --radius: 14px;
+  --accent: #075e53;
+  --selected: #105c52;
+  --selectedText: white;
+}
+.shell.pwa {
+  --paper: #f6f6fb;
+  --radius: 16px;
+  --rail: #211d40;
+  --accent: #523bb1;
+}
+.shell .menu {
+  gap: 20px;
+  padding: 18px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #8795aa65 transparent;
+  background: var(--rail);
+}
+.shell .brand {
+  border-bottom: 1px solid #8795aa40;
+  padding: 0 6px 17px;
+  font-size: 23px;
+}
+.shell .brand svg {
+  background: var(--brand);
+  color: var(--rail);
+  padding: 7px;
+  border-radius: 12px;
+  width: 39px;
+  height: 39px;
+}
+.shell .brand small {
+  border-inline-start: 1px solid #8795aa66;
+  padding-inline-start: 10px;
+}
+.shell .menu nav {
+  display: grid;
+  gap: 18px;
+}
+.shell .menu h2 {
+  font-size: 12px;
+  opacity: 0.72;
+  font-weight: 550;
+  margin: 0 13px 6px;
+}
+.shell .menu a {
+  padding: 10px 12px;
+  font-size: 13px;
+  border-radius: 9px;
+  margin-bottom: 2px;
+  min-height: 40px;
+}
+.shell .menu a svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.75;
+}
+.shell .menu a[aria-current]::after {
+  content: "";
+  margin-inline-start: auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.shell .switch {
+  border-top: 1px solid #8795aa40;
+  padding-top: 12px;
+}
+.shell main > header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  gap: 12px;
+}
+.shell main > header > strong {
+  font-size: 17px;
+}
+.shell main > header > small,
+.shell main > header > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin: 0;
+}
+.shell main > header svg {
+  width: 18px;
+  height: 18px;
+}
+.shell main > header button {
+  min-height: 42px;
+  border-radius: 11px;
+  padding: 10px;
+}
+.shell .findTrigger {
+  margin-inline-start: auto;
+  background: white;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 450;
+}
+.shell .findTrigger kbd {
+  font-size: 11px;
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin-inline-start: 30px;
+}
+.shell .topAction {
+  background: var(--accent);
+  color: white;
+  min-width: 42px;
+}
+.shell .finder {
+  position: fixed;
+  inset: 10dvh 0 auto;
+  margin: auto;
+  background: white;
+  color: var(--ink);
+  width: min(92vw, 510px);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 25px 80px #10244430;
+}
+.finder > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  border-bottom: 1px solid var(--line);
+}
+.finder input {
+  flex: 1;
+  border: 0;
+}
+.finder section {
+  max-height: 55dvh;
+  overflow: auto;
+  padding-top: 8px;
+}
+.finder section button {
+  background: white;
+  width: 100%;
+  justify-content: start;
+}
+.finder section button:hover {
+  background: var(--soft);
+}
+.finder section svg:last-child {
+  margin-inline-start: auto;
+}
+.shell :focus-visible {
+  outline: 3px solid #5895ee;
+  outline-offset: 2px;
+}
+.shell .card {
+  box-shadow: var(--shadow);
+  border-color: var(--line);
+}
+.shell main h1 {
+  font-size: clamp(22px, 2.1vw, 30px);
+}
+.admin .card.kpi {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  gap: 10px;
+}
+.admin .kpi > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 550;
+}
+.admin .kpi svg {
+  background: #edf2ff;
+  color: #315ec7;
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+.admin .kpi:nth-child(2) svg {
+  background: #fff4df;
+  color: #a95908;
+}
+.admin .kpi:last-child svg {
+  background: #dcf6ef;
+  color: #07795f;
+}
+.admin .breakdown {
+  display: grid;
+  grid-template-columns: minmax(160px, 30%) 1fr;
+  gap: 5%;
+  align-items: center;
+  padding: 24px;
+}
+.orderRing,
+.orderRing > div {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  justify-self: center;
+  width: min(100%, 186px);
+}
+.orderRing > div {
+  width: 76%;
+  background: white;
+  align-content: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.orderRing strong {
+  font-size: 28px;
+  color: var(--ink);
+}
+.admin button.meter {
+  padding: 10px 0;
+}
+.admin button.meter span span,
+.admin button.meter > span:nth-child(2) {
+  height: 8px;
+}
+.customer .skuHub .skuCard,
+.customer .skuHub .skuTree {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 16px;
+}
+.customer .skuHub .skuCard {
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.customer .skuHub .skuCard:is(:hover, :focus-within) {
+  border-color: #78a79d;
+  box-shadow: 0 10px 28px #164c4014;
+}
+.customer .skuHub .skuFoot {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.customer .skuHub .skuTools {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+}
+.shell.pwa .dispatch {
+  background:
+    radial-gradient(ellipse at 10% 110%, #5746ac, transparent 70%), #211d40;
+  border-radius: 22px;
+  box-shadow: 0 12px 28px #2517581a;
+}
+.shell.pwa .deliveryRing span {
+  background: #332b67;
+}
+.shell.pwa .quickStages button {
+  border-radius: 15px;
+}
+.shell.pwa .quickStages button[aria-pressed="true"] {
+  background: white;
+  box-shadow: inset 0 -3px var(--accent);
+}
+.shell.pwa .ticket {
+  border-radius: 18px;
+}
+@media (max-width: 1120px) {
+  .shell main > header > span,
+  .shell .findTrigger kbd {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  .shell main > header {
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+  .shell main > header > small,
+  .shell .findTrigger span {
+    display: none;
+  }
+  .shell main > header > strong {
+    font-size: 16px;
+  }
+  .shell main > header button {
+    min-width: 42px;
+  }
+  .shell.pwa main > footer {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-radius: 22px;
+    padding: 6px;
+    overflow: visible;
+  }
+  .shell.pwa main > footer button {
+    min-width: 0;
+    font-size: 11px;
+    border-radius: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .admin .breakdown {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+  .orderRing {
+    width: 128px;
+  }
+  .admin .card.kpi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+  }
+  .admin .card.kpi strong {
+    font-size: 16px;
+  }
+  .shell .menu a {
+    min-height: 44px;
+  }
+}

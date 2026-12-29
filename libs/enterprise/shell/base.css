@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 @source '../';
 @import "@fontsource-variable/vazirmatn";
+@import "./workspace.css";
+@import "./interiors.css";
 body {
   font-family: "Vazirmatn Variable", sans-serif;
   background: var(--paper);

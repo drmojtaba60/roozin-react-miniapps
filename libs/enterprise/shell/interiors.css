@@ -1,0 +1,651 @@
+.shell main {
+  --tint: color-mix(in srgb, var(--accent) 7%, white);
+  --rim: color-mix(in srgb, var(--ink) 18%, white);
+  --depth: 0 2px 3px #16213904, 0 8px 26px #16213906;
+  --surface: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--accent) 80%, #101930),
+    color-mix(in srgb, var(--ink) 86%, #102139)
+  );
+  font-variant-numeric: tabular-nums;
+}
+.shell
+  main
+  :is(
+    .directoryHead,
+    .identity,
+    .teamHeader,
+    .fileHero,
+    .planHero,
+    .photoBanner,
+    .supportHero,
+    .botHead
+  ) {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2.1vw, 30px);
+  box-shadow: var(--depth);
+  gap: 16px;
+}
+.shell main .botHead {
+  border-radius: 0;
+  padding: 16px 20px;
+}
+.shell main .isPersonal .planHero {
+  background: linear-gradient(115deg, #81496d, #382c56);
+}
+.shell main :is(.planHero, .photoBanner)::before {
+  display: none;
+}
+.shell main :is(.directoryHead, .fileHero, .photoBanner, .teamHeader) > svg {
+  width: 46px;
+  height: 46px;
+  background: #ffffff20;
+  padding: 11px;
+  border-radius: 13px;
+}
+.shell
+  main
+  :is(
+    .directoryHead,
+    .identity,
+    .supportHero,
+    .fileHero,
+    .photoBanner,
+    .planHero,
+    .teamHeader
+  )
+  h1 {
+  font-size: clamp(19px, 2vw, 25px);
+  line-height: 1.55;
+}
+.shell
+  main
+  :is(
+    .directoryHead,
+    .teamHeader,
+    .planHero,
+    .fileHero,
+    .supportHero,
+    .photoBanner
+  )
+  p {
+  color: #ffffffdf;
+  font-size: 13px;
+}
+.shell
+  main
+  :is(
+    .members,
+    .skuSheet,
+    .skuHub,
+    .slideStudio,
+    .communityAdmin,
+    .supportHub,
+    .community,
+    .checkout,
+    .orderFilters
+  )
+  :is(
+    input:not(
+      [type="hidden"],
+      [type="file"],
+      [type="color"],
+      [type="range"],
+      [type="checkbox"],
+      [type="radio"],
+      [type="search"]
+    ),
+    textarea,
+    select
+  ),
+.shell main .orderFilters input,
+.shell main .directoryTools input {
+  border: 1px solid var(--rim);
+  border-radius: 10px;
+  min-height: 44px;
+  background-color: white;
+  color: var(--ink);
+  font-weight: 450;
+  font-size: 14px;
+  max-width: 100%;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.shell main form label,
+.shell main fieldset label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.75;
+}
+.shell main :is(input, textarea, select) {
+  accent-color: var(--accent);
+  scroll-margin-block: 90px;
+}
+.shell main textarea {
+  resize: vertical;
+  line-height: 1.9;
+}
+.shell main :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px var(--tint);
+}
+.shell main form :is(input, textarea, select):user-invalid {
+  border-color: #b9224e;
+  background-color: #fff8fa;
+}
+.shell main form :is(input, textarea, select):disabled {
+  background-color: var(--paper);
+  color: var(--muted);
+  opacity: 1;
+}
+.shell main form :is(input, textarea)::placeholder {
+  color: #697589;
+  font-weight: 400;
+}
+.shell main [role="alert"] {
+  border-inline-start: 3px solid #bc3857;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.shell main dialog:not(.imageTheater) {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 24px 80px #10213938;
+  overscroll-behavior: contain;
+}
+.shell main dialog:not(.imageTheater)::backdrop {
+  background: #0d183d70;
+  backdrop-filter: blur(5px);
+}
+.shell
+  main
+  :is(.planEditor, .teamDialog, .photoDialog, .skuSheet, .cropDialog)
+  h2 {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.shell
+  main
+  :is(
+    .teamPanel,
+    .memberRail,
+    .workCard,
+    .teamSwitch,
+    .monthPanel,
+    .dayAgenda,
+    .planControls,
+    .photoTools,
+    .photoItems article,
+    .fileArchive,
+    .fileUploader,
+    .supportCard,
+    .reviewQueue section,
+    .voiceForm,
+    .slideTools section,
+    .madarChat,
+    .skuTree,
+    .skuCard,
+    .directoryTools,
+    .orderFilters,
+    .records,
+    .checkout
+  ) {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--depth);
+  min-width: 0;
+}
+.shell main :is(.directoryTools, .orderFilters, .photoTools, .planControls) {
+  padding: 12px;
+  background: white;
+  gap: 10px;
+}
+.shell main .members > div:first-child:has(> span > svg) {
+  color: var(--muted);
+  font-size: 13px;
+}
+.shell main .memberLogin {
+  padding: clamp(22px, 4vw, 36px);
+  border-radius: 20px;
+  box-shadow: 0 16px 50px #1227410d;
+}
+.shell main .memberLogin > svg {
+  background: var(--tint);
+  padding: 13px;
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+}
+.shell main .memberLogin label {
+  text-align: start;
+}
+.shell main .memberLogin input {
+  direction: ltr;
+}
+.shell main .memberCards article {
+  background: linear-gradient(var(--tint) 62px, white 62px);
+  gap: 8px;
+  box-shadow: var(--depth);
+}
+.shell main .memberCards article > span[dir] {
+  font-size: 13px;
+  color: var(--muted);
+}
+.shell main .members > form:not(.memberLogin) h2,
+.shell main .checkout h2 {
+  font-size: 17px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.shell main .records {
+  background: white;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.records table {
+  width: 100%;
+  text-align: start;
+  font-size: 14px;
+  border-collapse: collapse;
+  overflow-wrap: anywhere;
+}
+.records caption {
+  text-align: start;
+  font-size: 17px;
+  font-weight: 750;
+  padding: 18px;
+}
+.records :is(th, td) {
+  text-align: start;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.records thead th,
+.records tfoot {
+  background: var(--tint);
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 650;
+}
+.records tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.records tbody tr:hover {
+  background: color-mix(in srgb, var(--tint) 65%, white);
+}
+.records .accountCell,
+.records .salesShare {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.accountCell small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+}
+.records .accountCell .memberPic {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.salesShare meter {
+  width: 78px;
+}
+.salesShare meter::-webkit-meter-optimum-value {
+  background: var(--accent);
+}
+@container (max-width:640px) {
+  .records table,
+  .records tbody {
+    display: block;
+  }
+  .records thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .records tbody tr {
+    display: grid;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .records :is(th, td) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border: none;
+    font-size: 13px;
+  }
+  .records td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12px;
+    flex: none;
+  }
+  .records caption {
+    display: block;
+    background: var(--tint);
+  }
+  .records tfoot,
+  .records tfoot tr {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+    padding: 4px 8px;
+  }
+}
+.shell main .resultCount {
+  display: inline-block;
+  font-size: 13px;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+.shell main .quietState {
+  display: grid;
+  place-items: center;
+  grid-column: 1/-1;
+  width: 100%;
+  padding: 38px 14px;
+  border: 1px dashed var(--rim);
+  background: white;
+  color: var(--muted);
+  border-radius: var(--radius);
+}
+.shell main section.quietState {
+  gap: 14px;
+  text-align: center;
+  padding: clamp(36px, 7vw, 80px) 20px;
+  font-size: 14px;
+}
+.quietState > svg {
+  width: 66px;
+  height: 66px;
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 22px;
+  padding: 17px;
+}
+.quietState h2 {
+  color: var(--ink);
+}
+.basketLayout > div:empty {
+  display: none;
+}
+.shell main :is(.fileDrop, .dropArea)[data-hover="true"] {
+  outline: 2px solid var(--accent);
+  background: var(--soft);
+}
+.basketLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.checkout p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.checkout b {
+  color: var(--ink);
+}
+.checkout label {
+  display: grid;
+  gap: 8px;
+}
+.shell main .ticket {
+  border-inline-start: 3px solid var(--status, var(--rim));
+  box-shadow: var(--depth);
+  line-height: 1.85;
+}
+.ticket:has(.s1),
+.ticket:has(.s2) {
+  --status: #5477d8;
+}
+.ticket:has(.s3) {
+  --status: #15a584;
+}
+.ticket:has(.s4) {
+  --status: #ce5576;
+}
+.shell main .ticket .badge {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.shell main .ticket > div:nth-child(3) > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.shell main .ticket > div:last-child:empty {
+  display: none;
+}
+@media (min-width: 1180px) {
+  .shell.admin .ticket > div:last-child {
+    grid-column: 1/-1;
+    justify-content: flex-end;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+}
+@media (max-width: 1040px) {
+  .basketLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.shell main .taskLane {
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--dot) 7%, white);
+  border: 1px solid color-mix(in srgb, var(--dot) 18%, white);
+}
+.shell main .taskLane h2 {
+  font-size: 14px;
+}
+.shell main .taskLane .workCard {
+  border-radius: 11px;
+  box-shadow: 0 2px 6px #12274108;
+}
+.shell main .teamProgress,
+.shell main .teamProgress > span {
+  border-radius: 8px;
+}
+.shell main .planControls,
+.shell main .teamPanel {
+  box-shadow: var(--depth);
+}
+.shell main .monthPanel .weekName {
+  background: var(--tint);
+  color: var(--ink);
+  font-weight: 600;
+}
+.shell main .agendaEntry {
+  border-radius: 10px;
+}
+.shell main .dayBlank,
+.shell main .emptyStage {
+  padding: 24px 12px;
+  background: white;
+  border-radius: var(--radius);
+  border: 1px dashed var(--rim);
+}
+.shell main .fileDrop,
+.shell main .dropArea {
+  border-radius: 14px;
+  background-color: var(--tint);
+  border-color: color-mix(in srgb, var(--accent) 45%, white);
+}
+.shell main .fileRow > svg,
+.shell main .fileRow a {
+  background: var(--tint);
+  color: var(--accent);
+}
+.shell main .fileRow,
+.shell main .batchRow {
+  line-height: 1.75;
+}
+.shell main .fileDrop span,
+.shell main .communityBar button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+.shell main .photoItems.rows {
+  gap: 6px;
+}
+.shell main .photoItems.rows article {
+  border-radius: 10px;
+}
+.shell main .photoItems .photoShot {
+  border-radius: 10px;
+}
+.shell main .photoDates {
+  font-size: 12px;
+}
+.shell main .skuHub,
+.shell main .skuSheet {
+  --ocean: var(--accent);
+  --edge: var(--line);
+}
+.shell main .skuKpi > div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.shell main .skuList .skuCard {
+  border-radius: 12px;
+}
+.shell main .skuBranches button,
+.shell main .supportFilters button,
+.shell main .botSuggestions button {
+  font-size: 13px;
+  font-weight: 550;
+}
+.shell main .slideStudio > .slideLine:first-child,
+.shell main .communityAdmin > .communityBar:first-child {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.shell main .slideStrip button,
+.shell main .slidePreview {
+  border-radius: 12px;
+}
+.shell main .reviewQueue section {
+  border-top: 3px solid var(--accent);
+}
+.shell main .supportCard details {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  padding: 14px;
+  background: white;
+}
+.shell main .supportCard details[open] {
+  background: var(--tint);
+  border-color: var(--rim);
+}
+.shell main .botBottom form,
+.shell main .supportSearch {
+  border-radius: 12px;
+}
+.shell main .botFeed {
+  background-color: var(--paper);
+}
+.shell main .botSuggestions button {
+  background: var(--tint);
+  color: var(--accent);
+}
+.shell main .botBottom form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--tint);
+}
+@media (hover: hover) {
+  .shell
+    main
+    :is(
+      .photoItems article,
+      .workCard,
+      .memberCards article,
+      .ticket,
+      .reviewQueue section,
+      .skuList .skuCard
+    ):hover {
+    border-color: color-mix(in srgb, var(--accent) 38%, white);
+    box-shadow: 0 5px 16px #1327440c;
+  }
+}
+@media (max-width: 720px) {
+  .shell
+    main
+    :is(
+      .teamHeader,
+      .fileHero,
+      .planHero,
+      .photoBanner,
+      .directoryHead,
+      .supportHero
+    ) {
+    padding: 16px;
+    gap: 12px;
+  }
+  .shell
+    main
+    :is(.orderFilters, .directoryTools, .photoTools, .planControls)
+    > input {
+    width: 100%;
+    flex-basis: 100%;
+  }
+  .shell main .orderFilters select {
+    flex: 1;
+  }
+  .shell main .checkout {
+    padding: 18px;
+  }
+  .shell
+    main
+    :is(form, fieldset, dialog, .orderFilters, .directoryTools)
+    :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    font-size: 16px;
+  }
+  .shell
+    main
+    :is(
+      .directoryTools,
+      .orderFilters,
+      .checkout,
+      .teamDialog,
+      .planEditor,
+      .supportEditor,
+      .skuSheet,
+      .photoDialog,
+      .memberLogin
+    )
+    button {
+    min-height: 44px;
+  }
+  .shell main .ticket > div:last-child button {
+    flex: 1;
+  }
+  .shell main .members .identity {
+    padding: 20px;
+  }
+  .shell main .identity .memberPic {
+    width: 84px;
+    height: 84px;
+  }
+}

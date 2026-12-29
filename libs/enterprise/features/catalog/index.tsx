@@ -9,6 +9,7 @@ import {
   ShoppingBag,
   Package,
   Headphones,
+  ArrowDown,
   Plus,
   Minus,
 } from "lucide-react";
@@ -16,6 +17,7 @@ import { Shell, Ticket, useRoute } from "../../shell";
 import { useShop } from "../../data/store";
 import { checkBasket, lineProduct, money, total } from "../../data/model";
 import {
+  Bot,
   LifeBuoy,
   CloudUpload,
   Kanban,
@@ -30,6 +32,7 @@ const pages = [
   "profile",
   "appointments",
   "events",
+  "chat",
   "support",
   "files",
   "team",
@@ -37,11 +40,13 @@ const pages = [
 export default function Catalog({
   account,
   appointments,
+  chat,
   support,
   files,
   team,
 }: {
   account: React.ReactNode;
+  chat: React.ReactNode;
   support: React.ReactNode;
   files: React.ReactNode;
   team: React.ReactNode;
@@ -82,6 +87,18 @@ export default function Catalog({
       </div>
     );
   }
+  const browseAction = (
+    <button
+      onClick={() => {
+        const products = document.getElementById("store-products");
+        products?.focus({ preventScroll: true });
+        products?.scrollIntoView({ block: "start" });
+      }}
+    >
+      <ArrowDown />
+      مشاهدهٔ محصولات
+    </button>
+  );
   return (
     <Shell
       panel="customer"
@@ -91,6 +108,7 @@ export default function Catalog({
         [pages[0], "ویترین", Store],
         ["cart", "سبد خرید · " + count.toLocaleString("fa"), ShoppingBag],
         ["orders", "سفارش‌های من", Package],
+        ["chat", "دستیار هوشمند", Bot],
         ["support", "تماس با ما و FAQ", LifeBuoy],
         ["files", "فایل‌ها", CloudUpload],
         ["team", "پروژه‌ها و تسک‌ها", Kanban],
@@ -99,7 +117,9 @@ export default function Catalog({
         ["profile", "پروفایل من", UserRound],
       ]}
     >
-      {path === "support" ? (
+      {path === "chat" ? (
+        chat
+      ) : path === "support" ? (
         support
       ) : path === "files" ? (
         files
@@ -120,21 +140,19 @@ export default function Catalog({
                     <small>مجموعهٔ منتخب مدار</small>
                     <h1>برای میز کار شما</h1>
                     <p>صدا، تصویر و ابزارهای روزمره</p>
-                    <button onClick={() => go("cart")}>
-                      <ShoppingBag />
-                      سبد خرید · {count.toLocaleString("fa")}
-                    </button>
+                    {browseAction}
                     <Headphones />
                   </div>
                 }
-                action={
-                  <button onClick={() => go("cart")}>
-                    <ShoppingBag />
-                    سبد خرید · {count.toLocaleString("fa")}
-                  </button>
-                }
+                action={browseAction}
               />
-              <InventoryView catalog={catalog} controls={controls} />
+              <section
+                id="store-products"
+                aria-label="محصولات فروشگاه"
+                tabIndex={-1}
+              >
+                <InventoryView catalog={catalog} controls={controls} />
+              </section>
               <Community />
               <button className="primary" onClick={() => go("support")}>
                 <LifeBuoy />
@@ -143,72 +161,103 @@ export default function Catalog({
             </>
           ) : path === "cart" ? (
             <div className="grid gap-4">
-              <h1>سبد خرید</h1>
-              {(warning || catalog.error) && (
-                <p role="alert">{warning || catalog.error}</p>
-              )}
-              {basket.map((l) => (
-                <div
-                  key={l.product}
-                  className="card flex flex-wrap items-center justify-between gap-3"
-                >
-                  <strong>{lineProduct(l).title}</strong>
-                  {catalog.data && !checkBasket([l], catalog.data.products) && (
-                    <small role="alert">
-                      قیمت یا موجودی تغییر کرده است. تعداد را اصلاح یا کالا را
-                      حذف و دوباره اضافه کنید.
-                    </small>
+              <h1>
+                سبد خرید{" "}
+                <small className="resultCount">
+                  {count.toLocaleString("fa")} کالا
+                </small>
+              </h1>
+              <div className="basketLayout">
+                <div className="grid gap-3">
+                  {(warning || catalog.error) && (
+                    <p role="alert">{warning || catalog.error}</p>
                   )}
-                  {controls(l.product)}
-                  {money(total([l]))}
+                  {basket.map((l) => (
+                    <div
+                      key={l.product}
+                      className="card flex flex-wrap items-center justify-between gap-3"
+                    >
+                      <strong>{lineProduct(l).title}</strong>
+                      {catalog.data &&
+                        !checkBasket([l], catalog.data.products) && (
+                          <small role="alert">
+                            قیمت یا موجودی تغییر کرده است. تعداد را اصلاح یا
+                            کالا را حذف و دوباره اضافه کنید.
+                          </small>
+                        )}
+                      {controls(l.product)}
+                      {money(total([l]))}
+                    </div>
+                  ))}
                 </div>
-              ))}
-              {count ? (
-                <form
-                  className="card grid gap-4"
-                  onSubmit={async (e) => {
-                    e.preventDefault();
-                    const zone = String(
-                      new FormData(e.currentTarget).get("zone"),
-                    );
-                    try {
-                      const fresh = await fetchCatalog();
-                      catalog.reload();
-                      warn("");
-                      if (
-                        await run({
-                          type: "checkout",
-                          zone,
-                          offers: fresh.products,
-                        })
-                      )
-                        go("orders");
-                    } catch (err) {
-                      warn(apiError(err).message);
-                    }
-                  }}
-                >
-                  <strong>مبلغ کل · {money(total(basket))}</strong>
-                  <label>
-                    منطقهٔ تحویل نمونه{" "}
-                    <input
-                      name="zone"
-                      required
-                      maxLength={70}
-                      placeholder="مثلاً ونک"
-                    />
-                  </label>
-                  <button className="primary">ثبت سفارش آزمایشی</button>
-                </form>
-              ) : (
-                <button onClick={() => go("browse")}>
-                  سبد خالی است · مشاهدهٔ ویترین
-                </button>
-              )}
+                {count ? (
+                  <form
+                    className="card checkout grid gap-4"
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      const zone = String(
+                        new FormData(e.currentTarget).get("zone"),
+                      );
+                      try {
+                        const fresh = await fetchCatalog();
+                        catalog.reload();
+                        warn("");
+                        if (
+                          await run({
+                            type: "checkout",
+                            zone,
+                            offers: fresh.products,
+                          })
+                        )
+                          go("orders");
+                      } catch (err) {
+                        warn(apiError(err).message);
+                      }
+                    }}
+                  >
+                    <h2>خلاصهٔ سفارش</h2>
+                    <p>
+                      تعداد کالا <b>{count.toLocaleString("fa")}</b>
+                    </p>
+                    <p>
+                      مبلغ کل <b>{money(total(basket))}</b>
+                    </p>
+                    <label>
+                      منطقهٔ تحویل نمونه{" "}
+                      <input
+                        name="zone"
+                        required
+                        maxLength={70}
+                        placeholder="مثلاً ونک"
+                      />
+                    </label>
+                    <button className="primary">ثبت سفارش آزمایشی</button>
+                  </form>
+                ) : (
+                  <section className="quietState">
+                    <ShoppingBag />
+                    <h2>سبد خریدتان خالی است</h2>
+                    <p>با انتخاب محصول از ویترین، خریدتان را شروع کنید.</p>
+                    <button className="primary" onClick={() => go("browse")}>
+                      مشاهدهٔ محصولات
+                    </button>
+                  </section>
+                )}
+              </div>
             </div>
           ) : (
             <div className="grid gap-4">
               <h1>پیگیری سفارش‌ها</h1>
+              {!orders.length && (
+                <section className="quietState">
+                  <Package />
+                  <h2>هنوز سفارشی ندارید</h2>
+                  <p>بعد از ثبت سفارش، وضعیت تحویل را اینجا دنبال کنید.</p>
+                  <button className="primary" onClick={() => go("browse")}>
+                    مشاهدهٔ محصولات
+                  </button>
+                </section>
+              )}
               {orders.map((o) => (
                 <Ticket key={o.id} order={o}>
                   {o.stage === 0 && (
